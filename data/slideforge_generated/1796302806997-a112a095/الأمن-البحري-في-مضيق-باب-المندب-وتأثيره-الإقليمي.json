@@ -1,0 +1,206 @@
+{
+  "title": "الأمن البحري في مضيق باب المندب وتأثيره الإقليمي",
+  "template": "azure",
+  "customTheme": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "الأمن البحري في مضيق باب المندب وتأثيره الإقليمي",
+      "subtitle": "تحليل منظم للمحاور والبيانات الرئيسية",
+      "keywords": [
+        "الأمن",
+        "البحري",
+        "مضيق",
+        "باب",
+        "المندب"
+      ],
+      "icon": {
+        "name": "map-pin",
+        "color": "2F80ED",
+        "label": "خريطة وموقع جغرافي"
+      },
+      "visual": {
+        "type": "map",
+        "subject": "الأمن البحري في مضيق باب المندب وتأثيره الإقليمي",
+        "style": "editorial",
+        "sourceRequired": true,
+        "searchQuery": "الأمن البحري في مضيق باب المندب وتأثيره الإقليمي الأمن البحري",
+        "aspectRatio": "3:2",
+        "position": "cover",
+        "fit": "contain"
+      },
+      "visualIntent": "map"
+    },
+    {
+      "layout": "bullets",
+      "title": "الموقع الجغرافي الاستراتيجي",
+      "subtitle": "",
+      "bullets": [
+        "الموقع الجغرافي الاستراتيجي: يربط مضيق باب المندب البحر الأحمر بخليج عدن والمحيط الهندي ويمر عبره جزء كبير من التجارة العالمية."
+      ],
+      "keywords": [
+        "الموقع",
+        "الجغرافي",
+        "الاستراتيجي",
+        "يربط",
+        "مضيق"
+      ],
+      "icon": {
+        "name": "map-pin",
+        "color": "2F80ED",
+        "label": "خريطة وموقع جغرافي"
+      },
+      "visual": {
+        "type": "map",
+        "subject": "الموقع الجغرافي الاستراتيجي",
+        "style": "editorial",
+        "sourceRequired": true,
+        "searchQuery": "الموقع الجغرافي الاستراتيجي الموقع الجغرافي",
+        "aspectRatio": "3:2",
+        "position": "left",
+        "fit": "contain"
+      },
+      "visualIntent": "map"
+    },
+    {
+      "layout": "bullets",
+      "title": "التهديدات الأمنية والمخاطر العسكرية",
+      "subtitle": "",
+      "bullets": [
+        "التهديدات الأمنية والمخاطر العسكرية: تصاعد الهجمات البحرية يتطلب منظومات رصد وحماية متقدمة وتعاوناً إقليمياً لحماية السفن.",
+        "خطط الاستجابة والطوارئ الصحية: تجهيز المستشفيات والموانئ الساحلية في عدن وتعز بخطط إخلاء وإسعاف عاجل."
+      ],
+      "keywords": [
+        "التهديدات",
+        "الأمنية",
+        "والمخاطر",
+        "العسكرية",
+        "تصاعد"
+      ],
+      "icon": {
+        "name": "map-pin",
+        "color": "2F80ED",
+        "label": "خريطة وموقع جغرافي"
+      },
+      "visual": {
+        "type": "map",
+        "subject": "التهديدات الأمنية والمخاطر العسكرية",
+        "style": "editorial",
+        "sourceRequired": true,
+        "searchQuery": "التهديدات الأمنية والمخاطر العسكرية التهديدات الأمنية",
+        "aspectRatio": "3:2",
+        "position": "left",
+        "fit": "contain"
+      },
+      "visualIntent": "map"
+    },
+    {
+      "layout": "bullets",
+      "title": "مؤشرات حركة السفن",
+      "subtitle": "",
+      "bullets": [
+        "مؤشرات حركة السفن: 2022 = 21000,",
+        "2023 = 18500,"
+      ],
+      "keywords": [
+        "مؤشرات",
+        "حركة",
+        "السفن",
+        "2022",
+        "21000"
+      ],
+      "icon": {
+        "name": "trending-up",
+        "color": "2F80ED",
+        "label": "مؤشرات الأداء"
+      },
+      "visual": {
+        "type": "chart",
+        "subject": "مؤشرات حركة السفن",
+        "style": "editorial",
+        "sourceRequired": false,
+        "searchQuery": "مؤشرات حركة السفن مؤشرات حركة",
+        "aspectRatio": "4:3",
+        "position": "left",
+        "fit": "contain"
+      },
+      "visualIntent": "chart"
+    },
+    {
+      "layout": "bullets",
+      "title": "2024 = 12400,",
+      "subtitle": "",
+      "bullets": [
+        "2024 = 12400,",
+        "2025 = 16200"
+      ],
+      "keywords": [
+        "2024",
+        "12400",
+        "2025",
+        "16200"
+      ],
+      "icon": {
+        "name": "clock",
+        "color": "2F80ED",
+        "label": "خط زمني"
+      },
+      "visual": {
+        "type": "diagram",
+        "subject": "2024 = 12400,",
+        "style": "editorial",
+        "sourceRequired": false,
+        "searchQuery": "2024 = 12400, 2024 12400",
+        "aspectRatio": "4:3",
+        "position": "left",
+        "fit": "contain"
+      },
+      "visualIntent": "diagram"
+    },
+    {
+      "layout": "table",
+      "title": "جدول البيانات والمقارنة",
+      "subtitle": "",
+      "table": {
+        "headers": [
+          "المحور",
+          "الإجراء المقترح",
+          "الأثر المتوقع"
+        ],
+        "rows": [
+          [
+            "المراقبة البحرية",
+            "تفعيل الرادار الساحلي",
+            "خفض المخاطر 45%"
+          ],
+          [
+            "التأمين اللوجستي",
+            "مسارات بديلة آمنة",
+            "استقرار الإمداد"
+          ]
+        ]
+      },
+      "keywords": [
+        "جدول",
+        "البيانات",
+        "والمقارنة"
+      ],
+      "icon": {
+        "name": "table-2",
+        "color": "2F80ED",
+        "label": "جدول ومقارنة"
+      },
+      "visual": {
+        "type": "diagram",
+        "subject": "جدول البيانات والمقارنة",
+        "style": "editorial",
+        "sourceRequired": false,
+        "searchQuery": "جدول البيانات والمقارنة جدول البيانات",
+        "aspectRatio": "4:3",
+        "position": "left",
+        "fit": "contain"
+      },
+      "visualIntent": "diagram"
+    }
+  ]
+}

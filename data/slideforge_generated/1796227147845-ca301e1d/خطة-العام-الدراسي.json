@@ -1,0 +1,53 @@
+{
+  "title": "خطة العام الدراسي",
+  "template": "custom",
+  "customTheme": {
+    "name": "كانفا التجريبي",
+    "bg": "F8FAFC",
+    "ink": "0F172A",
+    "accent": "0F766E",
+    "soft": "CCFBF1",
+    "white": "FFFFFF",
+    "headFont": "Cairo",
+    "bodyFont": "IBM Plex Sans Arabic",
+    "latinFont": "Inter"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "title": "خطة العام الدراسي",
+      "subtitle": "من الفكرة إلى عرض تقديمي واضح"
+    },
+    {
+      "layout": "bullets",
+      "title": "الأهداف الرئيسية",
+      "subtitle": "",
+      "bullets": [
+        "رفع جودة التعليم"
+      ]
+    },
+    {
+      "layout": "table",
+      "title": "جدول المؤشرات",
+      "subtitle": "",
+      "table": {
+        "headers": [
+          "المؤشر",
+          "الهدف"
+        ],
+        "rows": [
+          [
+            "الحضور",
+            "98%"
+          ]
+        ]
+      }
+    },
+    {
+      "layout": "code",
+      "title": "نموذج الكود البرمجي",
+      "subtitle": "",
+      "code": "console.log(\"ready\");"
+    }
+  ]
+}

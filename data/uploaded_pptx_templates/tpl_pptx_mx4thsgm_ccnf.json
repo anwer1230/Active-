@@ -1,0 +1,433 @@
+{
+  "template_id": "tpl_pptx_mx4thsgm_ccnf",
+  "name": "Web_program",
+  "filename": "Web_program.pdf",
+  "source_type": "pdf",
+  "clean_pages_dir": "/app/applet/data/uploaded_pptx_templates/tpl_pptx_mx4thsgm_ccnf_pages",
+  "slide_count": 15,
+  "width_emu": 12191695,
+  "height_emu": 6858000,
+  "width_in": 13.333,
+  "height_in": 7.5,
+  "aspect_ratio": "16:9",
+  "colors": [
+    "#507090",
+    "#103040",
+    "#203040",
+    "#201010",
+    "#A05030",
+    "#FFE000"
+  ],
+  "fonts": [
+    "Cairo"
+  ],
+  "slides_summary": [
+    {
+      "index": 0,
+      "slide_number": 1,
+      "path": "ppt/slides/slide1.xml",
+      "title_preview": "ﺐ ﻳ ﻮ ﻟ ا ﺔ ﺠ ﻣ ﺮ ﺑ دورة ﺺ ﺨ ﻠ ﻣ Web Programming-1 إعداد : و",
+      "text_shapes_count": 2,
+      "pic_count": 1,
+      "graphic_count": 0,
+      "has_title_ph": true,
+      "has_body_ph": true,
+      "role": "cover",
+      "title_box": {
+        "x": 0.12,
+        "y": 0.10417038487462033,
+        "w": 0.76,
+        "h": 0.26
+      },
+      "body_box": {
+        "x": 0.07,
+        "y": 0.45,
+        "w": 0.86,
+        "h": 0.47000000000000003
+      },
+      "title_color": "#FACC15",
+      "body_color": "#0F172A",
+      "clean_bg_path": "/app/applet/data/uploaded_pptx_templates/tpl_pptx_mx4thsgm_ccnf_pages/page_001.png"
+    },
+    {
+      "index": 1,
+      "slide_number": 2,
+      "path": "ppt/slides/slide2.xml",
+      "title_preview": "ﺎ ﻬ ﻓ ا ﺪ ﻫ وأ ورة ﺪ ﻟ ا ﻒ ﺻ و الوصف تهدف الدورة إلى تزويد ا",
+      "text_shapes_count": 2,
+      "pic_count": 1,
+      "graphic_count": 0,
+      "has_title_ph": true,
+      "has_body_ph": true,
+      "role": "content",
+      "title_box": {
+        "x": 0.08755461666439077,
+        "y": 0.03,
+        "w": 0.8331017742457585,
+        "h": 0.26
+      },
+      "body_box": {
+        "x": 0.07,
+        "y": 0.32000000000000006,
+        "w": 0.86,
+        "h": 0.6
+      },
+      "title_color": "#507090",
+      "body_color": "#0F172A",
+      "clean_bg_path": "/app/applet/data/uploaded_pptx_templates/tpl_pptx_mx4thsgm_ccnf_pages/page_002.png"
+    },
+    {
+      "index": 2,
+      "slide_number": 3,
+      "path": "ppt/slides/slide3.xml",
+      "title_preview": "تعريف اإلنترنت هو مجموعة عالمية من شبكات الكمبيوتر التي تتعا",
+      "text_shapes_count": 2,
+      "pic_count": 1,
+      "graphic_count": 0,
+      "has_title_ph": true,
+      "has_body_ph": true,
+      "role": "content",
+      "title_box": {
+        "x": 0.51,
+        "y": 0.0687676097474898,
+        "w": 0.44999999999999996,
+        "h": 0.26
+      },
+      "body_box": {
+        "x": 0.52,
+        "y": 0.3587676097474898,
+        "w": 0.43,
+        "h": 0.5612323902525103
+      },
+      "title_color": "#507090",
+      "body_color": "#0F172A",
+      "clean_bg_path": "/app/applet/data/uploaded_pptx_templates/tpl_pptx_mx4thsgm_ccnf_pages/page_003.png"
+    },
+    {
+      "index": 3,
+      "slide_number": 4,
+      "path": "ppt/slides/slide4.xml",
+      "title_preview": "حزم البروتوكوالت عناوين IP",
+      "text_shapes_count": 2,
+      "pic_count": 1,
+      "graphic_count": 0,
+      "has_title_ph": true,
+      "has_body_ph": true,
+      "role": "content",
+      "title_box": {
+        "x": 0.04,
+        "y": 0.46096296272128473,
+        "w": 0.8347161143034937,
+        "h": 0.15903703727871524
+      },
+      "body_box": {
+        "x": 0.07,
+        "y": 0.65,
+        "w": 0.86,
+        "h": 0.32
+      },
+      "title_color": "#507090",
+      "body_color": "#0F172A",
+      "clean_bg_path": "/app/applet/data/uploaded_pptx_templates/tpl_pptx_mx4thsgm_ccnf_pages/page_004.png"
+    },
+    {
+      "index": 4,
+      "slide_number": 5,
+      "path": "ppt/slides/slide5.xml",
+      "title_preview": "ﻪ ﺘ ﻔ ﻴ ﻇ و مثل ) يترجم أسماء النطاقات التي يقرأها اإلنسان e",
+      "text_shapes_count": 2,
+      "pic_count": 1,
+      "graphic_count": 0,
+      "has_title_ph": true,
+      "has_body_ph": true,
+      "role": "content",
+      "title_box": {
+        "x": 0.12,
+        "y": 0.05505001612643512,
+        "w": 0.84,
+        "h": 0.26
+      },
+      "body_box": {
+        "x": 0.52,
+        "y": 0.34505001612643516,
+        "w": 0.43,
+        "h": 0.5749499838735649
+      },
+      "title_color": "#507090",
+      "body_color": "#0F172A",
+      "clean_bg_path": "/app/applet/data/uploaded_pptx_templates/tpl_pptx_mx4thsgm_ccnf_pages/page_005.png"
+    },
+    {
+      "index": 5,
+      "slide_number": 6,
+      "path": "ppt/slides/slide6.xml",
+      "title_preview": "بروتوكول HTTP ومحدد URL ن ﻣ ون ﻛ ﺗ ﯾ ت، و ﻧ ر ﺗ ﻧ ﻹ ا ﻰ ﻠ ﻋ ",
+      "text_shapes_count": 2,
+      "pic_count": 1,
+      "graphic_count": 0,
+      "has_title_ph": true,
+      "has_body_ph": true,
+      "role": "content",
+      "title_box": {
+        "x": 0.06862467036980524,
+        "y": 0.03,
+        "w": 0.76,
+        "h": 0.2464824107951799
+      },
+      "body_box": {
+        "x": 0.07,
+        "y": 0.3064824107951799,
+        "w": 0.86,
+        "h": 0.58
+      },
+      "title_color": "#507090",
+      "body_color": "#0F172A",
+      "clean_bg_path": "/app/applet/data/uploaded_pptx_templates/tpl_pptx_mx4thsgm_ccnf_pages/page_006.png"
+    },
+    {
+      "index": 6,
+      "slide_number": 7,
+      "path": "ppt/slides/slide7.xml",
+      "title_preview": "الفصل الثاني: لغة HTML",
+      "text_shapes_count": 2,
+      "pic_count": 1,
+      "graphic_count": 0,
+      "has_title_ph": true,
+      "has_body_ph": true,
+      "role": "content",
+      "title_box": {
+        "x": 0.5670250385614556,
+        "y": 0.03,
+        "w": 0.3929749614385444,
+        "h": 0.26
+      },
+      "body_box": {
+        "x": 0.52,
+        "y": 0.32000000000000006,
+        "w": 0.43,
+        "h": 0.6
+      },
+      "title_color": "#507090",
+      "body_color": "#0F172A",
+      "clean_bg_path": "/app/applet/data/uploaded_pptx_templates/tpl_pptx_mx4thsgm_ccnf_pages/page_007.png"
+    },
+    {
+      "index": 7,
+      "slide_number": 8,
+      "path": "ppt/slides/slide8.xml",
+      "title_preview": "يتكون من وسم بداية، محتوى، ووسم نهاية ت ﺎ ﻣ ﺳ ﻟ ا (A t t r i",
+      "text_shapes_count": 2,
+      "pic_count": 1,
+      "graphic_count": 0,
+      "has_title_ph": true,
+      "has_body_ph": true,
+      "role": "content",
+      "title_box": {
+        "x": 0.10993098375287544,
+        "y": 0.22121852323136373,
+        "w": 0.8495149437285426,
+        "h": 0.26
+      },
+      "body_box": {
+        "x": 0.07,
+        "y": 0.5112185232313637,
+        "w": 0.86,
+        "h": 0.4087814767686363
+      },
+      "title_color": "#507090",
+      "body_color": "#0F172A",
+      "clean_bg_path": "/app/applet/data/uploaded_pptx_templates/tpl_pptx_mx4thsgm_ccnf_pages/page_008.png"
+    },
+    {
+      "index": 8,
+      "slide_number": 9,
+      "path": "ppt/slides/slide9.xml",
+      "title_preview": "الفصل الثالث: لغة CSS",
+      "text_shapes_count": 2,
+      "pic_count": 1,
+      "graphic_count": 0,
+      "has_title_ph": true,
+      "has_body_ph": true,
+      "role": "content",
+      "title_box": {
+        "x": 0.5843290300279559,
+        "y": 0.10332130045821673,
+        "w": 0.3756709699720441,
+        "h": 0.21037036540443524
+      },
+      "body_box": {
+        "x": 0.52,
+        "y": 0.343691665862652,
+        "w": 0.43,
+        "h": 0.576308334137348
+      },
+      "title_color": "#507090",
+      "body_color": "#0F172A",
+      "clean_bg_path": "/app/applet/data/uploaded_pptx_templates/tpl_pptx_mx4thsgm_ccnf_pages/page_009.png"
+    },
+    {
+      "index": 9,
+      "slide_number": 10,
+      "path": "ppt/slides/slide10.xml",
+      "title_preview": "تطبيق CSS دات ﺪ ﺤ ﻤ ﻟ ا اع ﻮ ﻧ وأ",
+      "text_shapes_count": 2,
+      "pic_count": 1,
+      "graphic_count": 0,
+      "has_title_ph": true,
+      "has_body_ph": true,
+      "role": "content",
+      "title_box": {
+        "x": 0.0985807238091363,
+        "y": 0.03,
+        "w": 0.76,
+        "h": 0.12448149334274121
+      },
+      "body_box": {
+        "x": 0.08,
+        "y": 0.1844814933427412,
+        "w": 0.84,
+        "h": 0.68
+      },
+      "title_color": "#507090",
+      "body_color": "#0F172A",
+      "clean_bg_path": "/app/applet/data/uploaded_pptx_templates/tpl_pptx_mx4thsgm_ccnf_pages/page_010.png"
+    },
+    {
+      "index": 10,
+      "slide_number": 11,
+      "path": "ppt/slides/slide11.xml",
+      "title_preview": "الفصل الرابع: لغة JavaScript تعريفه • ستخدم إلضافة التفاعلية",
+      "text_shapes_count": 2,
+      "pic_count": 1,
+      "graphic_count": 0,
+      "has_title_ph": true,
+      "has_body_ph": true,
+      "role": "content",
+      "title_box": {
+        "x": 0.5300613281224436,
+        "y": 0.10332130045821673,
+        "w": 0.4299386718775564,
+        "h": 0.26
+      },
+      "body_box": {
+        "x": 0.52,
+        "y": 0.3933213004582168,
+        "w": 0.43,
+        "h": 0.5266786995417833
+      },
+      "title_color": "#507090",
+      "body_color": "#0F172A",
+      "clean_bg_path": "/app/applet/data/uploaded_pptx_templates/tpl_pptx_mx4thsgm_ccnf_pages/page_011.png"
+    },
+    {
+      "index": 11,
+      "slide_number": 12,
+      "path": "ppt/slides/slide12.xml",
+      "title_preview": "ﻲ ﻓ اج ﺮ ﺧ ﻹ ا JavaScript يمكن عرض المخرجات في وحدة تحكم الم",
+      "text_shapes_count": 2,
+      "pic_count": 1,
+      "graphic_count": 0,
+      "has_title_ph": true,
+      "has_body_ph": true,
+      "role": "content",
+      "title_box": {
+        "x": 0.12,
+        "y": 0.03,
+        "w": 0.84,
+        "h": 0.26
+      },
+      "body_box": {
+        "x": 0.52,
+        "y": 0.32000000000000006,
+        "w": 0.43,
+        "h": 0.58
+      },
+      "title_color": "#507090",
+      "body_color": "#0F172A",
+      "clean_bg_path": "/app/applet/data/uploaded_pptx_templates/tpl_pptx_mx4thsgm_ccnf_pages/page_012.png"
+    },
+    {
+      "index": 12,
+      "slide_number": 13,
+      "path": "ppt/slides/slide13.xml",
+      "title_preview": "وال ﺪ ﻟ وا ت ﺎ ﻘ ﻠ ﺤ ﻟ وا وط ﺮ ﺸ ﻟ ا لعبارات الشرطية ا Condi",
+      "text_shapes_count": 2,
+      "pic_count": 1,
+      "graphic_count": 0,
+      "has_title_ph": true,
+      "has_body_ph": true,
+      "role": "content",
+      "title_box": {
+        "x": 0.04,
+        "y": 0.043601865393395764,
+        "w": 0.9199999999999999,
+        "h": 0.26
+      },
+      "body_box": {
+        "x": 0.34,
+        "y": 0.33360186539339576,
+        "w": 0.6,
+        "h": 0.5863981346066043
+      },
+      "title_color": "#507090",
+      "body_color": "#0F172A",
+      "clean_bg_path": "/app/applet/data/uploaded_pptx_templates/tpl_pptx_mx4thsgm_ccnf_pages/page_013.png"
+    },
+    {
+      "index": 13,
+      "slide_number": 14,
+      "path": "ppt/slides/slide14.xml",
+      "title_preview": "jQuery",
+      "text_shapes_count": 2,
+      "pic_count": 1,
+      "graphic_count": 0,
+      "has_title_ph": true,
+      "has_body_ph": true,
+      "role": "content",
+      "title_box": {
+        "x": 0.6442247749281331,
+        "y": 0.3024780879551991,
+        "w": 0.31577522507186684,
+        "h": 0.20999999504629627
+      },
+      "body_box": {
+        "x": 0.07,
+        "y": 0.5424780830014954,
+        "w": 0.86,
+        "h": 0.3775219169985047
+      },
+      "title_color": "#507090",
+      "body_color": "#0F172A",
+      "clean_bg_path": "/app/applet/data/uploaded_pptx_templates/tpl_pptx_mx4thsgm_ccnf_pages/page_014.png"
+    },
+    {
+      "index": 14,
+      "slide_number": 15,
+      "path": "ppt/slides/slide15.xml",
+      "title_preview": "THANK YOU",
+      "text_shapes_count": 2,
+      "pic_count": 1,
+      "graphic_count": 0,
+      "has_title_ph": true,
+      "has_body_ph": true,
+      "role": "closing",
+      "title_box": {
+        "x": 0.12,
+        "y": 0.3283703745075216,
+        "w": 0.76,
+        "h": 0.22499999455092587
+      },
+      "body_box": {
+        "x": 0.08,
+        "y": 0.4,
+        "w": 0.84,
+        "h": 0.68
+      },
+      "title_color": "#FFFFFF",
+      "body_color": "#FFFFFF",
+      "clean_bg_path": "/app/applet/data/uploaded_pptx_templates/tpl_pptx_mx4thsgm_ccnf_pages/page_015.png"
+    }
+  ],
+  "recommended_content_slide_index": 1,
+  "created_at": "2026-12-01T14:54:00.110Z"
+}

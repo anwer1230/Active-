@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">علامة استوديو شرائح</title>
+  <rect x="6" y="6" width="116" height="116" rx="32" fill="#18734c"/>
+  <path d="M36 78h12V94H36zM58 48h12v46H58zM80 62h12v32H80z" fill="#edf5ef"/>
+  <path d="M93 29l2.7 6.3L102 38l-6.3 2.7L93 47l-2.7-6.3L84 38l6.3-2.7L93 29z" fill="#e9825f"/>
+</svg>

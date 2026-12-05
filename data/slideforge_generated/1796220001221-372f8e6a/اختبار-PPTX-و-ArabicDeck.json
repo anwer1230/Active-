@@ -1,0 +1,73 @@
+{
+  "title": "اختبار PPTX و ArabicDeck",
+  "template": "custom",
+  "customTheme": {
+    "name": "Canva Test",
+    "bg": "F8FAFC",
+    "ink": "0F172A",
+    "accent": "0F766E",
+    "soft": "D8ECE9",
+    "white": "FFFFFF",
+    "headFont": "Cairo",
+    "bodyFont": "IBM Plex Sans Arabic",
+    "latinFont": "Inter"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "title": "اختبار PPTX و ArabicDeck",
+      "subtitle": "تحقق شامل من الميزات"
+    },
+    {
+      "layout": "bullets",
+      "title": "النصوص المختلطة RTL و API",
+      "subtitle": "تحقق من Bidi",
+      "bullets": [
+        "تصدير PowerPoint باستخدام Node.js",
+        "دعم جدول وكود ورسم بياني"
+      ],
+      "note": "ملاحظة سفلية اختبارية"
+    },
+    {
+      "layout": "table",
+      "title": "جدول البيانات",
+      "table": {
+        "headers": [
+          "العنصر",
+          "الحالة"
+        ],
+        "rows": [
+          [
+            "الجدول",
+            "مكتمل"
+          ],
+          [
+            "الكود",
+            "مكتمل"
+          ]
+        ]
+      }
+    },
+    {
+      "layout": "code",
+      "title": "كتلة الكود",
+      "code": "const ok = true;\nconsole.log(ok);"
+    },
+    {
+      "layout": "chart",
+      "title": "الرسم البياني",
+      "chart": {
+        "type": "bar",
+        "title": "الأداء",
+        "labels": [
+          "Q1",
+          "Q2"
+        ],
+        "values": [
+          45,
+          88
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f7f2" />
+  <meta name="description" content="استوديو عربي لإنشاء عروض PowerPoint قابلة للتحرير من النصوص وملفات PDF وHTML." />
+  <title>شرائح — استوديو العروض الذكية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=Changa:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="شرائح - الرئيسية"><span class="brand-symbol"><i></i><i></i><i></i></span><span><strong>شرائح</strong><small>استوديو عروض ذكي</small></span></a>
+    <nav class="topnav"><a class="nav-link active" href="#create">إنشاء عرض</a><a class="nav-link" href="#workspace">مساحة العمل</a></nav>
+    <div class="top-actions"><span class="save-indicator"><i></i> مساحة خاصة</span><button id="export-top" class="button button-dark" type="button">تصدير العرض <span>↓</span></button></div>
+  </header>
+
+  <main>
+    <section class="welcome-band">
+      <div class="welcome-copy"><div class="eyebrow"><span class="sparkle">✳</span> من الفكرة إلى الشرائح</div><h1>محتواك يستحق<br /><em>عرضًا يُتذكّر.</em></h1><p>ابدأ بمحتواك — نصًا أو مستندًا أو صفحة ويب — ودع الترتيب والتصميم يعملان تلقائيًا.</p></div>
+      <div class="welcome-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="mini-slide mini-back"><span></span><span></span><b>01</b></div><div class="mini-slide mini-front"><i>✳</i><strong>فكرتك،<br />على الشاشة.</strong><span class="mini-dots">• • •</span></div><span class="art-spark art-spark-one">✳</span><span class="art-spark art-spark-two">✴</span></div>
+    </section>
+
+    <section id="create" class="create-layout">
+      <div class="composer">
+        <div class="section-top"><div><span class="section-label">١ — أضف المحتوى</span><h2>ابدأ من أي مكان</h2></div><span class="step-mark">01 <i>—</i> 02</span></div>
+        <div class="source-tabs" role="tablist" aria-label="مصدر المحتوى"><button class="source-tab active" type="button" data-source="text"><span>✎</span> نص</button><button class="source-tab" type="button" data-source="pdf"><span>▤</span> ملف PDF</button><button class="source-tab" type="button" data-source="html"><span>‹/›</span> كود HTML</button></div>
+        <div class="source-panels">
+          <div class="source-panel active" data-panel="text"><label class="sr-only" for="source-text">محتوى العرض</label><textarea id="source-text" placeholder="ألصق ملاحظاتك، تقريرك، أو أي محتوى تريد عرضه…&#10;&#10;مثال:&#10;التحول الرقمي في التعليم&#10;كيف تعيد التقنية تشكيل الفصول الدراسية؟&#10;&#10;التعلّم المخصص أصبح ممكنًا بفضل الذكاء الاصطناعي."></textarea><div class="input-footer"><span>يدعم العربية والإنجليزية تلقائيًا</span><span id="text-count">0 كلمة</span></div></div>
+          <div class="source-panel" data-panel="pdf"><div class="pdf-upload-wrap"><label class="upload-zone" for="pdf-input"><span class="upload-glyph">↥</span><strong>أفلت الملف هنا أو <u>تصفّح ملفاتك</u></strong><small id="pdf-file-name">PDF حتى 15 ميغابايت</small><input id="pdf-input" type="file" accept="application/pdf,.pdf" /></label><button id="clear-pdf" class="remove-template" type="button" hidden>إزالة الملف</button></div></div>
+          <div class="source-panel" data-panel="html"><label class="sr-only" for="source-html">كود HTML للمحتوى</label><textarea id="source-html" class="html-editor" dir="ltr" placeholder="<h1>عنوان العرض</h1>&#10;<h2>المحور الأول</h2>&#10;<ul><li>نقطة رئيسية</li><li>Key insight</li></ul>"></textarea><div class="input-footer"><span>نستخرج العناوين والقوائم والجداول</span><span>HTML</span></div></div>
+        </div>
+
+        <div class="slide-target-control"><label for="slide-target"><strong>عدد الشرائح</strong><small>يشمل شريحة الغلاف</small></label><select id="slide-target"><option value="4">٤ شرائح</option><option value="6">٦ شرائح</option><option value="8" selected>٨ شرائح</option><option value="10">١٠ شرائح</option><option value="12">١٢ شريحة</option><option value="15">١٥ شريحة</option><option value="20">٢٠ شريحة</option></select></div>
+        <div class="section-top choices-top"><div><span class="section-label">٢ — اختر الهوية والتصميم</span><h2>لمسة تعكس فكرتك</h2></div><a class="official-template-link" href="https://powerpoint.cloud.microsoft/search/templates" target="_blank" rel="noopener noreferrer">استعرض قوالب Microsoft الرسمية <span>↗</span></a></div>
+        <div id="template-options" class="template-options">
+          <button class="template-card selected" type="button" data-template="azure" style="--preview-bg:#f0f5fb;--preview-accent:#2f80ed;--preview-soft:#9abbe2"><span class="theme-preview"><i></i><b></b><em></em></span><strong>أفق</strong><small>احترافي · Cairo / Inter</small><span class="selected-mark">✓</span></button>
+          <button class="template-card" type="button" data-template="midnight" style="--preview-bg:#17243a;--preview-accent:#67b9a7;--preview-soft:#b6d3cf"><span class="theme-preview"><i></i><b></b><em></em></span><strong>ليل</strong><small>جريء · Changa / Montserrat</small><span class="selected-mark">✓</span></button>
+          <button class="template-card" type="button" data-template="coral" style="--preview-bg:#fff3ee;--preview-accent:#e9825f;--preview-soft:#d9a48f"><span class="theme-preview"><i></i><b></b><em></em></span><strong>مرجان</strong><small>حيوي · Tajawal / Lora</small><span class="selected-mark">✓</span></button>
+          <button class="template-card" type="button" data-template="minimal" style="--preview-bg:#f5f5f1;--preview-accent:#668170;--preview-soft:#a7b0a9"><span class="theme-preview"><i></i><b></b><em></em></span><strong>مساحة</strong><small>هادئ · Plex / DM Sans</small><span class="selected-mark">✓</span></button>
+          <button class="template-card" type="button" data-template="forest" style="--preview-bg:#eff5ec;--preview-accent:#43815f;--preview-soft:#9ebda5"><span class="theme-preview"><i></i><b></b><em></em></span><strong>غابة</strong><small>طبيعي · Tajawal / DM Sans</small><span class="selected-mark">✓</span></button>
+          <button class="template-card" type="button" data-template="lavender" style="--preview-bg:#f3f0fa;--preview-accent:#8064b5;--preview-soft:#b9aad4"><span class="theme-preview"><i></i><b></b><em></em></span><strong>بنفسج</strong><small>إبداعي · Cairo / Montserrat</small><span class="selected-mark">✓</span></button>
+          <button class="template-card" type="button" data-template="sunrise" style="--preview-bg:#fff5e8;--preview-accent:#d97935;--preview-soft:#d6a57c"><span class="theme-preview"><i></i><b></b><em></em></span><strong>شروق</strong><small>متفائل · Changa / Lora</small><span class="selected-mark">✓</span></button>
+          <button class="template-card" type="button" data-template="ocean" style="--preview-bg:#eaf5f6;--preview-accent:#168697;--preview-soft:#92bac0"><span class="theme-preview"><i></i><b></b><em></em></span><strong>محيط</strong><small>منعش · Amiri / Inter</small><span class="selected-mark">✓</span></button>
+          <button id="custom-template-card" class="template-card" type="button" data-template="custom" hidden></button>
+        </div>
+        <div class="template-import"><div><strong>استخدم قالب PowerPoint من جهازك</strong><small>نزّل قالبًا من Microsoft أو Canva ثم ارفعه لمعاينة ألوانه وخطوطه.</small><small id="template-file-name" class="upload-file-status" aria-live="polite"></small></div><div class="template-import-actions"><label class="template-upload" for="template-input">↑ <span>رفع قالب PPTX</span><input id="template-input" type="file" accept=".pptx,.potx,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.openxmlformats-officedocument.presentationml.template" /></label><button id="remove-template" class="remove-template" type="button" hidden>إزالة</button></div></div>
+        <div class="canva-import" aria-label="استيراد قالب من Canva"><div class="canva-import-head"><span class="canva-wordmark">Canva</span><span class="canva-import-tag">مكتبة Canva الرسمية</span></div><p>استعرض قالبًا في Canva، ثم نزّله بصيغة <b>Microsoft PowerPoint (.pptx)</b> وارفعه هنا. سنعاين ألوانه وخطوطه ونطبقها على العرض.</p><div class="canva-import-actions"><a class="canva-browse" href="https://www.canva.com/presentations/templates/" target="_blank" rel="noopener noreferrer">استعراض قوالب Canva <span>↗</span></a><button id="choose-canva-template" class="canva-choose" type="button">اختر ملف PPTX المنزّل</button></div><small class="canva-limit-note">نزّل التصميم من حساب Canva ثم اختر الملف هنا. جلب مكتبة السوق تلقائيًا يحتاج تكامل Canva مسجلًا وOAuth؛ واجهة القوالب الموثقة حاليًا مخصصة لقوالب العلامة التجارية المتاحة لفريقك. <a href="https://www.canva.com/help/download-file-types/" target="_blank" rel="noopener noreferrer">تعليمات تصدير PPTX من Canva ↗</a></small></div>
+        <section class="canva-library" aria-label="قوالب فريق Canva"><div class="canva-library-head"><div><strong>قوالب فريق Canva</strong><small id="canva-status" role="status">جارٍ التحقق من الاتصال…</small></div><button id="canva-refresh" type="button">تحديث القوالب</button></div><div class="canva-search"><input id="canva-search" type="search" placeholder="ابحث في قوالب الفريق" aria-label="ابحث في قوالب Canva" /><button id="canva-search-button" type="button">بحث</button></div><div id="canva-gallery" class="canva-gallery"><p class="canva-empty">تظهر هنا قوالب العلامة التجارية المتاحة لفريقك.</p></div><div id="canva-selected" class="canva-selected" hidden></div><small class="canva-limit-note">يتطلب Canva Service App لفريق مؤهل ورصيد API. المصادقة تتم من الخادم؛ لا يوجد دخول لحساب Canva شخصي. نملأ الحقول النصية المعلّمة فقط؛ يبقى التصميم الأصلي، لكن الملاءمة تعتمد على سعة الحقول.</small></section>
+        <div id="custom-theme-summary" class="custom-theme-summary" hidden></div>
+        <p class="template-limit-note">نستورد ألوان النسق والخطوط ونطبقها على تخطيط شرائح قابل للتحرير؛ لا يُستورد تخطيط الشرائح الأصلية نفسه، وقد يستبدل PowerPoint الخط إذا لم يكن مثبتًا على جهاز العرض.</p>
+
+        <div class="visual-controls"><div class="visual-description"><span class="auto-icon">✳</span><span><strong>الصور والرموز التلقائية</strong><small>تظهر بما يلائم فكرة كل شريحة</small></span></div><label class="switch"><input type="checkbox" id="auto-visuals" checked /><span></span></label></div>
+        <div class="upload-images"><div><strong>أضف صورك الخاصة</strong><small>تحل صورك محل المرئيات المقترحة حيث تناسب.</small></div><label for="image-input" class="image-select">＋ <span>إضافة صور</span><input id="image-input" type="file" accept="image/png,image/jpeg,image/webp" multiple /></label></div>
+        <div id="selected-images" class="selected-images" hidden></div>
+        <button class="button button-create" id="create-deck" type="button"><span class="create-stars">✳</span> أنشئ عرضي <span class="arrow">←</span></button>
+        <div class="secure-note"><span>✦</span> يعمل الترتيب والتصميم في الخلفية. راجع عرضك وعدّله قبل التنزيل.</div>
+      </div>
+      <aside class="process-aside"><div class="aside-card"><span class="aside-caption">سهل من البداية</span><div class="aside-list"><div><b>01</b><span><strong>ألصق محتواك</strong><small>أو ارفع مستندًا</small></span><i>↙</i></div><div><b>02</b><span><strong>نرتّب الشرائح</strong><small>المحتوى والمرئيات بتناسق</small></span><i>✳</i></div><div><b>03</b><span><strong>نزّل عرضك</strong><small>ملف PowerPoint قابل للتحرير</small></span><i>↓</i></div></div><div class="aside-foot"><span class="status-pill"><i></i> يدعم العربية والإنجليزية</span></div></div><div class="aside-quote"><span>“</span><p>كل عرض ممتاز يبدأ بفكرة واضحة — نحن نتكفّل بالباقي.</p><small>استوديو شرائح</small></div></aside>
+    </section>
+
+    <section id="workspace" class="workspace-section">
+      <div class="workspace-heading"><div><span class="section-label">مساحة العمل</span><h2>عرضك، كما سيبدو.</h2></div><div class="workspace-actions"><button id="load-demo" class="button button-outline" type="button">جرّب نموذجًا</button><button id="export-workspace" class="button button-dark" type="button">تنزيل PowerPoint <span>↓</span></button><button id="export-canva" class="button button-canva" type="button" hidden>تطبيق قالب Canva</button></div></div>
+      <div class="editor-shell">
+        <aside class="slide-rail"><div class="rail-heading"><span>الشرائح</span><button id="add-slide" class="icon-add" type="button" title="إضافة شريحة">＋</button></div><div id="slides-list" class="slides-list"></div><div class="rail-foot"><span id="slide-count">٠ شرائح</span><span class="key-hint">16:9</span></div></aside>
+        <div class="canvas-column"><div class="canvas-toolbar"><div class="canvas-title"><span class="live-dot"></span><strong id="canvas-title">ابدأ بإنشاء عرضك</strong></div><div class="canvas-controls"><button id="prev-slide" type="button" aria-label="الشريحة السابقة">›</button><span id="canvas-index">0 / 0</span><button id="next-slide" type="button" aria-label="الشريحة التالية">‹</button></div></div><div class="canvas-stage"><div id="slide-canvas" class="slide-canvas empty-canvas"><span class="empty-star">✳</span><strong>ستظهر الشرائح هنا</strong><small>اختر المحتوى أعلاه للبدء</small></div></div><div class="canvas-bottom"><span><i></i> معاينة العرض</span><span id="template-badge">قالب أفق</span></div></div>
+        <aside class="inspector"><div class="inspector-title"><span>تحرير الشريحة</span><span id="inspector-badge" class="inspector-index">—</span></div><div id="inspector-form" class="inspector-form"><div class="inspector-empty">أنشئ عرضًا لتعديل عناوينه ونقاطه.</div></div><button id="delete-slide" class="delete-slide" type="button" disabled>حذف الشريحة</button></aside>
+      </div>
+    </section>
+    <footer><a class="brand footer-brand" href="#create"><span class="brand-symbol"><i></i><i></i><i></i></span><span><strong>شرائح</strong><small>استوديو عروض ذكي</small></span></a><span>من الكلمة الأولى إلى الشريحة الأخيرة.</span><span>RTL · LTR · PPTX</span></footer>
+  </main>
+
+  <div id="download-modal" class="modal-backdrop" hidden><div class="download-card"><button id="close-download" class="close-modal" aria-label="إغلاق">×</button><span class="download-check">✓</span><span class="section-label">جاهز للتقديم</span><h2>عرضك أصبح جاهزًا.</h2><p>حمّل ملف PowerPoint لتعديله، أو احتفظ بنسخة JSON المنظمة.</p><div id="download-links" class="download-links"></div></div></div>
+  <div id="canva-map-modal" class="modal-backdrop" hidden><div class="download-card canva-map-card"><button id="close-canva-map" class="close-modal" aria-label="إغلاق">×</button><span class="section-label">قالب Canva</span><h2>راجع الحقول قبل الإنشاء</h2><p>ستُرسل النصوص الظاهرة أدناه إلى Canva عند الضغط على إنشاء. نحدّث الحقول المعلّمة فقط؛ لا نغيّر بقية عناصر التصميم.</p><div id="canva-field-controls" class="canva-field-controls"></div><button id="canva-create" class="button button-dark" type="button">إنشاء وتصدير PPTX</button><div id="canva-result" class="canva-result" aria-live="polite"></div></div></div>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f766e" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <title>بوابة الخدمات التعليمية والأنشطة المدرسية</title>
+    <meta
+      name="description"
+      content="منصة الخدمات التعليمية المتكاملة: ملف الأداء الوظيفي، شواهد الأداء، التقارير والشواهد المدرسية، محرر الاختبارات، وملف الأنشطة المدرسية وبطاقات التنفيذ، ومحول HTML المحلي السريع إلى Word و Excel."
+    />
+    <meta property="og:title" content="بوابة الخدمات التعليمية والأنشطة المدرسية" />
+    <meta
+      property="og:description"
+      content="منصة الخدمات التعليمية المتكاملة: ملف الأداء الوظيفي، شواهد الأداء، التقارير والشواهد المدرسية، محرر الاختبارات، وملف الأنشطة المدرسية وبطاقات التنفيذ."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* أنماط الواجهة المتكاملة المستقلة (عند التشغيل عبر app.py أو التصفح المباشر بدون Vite) */
+      #standalonePortalRoot {
+        font-family: 'Cairo', 'Amiri', Tahoma, Arial, sans-serif;
+        background: #f8fafc;
+        color: #0f172a;
+        min-height: 100vh;
+        direction: rtl;
+      }
+      #standalonePortalRoot * {
+        box-sizing: border-box;
+      }
+      .sp-header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid #e2e8f0;
+      }
+      .sp-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      .sp-nav-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 14px 0;
+      }
+      .sp-brand {
+        font-size: 18px;
+        font-weight: 800;
+        color: #09323d;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .sp-nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 18px;
+      }
+      .sp-nav-btn {
+        background: transparent;
+        border: none;
+        border-bottom: 2px solid transparent;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        color: #475569;
+        cursor: pointer;
+        padding: 4px 2px;
+      }
+      .sp-nav-btn:hover {
+        color: #0f766e;
+        border-bottom-color: #0f766e;
+      }
+      .sp-btn-primary {
+        background: #0f766e;
+        color: #ffffff;
+        border: none;
+        border-radius: 10px;
+        padding: 9px 16px;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 800;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .sp-btn-primary:hover {
+        background: #0d5f58;
+      }
+      .sp-main {
+        padding: 36px 0;
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+      }
+      .sp-hero {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 20px;
+        padding-bottom: 26px;
+        border-bottom: 1px solid #e2e8f0;
+      }
+      .sp-hero h1 {
+        margin: 8px 0;
+        font-size: 30px;
+        font-weight: 800;
+        color: #09323d;
+      }
+      .sp-hero p {
+        margin: 0;
+        color: #475569;
+        max-width: 680px;
+        line-height: 1.7;
+      }
+      .sp-hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .sp-card-section {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      }
+      .sp-section-banner {
+        padding: 18px 24px;
+        color: #ffffff;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+      .sp-grid {
+        padding: 24px;
+        background: rgba(248, 250, 252, 0.75);
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 18px;
+      }
+      .sp-tool-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 14px;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+      .sp-tool-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+      }
+      .sp-tool-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .sp-tool-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        flex-shrink: 0;
+      }
+      .sp-tool-title {
+        font-size: 16px;
+        font-weight: 800;
+        color: #0f172a;
+        margin: 0;
+      }
+      .sp-tool-desc {
+        font-size: 13.5px;
+        color: #475569;
+        line-height: 1.65;
+        margin: 0;
+      }
+      .sp-tool-foot {
+        padding-top: 12px;
+        border-top: 1px solid #f1f5f9;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .sp-btn-sm {
+        border: none;
+        border-radius: 8px;
+        padding: 7px 14px;
+        font-family: inherit;
+        font-size: 12.5px;
+        font-weight: 700;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .sp-quick-converter {
+        padding: 22px 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .sp-textarea {
+        width: 100%;
+        min-height: 160px;
+        padding: 12px;
+        border-radius: 10px;
+        border: 1px solid #cbd5e1;
+        font-family: monospace;
+        font-size: 12.5px;
+        direction: ltr;
+        background: #f8fafc;
+      }
+      .sp-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        background: #ffffff;
+        display: none;
+        flex-direction: column;
+      }
+      .sp-modal-bar {
+        color: #ffffff;
+        padding: 10px 18px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .sp-action-row {
+        background: rgba(0, 0, 0, 0.16);
+        padding: 8px 18px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+      .sp-action-btn {
+        background: rgba(255, 255, 255, 0.16);
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 7px;
+        padding: 5px 11px;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .sp-action-btn:hover {
+        background: rgba(255, 255, 255, 0.28);
+      }
+      @media (max-width: 900px) {
+        .sp-nav-links {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!-- واجهة المشروع المتكاملة الكاملة (تعمل مباشرة عبر app.py أو المتصفح المحلي) -->
+    <div id="standalonePortalRoot" style="display: none" dir="rtl">
+      <header class="sp-header">
+        <div class="sp-container">
+          <div class="sp-nav-row">
+            <a href="/" class="sp-brand">وظائف الخدمات التعليمية</a>
+            <nav class="sp-nav-links" aria-label="التنقل السريع للأدوات">
+              <button type="button" class="sp-nav-btn" onclick="spOpenTool('performance_portfolio')">ملف الأداء</button>
+              <button type="button" class="sp-nav-btn" onclick="spOpenTool('performance_witnesses')">شواهد الأداء</button>
+              <button type="button" class="sp-nav-btn" onclick="spOpenTool('school_reports')">التقارير والشواهد</button>
+              <button type="button" class="sp-nav-btn" onclick="spOpenTool('exam_editor')">محرر الاختبارات</button>
+              <button type="button" class="sp-nav-btn" onclick="spOpenTool('activities_portfolio')">الأنشطة والتنفيذ</button>
+              <button type="button" class="sp-nav-btn" onclick="spOpenTool('presentation_studio')">منشئ العروض والمستندات</button>
+            </nav>
+            <button type="button" class="sp-btn-primary" onclick="spToggleAllModal(true)">
+              <span>⊞</span>
+              <span>فتح الكل</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="sp-container sp-main">
+        <!-- Hero -->
+        <section class="sp-hero">
+          <div>
+            <div style="font-size:12px;font-weight:800;color:#0f766e;">منصة التوثيق والتقارير التربوية · العام الدراسي 1448هـ</div>
+            <h1>وظائف الخدمات التعليمية والأنشطة المدرسية</h1>
+            <p>
+              أدوات وملفات تعليمية متكاملة جاهزة للتحرير الفوري، الحفظ المحلي، إضافة الشواهد وباركود QR، التحويل السريع من HTML إلى Word و Excel و PowerPoint، والطباعة وتصدير PDF.
+            </p>
+          </div>
+          <div class="sp-hero-actions">
+            <button type="button" class="sp-btn-primary" style="background:#0f4c5c" onclick="spOpenTool('activities_portfolio', '/activities_portfolio')">
+              📁 ملف الأنشطة المدرسية
+            </button>
+            <button type="button" class="sp-btn-primary" style="background:#fdf7ea;color:#09323d;border:1px solid #c89b3c" onclick="spOpenTool('activities_portfolio', '/activities_portfolio?tab=cards')">
+              📋 بطاقة تنفيذ نشاط
+            </button>
+          </div>
+        </section>
+
+        <!-- Educational Services Card -->
+        <section class="sp-card-section">
+          <div class="sp-section-banner" style="background:linear-gradient(135deg,#0f766e,#0d9488)">
+            <div>
+              <div style="font-size:18px;font-weight:800">🎓 وظائف الخدمات التعليمية</div>
+              <div style="font-size:12px;color:#ccfbf1">أدوات وملفات تعليمية جاهزة للتحرير والطباعة والتصدير</div>
+            </div>
+            <button type="button" class="sp-btn-sm" style="background:#ffffff;color:#0f172a" onclick="spToggleAllModal(true)">
+              فتح الكل
+            </button>
+          </div>
+          <div class="sp-grid" id="spEduToolsGrid"></div>
+        </section>
+
+        <!-- Fast Local HTML -> Excel & Word Direct Workbench -->
+        <section class="sp-card-section">
+          <div class="sp-section-banner" style="background:linear-gradient(135deg,#1e3a8a,#0f766e)">
+            <div>
+              <div style="font-size:18px;font-weight:800">⚡ محول HTML المحلي السريع (Excel .xlsx و Word .docx)</div>
+              <div style="font-size:12px;color:#dbeafe">يعمل محلياً بالكامل بسرعة فائقة مع الحفاظ على RTL والألوان والجداول والصور</div>
+            </div>
+            <button type="button" class="sp-btn-sm" style="background:#fde047;color:#0f172a" onclick="spLoadSampleHtml()">
+              نموذج جدول وتقرير تجريبي
+            </button>
+          </div>
+          <div class="sp-quick-converter">
+            <textarea id="spQuickHtmlInput" class="sp-textarea" placeholder="<html>...</html> — الصق كود HTML هنا للتحويل المحلي الفوري إلى Excel أو Word"></textarea>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+              <input id="spQuickFilename" type="text" value="مستند_وملف_بيانات" style="padding:8px 12px;border:1px solid #cbd5e1;border-radius:8px;font-family:inherit;font-size:13px;min-width:220px" />
+              <button type="button" class="sp-btn-primary" style="background:#15803d" onclick="spConvertLocalExcel()">
+                📊 تحويل فوري إلى Excel (.xlsx)
+              </button>
+              <button type="button" class="sp-btn-primary" style="background:#1d4ed8" onclick="spConvertLocalWord()">
+                📝 تحويل فوري إلى Word (.docx)
+              </button>
+              <button type="button" class="sp-btn-primary" style="background:#d24726" onclick="spConvertLocalPptx()">
+                📽️ تحويل فوري إلى PowerPoint (.pptx)
+              </button>
+              <span id="spQuickConvertStatus" style="font-size:13px;font-weight:700;color:#0f766e"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Presentation Studio Section -->
+        <section class="sp-card-section">
+          <div class="sp-section-banner" style="background:linear-gradient(135deg,#d24726,#b91c1c)">
+            <div>
+              <div style="font-size:18px;font-weight:800">🎨 منشئ العروض والمستندات الاحترافي</div>
+              <div style="font-size:12px;color:#fee2e2">PPTX · Word · Excel · قوالب كانفا والمعاينة الحية · MP4</div>
+            </div>
+            <span class="sp-btn-sm" style="background:#fcd34d;color:#0f172a">AI · Canva</span>
+          </div>
+          <div style="padding:22px 24px;display:flex;flex-direction:column;gap:14px;background:rgba(248,250,252,0.75)">
+            <button type="button" class="sp-btn-primary" style="width:100%;justify-content:center;padding:14px;background:linear-gradient(135deg,#d24726,#991b1b)" onclick="spOpenTool('presentation_studio', '/presentation_studio?tab=text')">
+              ✨ فتح استوديو العروض والمستندات الاحترافي
+            </button>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">
+              <button type="button" class="sp-btn-sm" style="background:#fff;border:1px solid #fecaca;color:#b91c1c;justify-content:center;padding:11px" onclick="spOpenTool('presentation_studio', '/presentation_studio?tab=canva')">قوالب كانفا والمعاينة الحية</button>
+              <button type="button" class="sp-btn-sm" style="background:#fff;border:1px solid #bfdbfe;color:#1d4ed8;justify-content:center;padding:11px" onclick="spOpenTool('presentation_studio', '/presentation_studio?tab=analyze')">تحليل وتحديث PPTX</button>
+              <button type="button" class="sp-btn-sm" style="background:#fff;border:1px solid #a7f3d0;color:#047857;justify-content:center;padding:11px" onclick="spOpenTool('presentation_studio', '/presentation_studio?tab=docs')">محول Word و Excel</button>
+              <button type="button" class="sp-btn-sm" style="background:#fff;border:1px solid #cbd5e1;color:#1e293b;justify-content:center;padding:11px" onclick="spOpenTool('presentation_studio', '/presentation_studio?tab=video')">محول HTML إلى فيديو MP4</button>
+              <button type="button" class="sp-btn-sm" style="background:#fff;border:1px solid #6ee7b7;color:#18734c;justify-content:center;padding:8px 11px;gap:8px" onclick="spOpenTool('slideforge_advanced', '/slideforge/')"><img src="/assets/aistudio/1796212476805_6a5cf750.jpg" alt="وضيفة العروض المتقدمه" style="width:24px;height:24px;border-radius:6px;object-fit:cover;flex-shrink:0" /><span>وضيفة العروض المتقدمه</span></button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer style="border-top:1px solid #e2e8f0;background:#ffffff;padding:14px 0">
+        <div class="sp-container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:#64748b;font-weight:700">
+          <span>بوابة الخدمات التعليمية والأنشطة المدرسية — ملف الأداء، الشواهد، التقارير، المحرر، وبطاقات التنفيذ</span>
+          <span>1448هـ</span>
+        </div>
+      </footer>
+
+      <!-- Modal فتح الكل -->
+      <div id="spAllModal" style="display:none;position:fixed;inset:0;z-index:50;background:rgba(15,23,42,0.58);align-items:center;justify-content:center;padding:16px" onclick="spToggleAllModal(false)">
+        <div style="background:#fff;border-radius:18px;max-width:900px;width:100%;max-height:90vh;overflow:auto" onclick="event.stopPropagation()">
+          <div class="sp-section-banner" style="background:linear-gradient(135deg,#0f766e,#0d9488)">
+            <div style="font-size:17px;font-weight:800">وظائف الخدمات التعليمية</div>
+            <button type="button" class="sp-btn-sm" style="background:rgba(255,255,255,0.2);color:#fff" onclick="spToggleAllModal(false)">✕</button>
+          </div>
+          <div id="spAllModalGrid" class="sp-grid"></div>
+        </div>
+      </div>
+
+      <!-- Fullscreen Tool Modal -->
+      <div id="spToolModal" class="sp-modal">
+        <div id="spToolBar" class="sp-modal-bar" style="background:linear-gradient(135deg,#0f766e,#0d9488)">
+          <div style="font-size:15px;font-weight:800" id="spToolTitle">الأداة التعليمية</div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <a id="spStandaloneLink" href="/" target="_blank" rel="noopener noreferrer" class="sp-btn-sm" style="background:#ffffff;color:#0f172a">↗ تبويب مستقل</a>
+            <button type="button" class="sp-btn-sm" style="background:rgba(255,255,255,0.2);color:#ffffff" onclick="spCloseTool()">✕ إغلاق</button>
+          </div>
+        </div>
+        <div id="spToolActionRow" class="sp-action-row" style="background:#0d5f58">
+          <button type="button" class="sp-action-btn" onclick="spCallFrame('saveData')">💾 حفظ</button>
+          <button type="button" class="sp-action-btn" onclick="spCallFrame('loadData')">↩️ استعادة</button>
+          <button type="button" class="sp-action-btn" onclick="spCallFrame('addNewPage')">➕ صفحة جديدة</button>
+          <button type="button" class="sp-action-btn" onclick="spCallFrame('openEduCanvaStudio')">🎨 قوالب كانفا</button>
+          <button type="button" class="sp-action-btn" onclick="spCallFrame('togglePrintPreview')">👁️ معاينة PDF</button>
+          <button type="button" class="sp-action-btn" onclick="spCallFrame('exportPDF')">📄 تصدير PDF</button>
+          <button type="button" class="sp-action-btn" onclick="spCallFrame('exportHTML')">🌐 إخراج HTML</button>
+          <button type="button" class="sp-action-btn" onclick="spCallFrame('printDocument')">🖨️ طباعة</button>
+        </div>
+        <iframe id="spToolIframe" src="about:blank" style="flex:1;width:100%;border:none;background:#f8fafc"></iframe>
+      </div>
+    </div>
+
+    <script src="/static/js/local_html_converter.js"></script>
+    <script>
+      (function () {
+        const TOOLS = {
+          performance_portfolio: {
+            title: 'ملف الأداء الوظيفي',
+            desc: 'تطبيق تفاعلي كامل قابل للتعديل والحفظ وتصدير PDF والطباعة',
+            path: '/performance_portfolio',
+            color: '#0f766e',
+            grad: 'linear-gradient(135deg,#3b6978,#62929e)',
+            icon: '📋',
+            actions: true,
+          },
+          performance_witnesses: {
+            title: 'شواهد الأداء',
+            desc: 'سجل توثيق شواهد الأداء الوظيفي بالصور والروابط وباركود QR',
+            path: '/performance_witnesses',
+            color: '#6d5ca0',
+            grad: 'linear-gradient(135deg,#6d5ca0,#8b7cb5)',
+            icon: '🏅',
+            actions: true,
+          },
+          school_reports: {
+            title: 'ملف التقارير والبرامج التربوية والأنشطة المدرسية',
+            desc: 'تقارير البرامج والأنشطة بالصور وباركود QR وإدارة الصفحات وتصدير PDF',
+            path: '/school_reports',
+            color: '#1e3a8a',
+            grad: 'linear-gradient(135deg,#1e3a8a,#3b82f6)',
+            icon: '📚',
+            actions: true,
+          },
+          exam_editor: {
+            title: 'محرر الاختبارات أنور الصبري',
+            desc: 'إنشاء وتحرير الاختبارات المدرسية بالقوالب الجاهزة وتحليل النتائج وتصدير PDF',
+            path: '/exam_editor/',
+            color: '#1a5276',
+            grad: 'linear-gradient(135deg,#1a5276,#2874a6)',
+            icon: '📝',
+            actions: false,
+          },
+          activities_portfolio: {
+            title: 'ملف الأنشطة المدرسية وبطاقات التنفيذ',
+            desc: 'خطة الأنشطة المدرسية للأسابيع 1–19 وبطاقات تنفيذ الأنشطة المعبأة',
+            path: '/activities_portfolio',
+            color: '#0f4c5c',
+            grad: 'linear-gradient(135deg,#09323d,#0f4c5c)',
+            icon: '🗂️',
+            actions: true,
+          },
+          presentation_studio: {
+            title: 'منشئ العروض والمستندات الاحترافي',
+            desc: 'PPTX · Word · Excel · قوالب كانفا والمعاينة الحية · MP4',
+            path: '/presentation_studio?tab=text',
+            color: '#d24726',
+            grad: 'linear-gradient(135deg,#d24726,#991b1b)',
+            icon: '🎞️',
+            actions: false,
+          },
+          slideforge_advanced: {
+            title: 'وضيفة العروض المتقدمه',
+            desc: 'استوديو العروض الذكية: إنشاء عروض PowerPoint من النص وPDF وHTML والقوالب الرسمية وكانفا',
+            path: '/slideforge/',
+            color: '#18734c',
+            grad: 'linear-gradient(135deg,#18734c,#0e5236)',
+            icon: '✨',
+            actions: false,
+          },
+        };
+
+        window.spOpenTool = function (id, overridePath) {
+          const t = TOOLS[id];
+          if (!t) return;
+          const url = overridePath || t.path;
+          const modal = document.getElementById('spToolModal');
+          const frame = document.getElementById('spToolIframe');
+          const titleEl = document.getElementById('spToolTitle');
+          const bar = document.getElementById('spToolBar');
+          const actionRow = document.getElementById('spToolActionRow');
+          const link = document.getElementById('spStandaloneLink');
+          if (titleEl) titleEl.textContent = t.title;
+          if (bar) bar.style.background = t.grad;
+          if (actionRow) actionRow.style.display = t.actions ? 'flex' : 'none';
+          if (link) link.href = url + (url.includes('?') ? '&' : '?') + 'standalone=1';
+          if (frame) frame.src = url;
+          if (modal) modal.style.display = 'flex';
+          window.spToggleAllModal(false);
+        };
+
+        window.spCloseTool = function () {
+          const modal = document.getElementById('spToolModal');
+          const frame = document.getElementById('spToolIframe');
+          if (modal) modal.style.display = 'none';
+          if (frame) frame.src = 'about:blank';
+        };
+
+        window.spToggleAllModal = function (open) {
+          const el = document.getElementById('spAllModal');
+          if (el) el.style.display = open ? 'flex' : 'none';
+        };
+
+        window.spCallFrame = function (fnName) {
+          const frame = document.getElementById('spToolIframe');
+          if (!frame || !frame.contentWindow) return;
+          try {
+            const win = frame.contentWindow;
+            if (typeof win[fnName] === 'function') win[fnName]();
+            else if (fnName === 'printDocument') { win.focus(); win.print(); }
+          } catch (_) {}
+        };
+
+        window.spLoadSampleHtml = function () {
+          const box = document.getElementById('spQuickHtmlInput');
+          if (!box) return;
+          box.value = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><style>body{font-family:Cairo,sans-serif}.header-banner{background:#1e3a8a;color:#fff;padding:16px;text-align:center}table{width:100%;border-collapse:collapse}th{background:#0f172a;color:#fff;padding:8px}td{padding:8px;border:1px solid #cbd5e1}</style></head><body><div class="header-banner"><h1>كشف إنجاز الأنشطة</h1><p>المدرسة الثانوية - 1448هـ</p></div><table><thead><tr><th>م</th><th>البرنامج</th><th>المستفيدات</th><th>نسبة الإنجاز</th></tr></thead><tbody><tr><td>1</td><td>الأسبوع التمهيدي</td><td>120</td><td>100%</td></tr><tr><td>2</td><td>اليوم الوطني 95</td><td>340</td><td>100%</td></tr></tbody></table></body></html>`;
+        };
+
+        window.spConvertLocalExcel = async function () {
+          const html = (document.getElementById('spQuickHtmlInput')?.value || '').trim();
+          const name = (document.getElementById('spQuickFilename')?.value || 'excel_export').trim();
+          const statusEl = document.getElementById('spQuickConvertStatus');
+          if (!html) { if (statusEl) statusEl.textContent = '⚠️ الصق كود HTML أولاً'; return; }
+          if (window.LocalHtmlConverter) {
+            const out = window.LocalHtmlConverter.convertHtmlToExcelBlob(html, { filename: name });
+            window.LocalHtmlConverter.triggerInstantDownload(out.blob, out.filename);
+            if (statusEl) statusEl.textContent = `⚡ تم تنزيل ${out.filename} محلياً خلال ${out.elapsedMs}ms (${out.sheetsCount} ورقة)`;
+            return;
+          }
+          const res = await fetch('/api/studio/html_to_excel', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ html, filename: name }) });
+          const d = await res.json();
+          if (d.download_url) window.location.href = d.download_url;
+        };
+
+        window.spConvertLocalWord = async function () {
+          const html = (document.getElementById('spQuickHtmlInput')?.value || '').trim();
+          const name = (document.getElementById('spQuickFilename')?.value || 'word_export').trim();
+          const statusEl = document.getElementById('spQuickConvertStatus');
+          if (!html) { if (statusEl) statusEl.textContent = '⚠️ الصق كود HTML أولاً'; return; }
+          if (window.LocalHtmlConverter) {
+            const out = window.LocalHtmlConverter.convertHtmlToWordBlob(html, { filename: name, rtl: true });
+            window.LocalHtmlConverter.triggerInstantDownload(out.blob, out.filename);
+            if (statusEl) statusEl.textContent = `⚡ تم تنزيل ${out.filename} محلياً خلال ${out.elapsedMs}ms`;
+            return;
+          }
+          const res = await fetch('/api/studio/html_to_word', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ html, filename: name }) });
+          const d = await res.json();
+          if (d.download_url) window.location.href = d.download_url;
+        };
+
+        window.spConvertLocalPptx = async function () {
+          const html = (document.getElementById('spQuickHtmlInput')?.value || '').trim();
+          const name = (document.getElementById('spQuickFilename')?.value || 'presentation_export').trim();
+          const statusEl = document.getElementById('spQuickConvertStatus');
+          if (!html) { if (statusEl) statusEl.textContent = '⚠️ الصق كود HTML أولاً'; return; }
+          if (window.LocalHtmlConverter && typeof window.LocalHtmlConverter.convertHtmlToPptxBlob === 'function') {
+            const out = window.LocalHtmlConverter.convertHtmlToPptxBlob(html, { filename: name, preserveHtmlTheme: true });
+            window.LocalHtmlConverter.triggerInstantDownload(out.blob, out.filename);
+            if (statusEl) statusEl.textContent = `⚡ تم تنزيل ${out.filename} محلياً خلال ${out.elapsedMs}ms (${out.slidesCount} شريحة)`;
+            return;
+          }
+          const res = await fetch('/api/pptx/html_to_pptx', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ html, title: name, preserve_html_theme: true }) });
+          const d = await res.json();
+          if (d.download_url) window.location.href = d.download_url;
+        };
+
+        function renderStandaloneCards() {
+          const grid = document.getElementById('spEduToolsGrid');
+          const modalGrid = document.getElementById('spAllModalGrid');
+          if (!grid) return;
+          const eduKeys = ['performance_portfolio', 'performance_witnesses', 'school_reports', 'exam_editor', 'activities_portfolio'];
+          grid.innerHTML = eduKeys.map((k) => {
+            const t = TOOLS[k];
+            return `<div class="sp-tool-card">
+              <div>
+                <div class="sp-tool-head">
+                  <span class="sp-tool-icon" style="background:${t.color}18;color:${t.color}">${t.icon}</span>
+                  <h3 class="sp-tool-title">${t.title}</h3>
+                </div>
+                <p class="sp-tool-desc" style="margin-top:10px">${t.desc}</p>
+              </div>
+              <div class="sp-tool-foot">
+                <button type="button" class="sp-btn-sm" style="background:${t.color};color:#fff" onclick="spOpenTool('${k}')">فتح الأداة</button>
+                <a href="${t.path}?standalone=1" target="_blank" rel="noopener noreferrer" style="font-size:12px;font-weight:700;color:#475569;text-decoration:none">↗ تبويب مستقل</a>
+              </div>
+            </div>`;
+          }).join('');
+          if (modalGrid) modalGrid.innerHTML = grid.innerHTML;
+        }
+
+        function bootStandaloneIfNeeded() {
+          if (window.__VITE_REACT_MOUNTED__) return;
+          const root = document.getElementById('standalonePortalRoot');
+          if (root) {
+            root.style.display = 'block';
+            renderStandaloneCards();
+          }
+        }
+
+        if (window.__STANDALONE_FLASK__) {
+          bootStandaloneIfNeeded();
+        } else {
+          window.addEventListener('DOMContentLoaded', function () {
+            setTimeout(bootStandaloneIfNeeded, 120);
+          });
+        }
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

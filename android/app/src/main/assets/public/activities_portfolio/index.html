@@ -1,0 +1,2805 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ملف الأنشطة المدرسية وبطاقات التنفيذ | مدرسة آمنة بنت عفان - 1448هـ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    :root {
+      --primary: #0f4c5c;
+      --primary-dark: #09323d;
+      --primary-light: #196b80;
+      --accent: #c89b3c;
+      --accent-soft: #fdf7ea;
+      --teal-soft: #eef6f8;
+      --border: #9fb8c0;
+      --border-strong: #0f4c5c;
+      --text: #1b262c;
+      --muted: #526570;
+      --bg-page: #e8eef1;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-page);
+      color: var(--text);
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      line-height: 1.55;
+      font-size: 13.5px;
+    }
+
+    /* ================= شريط الأيقونتين الوظيفيتين العلوي ================= */
+    .app-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: var(--white);
+      padding: 12px 24px;
+      box-shadow: 0 6px 20px rgba(9, 50, 61, 0.25);
+      border-bottom: 3px solid var(--accent);
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: #f3d796;
+      font-weight: 600;
+    }
+
+    /* الأيقونتان الوظيفيتان الرئيسيتان */
+    .main-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .func-icon-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .func-icon-btn .icon-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.18);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .func-icon-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .func-icon-btn.active {
+      background: #ffffff;
+      color: var(--primary-dark);
+      border-color: var(--accent);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    }
+
+    .func-icon-btn.active .icon-circle {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .print-action-btn {
+      background: var(--accent);
+      color: #102027;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .print-action-btn:hover {
+      opacity: 0.94;
+    }
+
+    .print-action-btn.pdf-action-btn {
+      background: #10b981;
+      color: #ffffff;
+    }
+
+    /* ================= شاشة تقدم وإشعار جاهزية PDF ================= */
+    html.pdf-exporting,
+    body.pdf-exporting {
+      background: #ffffff !important;
+      overflow: visible !important;
+      width: 794px !important;
+      min-width: 794px !important;
+    }
+
+    body.pdf-exporting .workspace {
+      padding: 0 !important;
+      margin: 0 !important;
+      width: 794px !important;
+      align-items: flex-start !important;
+    }
+
+    body.pdf-exporting .a4-sheet {
+      width: 794px !important;
+      min-width: 794px !important;
+      max-width: 794px !important;
+      margin: 0 !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+    }
+
+    .pdf-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 20000;
+      background: rgba(9, 50, 61, 0.78);
+      backdrop-filter: blur(3px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .pdf-overlay.show {
+      display: flex;
+    }
+
+    .pdf-overlay-box {
+      background: #ffffff;
+      color: var(--text);
+      border-radius: 14px;
+      padding: 24px 28px;
+      max-width: 390px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      border-top: 4px solid var(--primary);
+    }
+
+    .pdf-progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 14px 0 8px 0;
+    }
+
+    .pdf-progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.2s ease;
+    }
+
+    .pdf-ready-banner {
+      display: none;
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15000;
+      background: var(--primary-dark);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.38);
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      max-width: 94vw;
+    }
+
+    .pdf-ready-banner.show {
+      display: flex;
+    }
+
+    .pdf-ready-banner a,
+    .pdf-ready-banner button {
+      background: #10b981;
+      color: #ffffff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .pdf-ready-banner button.open-btn {
+      background: #3b82f6;
+    }
+
+    .pdf-ready-banner button.close-btn {
+      background: #475569;
+      padding: 6px 9px;
+    }
+
+    /* ================= حاويات الواجهات ================= */
+    .workspace {
+      padding: 24px 16px 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .view-panel {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .view-panel.hidden {
+      display: none !important;
+    }
+
+    /* ================= تنسيق الصفحات الرسمية A4 ================= */
+    .a4-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      background: var(--white);
+      padding: 12mm 13mm;
+      border-radius: 6px;
+      box-shadow: 0 10px 30px rgba(15, 76, 92, 0.13);
+      border-top: 6px solid var(--primary);
+      border-bottom: 6px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    /* الترويسة الرسمية الموحدة */
+    .official-header {
+      border: 2px solid var(--border-strong);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .official-top-bar {
+      background: linear-gradient(90deg, var(--primary-dark) 0%, var(--primary) 65%, var(--primary-light) 100%);
+      color: #ffffff;
+      padding: 8px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .official-top-bar span.gold-tag {
+      color: #f4d58d;
+    }
+
+    .official-title-box {
+      background: var(--accent-soft);
+      border-top: 2px solid var(--accent);
+      border-bottom: 2px solid var(--border-strong);
+      padding: 8px 14px;
+      text-align: center;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .official-meta-strip {
+      background: var(--teal-soft);
+      padding: 6px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* الجداول الرسمية */
+    table.official-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      border: 2px solid var(--border-strong);
+      margin-bottom: 12px;
+    }
+
+    table.official-table th,
+    table.official-table td {
+      border: 1.5px solid var(--border);
+      padding: 6px 8px;
+      font-size: 12px;
+      vertical-align: middle;
+      word-wrap: break-word;
+    }
+
+    table.official-table thead th {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    table.official-table th.lbl {
+      background: var(--teal-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+      width: 21%;
+      text-align: right;
+    }
+
+    table.official-table td.val {
+      background: #ffffff;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    table.official-table tbody tr:nth-child(even) td.striped {
+      background: #f8fbfc;
+    }
+
+    .banner-row td {
+      background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%) !important;
+      color: #ffffff !important;
+      font-weight: 800;
+      font-size: 12.5px;
+      padding: 5px 10px !important;
+    }
+
+    /* بطاقة الغلاف في واجهة ملف الأنشطة */
+    .cover-frame {
+      border: 2.5px solid var(--primary);
+      border-radius: 12px;
+      padding: 18px;
+      background: linear-gradient(180deg, #ffffff 0%, #f6fafb 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cover-hero {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .cover-hero h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .cover-hero p {
+      margin: 0;
+      font-size: 14px;
+      color: #f6dc9c;
+      font-weight: 700;
+    }
+
+    .badge-pill {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--primary-dark);
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    /* شريط تصفية البطاقات داخل واجهة بطاقة التنفيذ */
+    .sub-filter-bar {
+      width: 210mm;
+      max-width: 100%;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(15, 76, 92, 0.08);
+    }
+
+    .sub-filter-label {
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-size: 13px;
+    }
+
+    .sub-filter-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .wk-btn {
+      border: 1.5px solid var(--border);
+      background: var(--teal-soft);
+      color: var(--primary-dark);
+      border-radius: 7px;
+      padding: 5px 11px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .wk-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary-dark);
+    }
+
+    /* خيارات أيقونة منصة مدرستي داخل بطاقة التنفيذ */
+    .icons-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px 10px;
+    }
+
+    .icon-choice {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .icon-choice.checked {
+      color: var(--primary-dark);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: 4px;
+      padding: 2px 6px;
+    }
+
+    .chk-box {
+      width: 14px;
+      height: 14px;
+      border: 1.5px solid var(--primary);
+      border-radius: 3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 800;
+      background: #fff;
+    }
+
+    .icon-choice.checked .chk-box {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .highlight-note {
+      background: #f9fcfd;
+      border: 1.5px dashed var(--primary);
+      border-right: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 12px;
+    }
+
+    /* التواقيع والتذييل */
+    table.sign-grid {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      border: 2px solid var(--border-strong);
+      margin-bottom: 8px;
+    }
+
+    table.sign-grid th {
+      background: var(--accent-soft);
+      color: var(--primary-dark);
+      border: 1.5px solid var(--border);
+      padding: 5px 8px;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    table.sign-grid td {
+      border: 1.5px solid var(--border);
+      padding: 6px 8px;
+      font-size: 11.5px;
+      vertical-align: top;
+    }
+
+    .official-footer {
+      border-top: 2px solid var(--primary);
+      padding-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .moe-badge {
+      background: var(--primary-dark);
+      color: #ffe8b3;
+      padding: 2px 10px;
+      border-radius: 4px;
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+    }
+
+    /* ================= إعدادات الطباعة ================= */
+    @page {
+      size: A4 portrait;
+      margin: 8mm;
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .app-topbar,
+      .sub-filter-bar,
+      .pdf-overlay,
+      .pdf-ready-banner {
+        display: none !important;
+      }
+
+      .workspace {
+        padding: 0 !important;
+        margin: 0 !important;
+        gap: 0 !important;
+      }
+
+      .view-panel.hidden,
+      .hidden-card {
+        display: none !important;
+      }
+
+      .a4-sheet {
+        width: 100% !important;
+        min-height: auto !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+        padding: 4mm 5mm !important;
+      }
+
+      .view-panel:not(.hidden) .a4-sheet:not(.hidden-card) ~ .a4-sheet:not(.hidden-card) {
+        page-break-before: always;
+        break-before: page;
+      }
+    }
+
+    .hidden-card {
+      display: none !important;
+    }
+  
+    .secondary-action-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .secondary-action-btn:hover { background: rgba(255, 255, 255, 0.22); }
+    .model-switch-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(0, 0, 0, 0.28);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .model-switch-btn {
+      background: transparent;
+      color: #e2e8f0;
+      border: none;
+      border-radius: 7px;
+      padding: 6px 11px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .model-switch-btn.active {
+      background: #ffffff;
+      color: var(--primary-dark);
+    }
+    .icon-choice { cursor: pointer; }
+    [contenteditable="true"]:focus {
+      outline: 2px dashed var(--accent);
+      background: #fffbeb;
+    }
+</style>
+</head>
+<body>
+
+  <!-- ================= شريط الأيقونتين الوظيفيتين العلوي ================= -->
+  <header class="app-topbar">
+    <div class="topbar-inner">
+      <div class="brand-info">
+        <span class="brand-title">بوابة توثيق النشاط الطلابي — الدراسات الاجتماعية</span>
+        <span class="brand-sub">إدارة تعليم نجران | مدرسة آمنة بنت عفان | العام الدراسي 1448هـ</span>
+      </div>
+
+      <!-- الأيقونتان الوظيفيتان بجانب بعضهما -->
+      <nav class="main-tabs" aria-label="التبديل بين ملف الأنشطة وبطاقة التنفيذ">
+        <button type="button" class="secondary-action-btn" id="btnBackHome" style="display:none;" onclick="goBackToDashboard()">
+          <span>⬅️</span>
+          <span>الرئيسية</span>
+        </button>
+        <div class="model-switch-group" role="group" aria-label="اختيار النموذج">
+          <button type="button" id="btnActModelPrimary" class="model-switch-btn active" onclick="switchActivitiesModel('primary')">النموذج الأساسي</button>
+          <button type="button" id="btnActModelSecondary" class="model-switch-btn" onclick="switchActivitiesModel('secondary')">النموذج الثانوي</button>
+        </div>
+        <button type="button" class="func-icon-btn active" id="tabPlanBtn" onclick="switchView('plan')">
+          <span class="icon-circle">📁</span>
+          <span>ملف الأنشطة المدرسية</span>
+        </button>
+
+        <button type="button" class="func-icon-btn" id="tabCardBtn" onclick="switchView('cards')">
+          <span class="icon-circle">📋</span>
+          <span>بطاقة تنفيذ نشاط</span>
+        </button>
+
+        <button type="button" class="print-action-btn" onclick="printActivities()">
+          <span>🖨️</span>
+          <span>طباعة</span>
+        </button>
+
+        <button type="button" class="print-action-btn pdf-action-btn" onclick="exportActivitiesPDF()">
+          <span>📄</span>
+          <span>تصدير PDF</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- شاشة تقدم تصدير PDF -->
+  <div class="pdf-overlay" id="pdfProgressOverlay">
+    <div class="pdf-overlay-box">
+      <div style="font-size:28px;margin-bottom:6px;">📄</div>
+      <div style="font-weight:800;font-size:16px;" id="pdfProgressTitle">جاري تجهيز ملف PDF للطباعة...</div>
+      <div style="font-size:13px;color:#526570;margin-top:4px;" id="pdfProgressSub">يرجى الانتظار لحين تحويل الصفحات</div>
+      <div class="pdf-progress-track"><div class="pdf-progress-fill" id="pdfProgressFill"></div></div>
+      <div style="font-size:12px;font-weight:700;color:#0f4c5c;" id="pdfProgressPct">0%</div>
+    </div>
+  </div>
+
+  <!-- شريط جاهزية PDF المباشر -->
+  <div class="pdf-ready-banner" id="pdfReadyBanner">
+    <span id="pdfReadyLabel">✅ الملف جاهز للطباعة والحفظ:</span>
+    <a id="pdfDirectDownloadLink" href="#" download="ملف_الأنشطة_المدرسية.pdf">📥 حفظ PDF</a>
+    <button type="button" class="open-btn" onclick="openLastPdfBlob()">👁️ فتح الملف</button>
+    <button type="button" class="close-btn" onclick="closePdfReadyBanner()">✕</button>
+  </div>
+
+  <main class="workspace">
+
+    <!-- =====================================================================
+         الواجهة الأولى: ملف الأنشطة المدرسية الرسمي (التصميم الكامل والمحتوى)
+         ===================================================================== -->
+    <section id="planView" class="view-panel">
+
+      <!-- الصفحة 1: غلاف الملف وبيانات التوثيق وجدول الحصص -->
+      <article class="a4-sheet">
+        <div>
+          <div class="official-header">
+            <div class="official-top-bar">
+              <span>المملكة العربية السعودية — وزارة التعليم</span>
+              <span class="gold-tag">إدارة تعليم نجران — مدرسة آمنة بنت عفان</span>
+            </div>
+            <div class="official-title-box">ملف خطة النشاط الطلابي والتكامل المنهجي</div>
+            <div class="official-meta-strip">
+              <span>المادة: الدراسات الاجتماعية</span>
+              <span>الصفوف: الرابع – الخامس – السادس الابتدائي</span>
+              <span>الفصل الدراسي الأول 1448هـ</span>
+            </div>
+          </div>
+
+          <div class="cover-frame">
+            <div class="cover-hero">
+              <h1>التكامل المنهجي للأنشطة الصفية والإثرائية عن بُعد</h1>
+              <p>مقرر الدراسات الاجتماعية للصفوف العليا — تنفيذ عبر منصة مدرستي والكتاب المدرسي</p>
+            </div>
+
+            <!-- جدول بيانات التوثيق والمتابعة -->
+            <table class="official-table">
+              <tbody>
+                <tr class="banner-row">
+                  <td colspan="4">أولاً: بيانات التوثيق والمتابعة المدرسية</td>
+                </tr>
+                <tr>
+                  <th class="lbl">المدرسة والإدارة</th>
+                  <td class="val" contenteditable="true">مدرسة آمنة بنت عفان / إدارة تعليم نجران</td>
+                  <th class="lbl">العام الدراسي</th>
+                  <td class="val" contenteditable="true">1448هـ — الفصل الدراسي الأول</td>
+                </tr>
+                <tr>
+                  <th class="lbl">معلمة المادة</th>
+                  <td class="val" contenteditable="true">أ. أسماء ياسين الخيري</td>
+                  <th class="lbl">مديرة المدرسة</th>
+                  <td class="val" contenteditable="true">أ. البتول آل دويس</td>
+                </tr>
+                <tr>
+                  <th class="lbl">الفئة المستهدفة</th>
+                  <td class="val" contenteditable="true">طالبات الصفوف العليا (رابع – خامس – سادس)</td>
+                  <th class="lbl">آلية التنفيذ</th>
+                  <td class="val" id="planMechanismModeCell" contenteditable="true">منصة مدرستي (عن بُعد) + الكتاب المدرسي</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- جدول توزيع الحصص الأسبوعية المدمجة بالأنشطة -->
+            <table class="official-table">
+              <thead>
+                <tr>
+                  <th colspan="5">ثانياً: جدول توزيع الحصص الأسبوعية المدمجة بالأنشطة</th>
+                </tr>
+                <tr>
+                  <th>الأحد</th>
+                  <th>الاثنين</th>
+                  <th>الثلاثاء</th>
+                  <th>الأربعاء</th>
+                  <th>الخميس</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="text-align:center; font-weight:800;">
+                  <td class="val" contenteditable="true">رابع — الحصة 5<br><span class="badge-pill">شرح وتهيئة</span></td>
+                  <td class="val" contenteditable="true">سادس — الحصة 4<br><span class="badge-pill">تطبيق النشاط</span></td>
+                  <td class="val" contenteditable="true">رابع — الحصة 4<br><span class="badge-pill">تطبيق النشاط</span></td>
+                  <td class="val" contenteditable="true">خامس — الحصة 1<br><span class="badge-pill">شرح وتهيئة</span></td>
+                  <td class="val" contenteditable="true">خامس — الحصة 3<br><span class="badge-pill">تطبيق النشاط</span></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- مجالات النشاط المعتمدة وآلية التنفيذ عن بُعد -->
+            <table class="official-table">
+              <tbody>
+                <tr class="banner-row">
+                  <td colspan="2" id="planSec3BannerCell">ثالثاً: المجالات المعتمدة وآلية التنفيذ عن بُعد عبر منصة مدرستي</td>
+                </tr>
+                <tr>
+                  <th class="lbl">المجالات المعتمدة</th>
+                  <td class="val" contenteditable="true">المواطنة والحياة • الأيام والمناسبات الوطنية والعالمية • الثقافة والفنون • العلوم والتقنية • النشاط الكشفي • الرياضة والصحة</td>
+                </tr>
+                <tr>
+                  <th class="lbl" id="planSec3MechanismLbl">خطوات التنفيذ في المنصة</th>
+                  <td class="val" contenteditable="true">
+                    1. <strong>العرض والتمهيد (3 دقائق):</strong> ربط عنوان النشاط بدرس الاجتماعيات عبر شريحة أو رسالة في الدردشة.<br>
+                    2. <strong>التفاعل الرقمي (10 دقائق):</strong> طرح سؤال التحدي ومشاركة 4–6 طالبات صوتياً أو كتابياً في شات الحصة.<br>
+                    3. <strong>التوثيق والرفع:</strong> حفظ لقطات الشاشة وتعبئة بطاقة التنفيذ ورفعها عبر الأيقونة المناسبة في منصة مدرستي.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <footer class="official-footer">
+          <span>ملف النشاط الطلابي المعتمد — مدرسة آمنة بنت عفان (تعليم نجران)</span>
+          <span class="moe-badge">www.MOE.GOV.SA</span>
+        </footer>
+      </article>
+
+      <!-- الصفحة 2: الخطة الفصلية الكاملة (الأسابيع 1 إلى 10) -->
+      <article class="a4-sheet">
+        <div>
+          <div class="official-header">
+            <div class="official-top-bar">
+              <span>الخطة الفصلية للأنشطة الصفية واللاصفية (1448هـ)</span>
+              <span class="gold-tag">الجزء الأول: الأسابيع من (1) إلى (10)</span>
+            </div>
+            <div class="official-title-box">التوزيع الفصلي للأنشطة المرتبطة بمقرر الدراسات الاجتماعية</div>
+          </div>
+
+          <table class="official-table">
+            <thead>
+              <tr>
+                <th style="width:15%;">الأسبوع والتاريخ</th>
+                <th style="width:20%;">مجال النشاط والبرنامج</th>
+                <th style="width:28%;">مواضيع الدروس (رابع / خامس / سادس)</th>
+                <th style="width:37%;">آلية تنفيذ النشاط ونوعه (مدمج ومنصة)</th>
+              </tr>
+            </thead>
+            <tbody id="planPart1Body"></tbody>
+          </table>
+        </div>
+
+        <footer class="official-footer">
+          <span>المعلمة: أ. أسماء ياسين الخيري | مديرة المدرسة: أ. البتول آل دويس</span>
+          <span class="moe-badge">صفحة 2 من 3</span>
+        </footer>
+      </article>
+
+      <!-- الصفحة 3: الخطة الفصلية الكاملة (الأسابيع 11 إلى 19) + الاعتماد -->
+      <article class="a4-sheet">
+        <div>
+          <div class="official-header">
+            <div class="official-top-bar">
+              <span>الخطة الفصلية للأنشطة الصفية واللاصفية (1448هـ)</span>
+              <span class="gold-tag">الجزء الثاني: الأسابيع من (11) إلى (19)</span>
+            </div>
+            <div class="official-title-box">استكمال الخطة الفصلية واعتمادها الرسمي</div>
+          </div>
+
+          <table class="official-table">
+            <thead>
+              <tr>
+                <th style="width:15%;">الأسبوع والتاريخ</th>
+                <th style="width:20%;">مجال النشاط والبرنامج</th>
+                <th style="width:28%;">مواضيع الدروس (رابع / خامس / سادس)</th>
+                <th style="width:37%;">آلية تنفيذ النشاط ونوعه (مدمج ومنصة)</th>
+              </tr>
+            </thead>
+            <tbody id="planPart2Body"></tbody>
+          </table>
+
+          <table class="sign-grid">
+            <thead>
+              <tr>
+                <th>معلمة المادة</th>
+                <th>رائدة النشاط الطلابي</th>
+                <th>اعتماد مديرة المدرسة</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td contenteditable="true">
+                  <div><strong>الاسم:</strong> أ. أسماء ياسين الخيري</div>
+                  <div><strong>التوقيع:</strong> ....................................</div>
+                </td>
+                <td contenteditable="true">
+                  <div><strong>الاسم:</strong> ....................................</div>
+                  <div><strong>التوقيع:</strong> ....................................</div>
+                </td>
+                <td contenteditable="true">
+                  <div><strong>الاسم:</strong> أ. البتول آل دويس</div>
+                  <div><strong>التوقيع:</strong> ....................................</div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <footer class="official-footer">
+          <span>تُعتمد الخطة وتُحفظ في ملف إنجاز المعلمة وسجل النشاط الطلابي بالمدرسة</span>
+          <span class="moe-badge">صفحة 3 من 3</span>
+        </footer>
+      </article>
+    </section>
+
+    <!-- =====================================================================
+         الواجهة الثانية: بطاقة تنفيذ نشاط (النماذج الرسمية المعبأة الفعلية)
+         ===================================================================== -->
+    <section id="cardsView" class="view-panel hidden">
+      <!-- شريط تصفية الأسابيع داخل واجهة البطاقات -->
+      <div class="sub-filter-bar">
+        <span class="sub-filter-label">اختر بطاقة التنفيذ المعبأة حسب الأسبوع:</span>
+        <div class="sub-filter-btns">
+          <button type="button" class="wk-btn active" onclick="filterCards('all', this)">جميع البطاقات (8)</button>
+          <button type="button" class="wk-btn" onclick="filterCards('2', this)">أسبوع 2 (أبو بكر)</button>
+          <button type="button" class="wk-btn" onclick="filterCards('5', this)">أسبوع 5 (اليوم الوطني)</button>
+          <button type="button" class="wk-btn" onclick="filterCards('13', this)">أسبوع 13</button>
+          <button type="button" class="wk-btn" onclick="filterCards('14', this)">أسبوع 14</button>
+          <button type="button" class="wk-btn" onclick="filterCards('15', this)">أسبوع 15</button>
+          <button type="button" class="wk-btn" onclick="filterCards('16', this)">أسبوع 16</button>
+          <button type="button" class="wk-btn" onclick="filterCards('17', this)">أسبوع 17</button>
+          <button type="button" class="wk-btn" onclick="filterCards('18', this)">أسبوع 18</button>
+        </div>
+      </div>
+
+      <div id="cardsListContainer" class="view-panel"></div>
+    </section>
+
+  </main>
+
+  <script>
+const primaryFullPlanData = [
+      {
+        week: "الأسبوع 1<br>03/10 – 03/14",
+        program: "التهيئة والاستعداد (حياكم)",
+        lessons: "• رابع وسادس: التهيئة.<br>• خامس: الخلفاء الراشدون (وصف البيعة).",
+        mechanism: "نشاط تهيئة وتعارف (صفي/منصة): تهيئة الطالبات للعام الجديد، وتنفيذ نشاط للخامس حول مفهوم الشورى والبيعة في عهد الخلفاء الراشدين."
+      },
+      {
+        week: "الأسبوع 2<br>03/17 – 03/21",
+        program: "المواطنة والحياة<br>(مهارات طموحة: رحلة النجاح)",
+        lessons: "• رابع: المواطنة: الهوية الوطنية.<br>• خامس: الخليفة أبو بكر الصديق رضي الله عنه.<br>• سادس: الخلافة الراشدة: سمات الخلفاء.",
+        mechanism: "نشاط قيم وسير (إثرائي/صفي): بطاقات إثرائية لصفات أبي بكر (الصدق، العفة ص25) ومناقشة لرابع حول مفهوم الوطن والهوية الوطنية."
+      },
+      {
+        week: "الأسبوع 3<br>03/24 – 03/28",
+        program: "المواطنة والحياة<br>(سفراء الاستدامة)",
+        lessons: "• رابع: المواطنة: نظام الحكم.<br>• خامس وسادس: الخليفة عمر بن الخطاب رضي الله عنه.",
+        mechanism: "نشاط تحليل تاريخي ووطني: استنتاج معنى لقب الفاروق (ص30) وتلخيص إنجازاته، وتوضيح مفهوم الحكومة للرابع عبر خريطة مفاهيم."
+      },
+      {
+        week: "الأسبوع 4<br>04/02 – 04/06",
+        program: "الرياضة والصحة<br>(صحتي ومسؤوليتي)",
+        lessons: "• رابع: مراجعة (الرموز الوطنية).<br>• خامس وسادس: الخليفة عثمان بن عفان رضي الله عنه.",
+        mechanism: "نشاط بحث وتلخيص: إبراز سبب تسمية عثمان بـ (ذو النورين ص37) واستشهاده وتنفيذ مسابقة مراجعة تفاعلية للصف الرابع."
+      },
+      {
+        week: "الأسبوع 5<br>04/09 – 04/13",
+        program: "الأيام والمناسبات<br>اليوم الوطني (الإرث والأمجاد)",
+        lessons: "• رابع: التاريخ: مفهوم التاريخ والمؤرخ.<br>• خامس وسادس: مراجعة عامة.<br>• الخميس 04/13: إجازة اليوم الوطني.",
+        mechanism: "فعاليات اليوم الوطني (4 حصص): توثيق أمجاد الوطن وتوحيده وربط درس (المؤرخ) لرابع بتدوين تاريخ المملكة العربية السعودية."
+      },
+      {
+        week: "الأسبوع 6<br>04/16 – 04/20",
+        program: "الرياضة والصحة<br>(الإرث والأمجاد)",
+        lessons: "• رابع: التاريخ: المصادر (مفهوم الإشاعة).<br>• خامس وسادس: الدولة الأموية.",
+        mechanism: "نشاط خرائط وتفكير ناقد: تحديد عاصمة الأمويين دمشق (ص50) على الخريطة ونسبهم، ونشاط لرابع حول التثبت من المصادر ومحاربة الإشاعة."
+      },
+      {
+        week: "الأسبوع 7<br>04/23 – 04/27",
+        program: "الأيام والمناسبات<br>(يوم المعلم + صانع الأثر)",
+        lessons: "• رابع: السبب والنتيجة (مناطق المملكة).<br>• خامس وسادس: الدولة العباسية.",
+        mechanism: "نشاط خرائط وشخصيات: تحديد نسب الدولة العباسية للعباس بن عبد المطلب (ص58) وتعداد مناطق المملكة لرابع مع الاحتفاء بيوم المعلم."
+      },
+      {
+        week: "الأسبوع 8<br>04/30 – 05/04",
+        program: "الرياضة والصحة<br>(صحتي في بيئتي)",
+        lessons: "• رابع وسادس: مراجعة عامة.<br>• خامس: الحضارة الإسلامية.",
+        mechanism: "نشاط إثرائي حضاري: تصميم بطاقة/مطوية مصغرة حول خصائص الحضارة الإسلامية وإسهاماتها وحل أوراق عمل مراجعة للرابع وسادس."
+      },
+      {
+        week: "الأسبوع 9<br>05/07 – 05/11",
+        program: "النشاط الكشفي<br>(بصمتي الكشفية)",
+        lessons: "• رابع: مفهوم الجغرافيا والخريطة.<br>• خامس وسادس: الأمن ورجال الأمن.",
+        mechanism: "نشاط كشفي وجغرافي: تدريب عملي على قراءة الخريطة وتحديد الموقع للرابع واستعراض بطولات رجال الأمن وكيفية المحافظة على نعمة الأمن."
+      },
+      {
+        week: "الأسبوع 10<br>05/14 – 05/18",
+        program: "النشاط الكشفي<br>(خيمتي الجميلة)",
+        lessons: "• رابع: الموقع والجهات الأصلية.<br>• خامس: أجهزة الأمن. • سادس: مراجعة.",
+        mechanism: "نشاط تطبيقي ومواطنة: تطبيق الجهات الأصلية للرابع وتصميم بطاقة أرقام الطوارئ (الشرطة 999، الدفاع المدني 998، 111) وواجبنا تجاه الشهداء."
+      },
+      {
+        week: "الأسبوع 11<br>05/21 – 05/25",
+        program: "النشاط الكشفي<br>(بوصلة الاكتشاف)",
+        lessons: "• رابع: المكان (الأماكن السياحية).<br>• خامس وسادس: الموقع والحدود.",
+        mechanism: "نشاط البوصلة والحدود: تحديد حدود المملكة وأهمية موقعها الاستراتيجي لخامس وسادس وعرض صور لأبرز المعالم السياحية للرابع."
+      },
+      {
+        week: "الأسبوع 12<br>05/28 – 06/02",
+        program: "العلوم والتقنية<br>(إنترنت الأشياء - كن واعياً)",
+        lessons: "• رابع: البيئة وتكيف الإنسان.<br>• خامس وسادس: مظاهر السطح.",
+        mechanism: "نشاط تضاريس وبركانية (ص62): وصف المعالم التضاريسية (حمم وصخور بركانية، جبل الملساء، حرة رهط وخيبر) واستعراض جبال عسير والسودة رقمياً."
+      },
+      {
+        week: "الأسبوع 13<br>06/05 – 06/09",
+        program: "العلوم والتقنية<br>(الاستدامة وجودة الحياة)",
+        lessons: "• رابع: الحركة (نقل البضائع) ومراجعة.<br>• خامس وسادس: المناطق الرملية.",
+        mechanism: "نشاط بيئي واقتصادي (عن بُعد): وصف صحراء الربع الخالي (ص93) ومشاريع الاستدامة فيها، وتتبع وسائل وخطوط نقل البضائع في المملكة للرابع."
+      },
+      {
+        week: "الأسبوع 14<br>06/12 – 06/16",
+        program: "مناسبات وتقنية<br>(اليوم العالمي لذوي الإعاقة + AI)",
+        lessons: "• رابع: مفهوم الاقتصاد والسلع.<br>• خامس وسادس: جغرافية وطني: الأودية.",
+        mechanism: "نشاط مجتمعي وجغرافي (عن بُعد): تحديد أطول أودية المملكة (وادي الرمة ص97) وتصنيف السلع الاستهلاكية للرابع مع تعزيز دمج ذوي الإعاقة."
+      },
+      {
+        week: "الأسبوع 15<br>06/19 – 06/23",
+        program: "النادي الثقافي<br>(الذكاء الاصطناعي وتطبيقاته)",
+        lessons: "• رابع: الاقتصاد: التبادل التجاري.<br>• خامس وسادس: المناطق الساحلية والجزر.",
+        mechanism: "نشاط مقارنات واستكشاف (عن بُعد): مقارنة بين التبادل التجاري قديماً وحديثاً للرابع واستكشاف جزر فرسان (ص93) والشعب المرجانية لخامس وسادس."
+      },
+      {
+        week: "الأسبوع 16<br>06/26 – 07/01",
+        program: "مناسبات وتقنية<br>(اليوم العالمي للغة العربية + AI)",
+        lessons: "• رابع وسادس: مراجعة عامة.<br>• خامس: المناطق الإدارية الـ 13.",
+        mechanism: "نشاط الخريطة الإدارية (عن بُعد): مسابقة تحديد المناطق الإدارية الـ 13 للمملكة (ص90) لخامس وتعزيز الهوية واللغة العربية في أنشطة المراجعة."
+      },
+      {
+        week: "الأسبوع 17<br>07/04 – 07/08",
+        program: "العلوم والتقنية<br>(مشاريع الذكاء الاصطناعي)",
+        lessons: "• جميع الصفوف (رابع / خامس / سادس): مراجعة عامة شاملة.",
+        mechanism: "نشاط المراجعة التفاعلية (عن بُعد): مسابقات إلكترونية وأسئلة تفاعلية شاملة لمقررات الفصل الدراسي الأول عبر منصة مدرستي."
+      },
+      {
+        week: "الأسبوع 18 و 19<br>07/18 – 07/29",
+        program: "الختام والتقويم / الاختبارات النهائية",
+        lessons: "• الأسبوع 18: مراجعة نهائية وتقييم الأنشطة.<br>• الأسبوع 19: الاختبارات النهائية.",
+        mechanism: "التقييم والختام: تكريم الطالبات المتفاعلات رقمياً، رصد الأنشطة والواجبات في منصة مدرستي والكتاب، وإعداد التقرير الختامي."
+      }
+    ];
+
+    /* ================= بيانات بطاقات التنفيذ المعبأة الفعلية ================= */
+    
+const primaryExecutionCardsData = [
+      {
+        weekKey: "2",
+        badge: "بطاقة نشاط صفي / إثرائي — الأسبوع الثاني",
+        programName: "بطاقات إثرائية لصفات الخليفة أبي بكر الصديق رضي الله عنه (مهارات طموحة: رحلة النجاح)",
+        domain: "المواطنة والحياة — التكامل المنهجي (ص 25)",
+        sessionsCount: "حصتان (الحصة 1 يوم الأربعاء والحصة 3 يوم الخميس)",
+        term: "الفصل الدراسي الأول 1448هـ",
+        startInfo: "اليوم: الأربعاء | الأسبوع: 2 | التاريخ: 20 / 03 / 1448هـ",
+        endInfo: "اليوم: الخميس | الأسبوع: 2 | التاريخ: 21 / 03 / 1448هـ",
+        grade: "الصف الخامس الابتدائي (الحصة 1 و 3)",
+        teacher: "أسماء ياسين الخيري",
+        studentsCount: "نسبة تفاعل تتجاوز 95% من طالبات الصف الخامس",
+        disabledStudentsCount: "مشمولون بالدمج الصفي والتفاعلي",
+        parentsCount: "متابعة أسرية عبر منصة مدرستي",
+        selectedIcon: "قيمنا الغالية",
+        partnersCount: "0",
+        partnersNames: "لا يوجد (نشاط صفي وإثرائي منهجي)",
+        detailsHtml: `
+          <strong>أهداف النشاط:</strong> تعدد الطالبة أبرز صفات أبي بكر الصديق رضي الله عنه (الصدق، العفة، التواضع، الحلم)، وتستنتج أثر التحلي بالصدق والأمانة في بناء المواطن الصالح.<br>
+          <strong>خطوات التنفيذ:</strong> عرض بصري تمهيدي، توزيع بطاقات مواقف من سيرته (ص 25)، استخراج الصفة القيادية وربطها بالسلوك اليومي للطالبة وتوثيقها في منصة مدرستي.
+        `,
+        notes: "تم توثيق نماذج البطاقات الإثرائية ورصد تفاعل الطالبات في سجل المتابعة ومنصة مدرستي.",
+        signDate: "21 / 03 / 1448هـ"
+      },
+      {
+        weekKey: "5",
+        badge: "بطاقة برنامج نشاط متكامل — الأسبوع الخامس",
+        programName: "اليوم الوطني السعودي (الإرث والأمجاد)",
+        domain: "الأيام والمناسبات الوطنية — التاريخ والمواطنة",
+        sessionsCount: "4 حصص (تكامل منهجي للصفوف العليا)",
+        term: "الفصل الدراسي الأول 1448هـ",
+        startInfo: "اليوم: الأحد | الأسبوع: 5 | التاريخ: 09 / 04 / 1448هـ",
+        endInfo: "اليوم: الأربعاء | الأسبوع: 5 | التاريخ: 12 / 04 / 1448هـ",
+        grade: "طالبات الصفوف العليا (رابع – خامس – سادس)",
+        teacher: "أسماء ياسين الخيري",
+        studentsCount: "جميع طالبات الصفوف العليا المشاركات بالفعاليات",
+        disabledStudentsCount: "مشاركة شاملة وميسّرة",
+        parentsCount: "مشاركة وتفاعل الأسرة في الأعمال الوطنية",
+        selectedIcon: "قيمنا الغالية",
+        partnersCount: "0",
+        partnersNames: "مبادرات داخلية ومعرض أعمال الطالبات بالمدرسة",
+        detailsHtml: `
+          <strong>أهداف البرنامج:</strong> تعزيز قيم الانتماء والولاء للوطن والقيادة الرشيدة، وربط درس (مفهوم التاريخ والمؤرخ للصف الرابع) بتوثيق أمجاد توحيد المملكة.<br>
+          <strong>مراحل التنفيذ:</strong> عروض مرئية حول توحيد المملكة، نشاط «توثيق أمجاد الوطن» للصف الرابع، ومسابقات ثقافية وتاريخية تفاعلية للصفين الخامس والسادس.
+        `,
+        notes: "تم توثيق ألبوم صور الفعاليات والمسابقات ونماذج من مطويات ولوحات الطالبات الوطنية.",
+        signDate: "12 / 04 / 1448هـ"
+      },
+      {
+        weekKey: "13",
+        badge: "بطاقة تنفيذ عن بُعد — الأسبوع الثالث عشر",
+        programName: "الاستدامة وجودة الحياة (كن واعياً) — المناطق الرملية وحركة البضائع",
+        domain: "العلوم والتقنية / الجغرافيا",
+        sessionsCount: "حسب دليل الخطط الدراسية / الإصدار السادس (حصة نشاط مدمجة)",
+        term: "الفصل الدراسي الأول 1448هـ",
+        startInfo: "اليوم: الاثنين | الأسبوع: 13 | التاريخ: 06 / 06 / 1448هـ",
+        endInfo: "اليوم: الخميس | الأسبوع: 13 | التاريخ: 09 / 06 / 1448هـ",
+        grade: "رابع (الثلاثاء ح4) | سادس (الاثنين ح4) | خامس (الخميس ح3)",
+        teacher: "أسماء ياسين الخيري",
+        studentsCount: "...... طالبة (من كشف حضور المنصة)",
+        disabledStudentsCount: "...... طالبة",
+        parentsCount: "...... ولي أمر",
+        selectedIcon: "بنك الإثراءات",
+        partnersCount: "0",
+        partnersNames: "لا يوجد (تنفيذ إلكتروني عبر منصة مدرستي)",
+        detailsHtml: `
+          <strong>التنفيذ عن بُعد عبر منصة مدرستي:</strong><br>
+          • <strong>رابع:</strong> نشاط «رحلة البضائع في وطني» وتحديد وسائل النقل الآمنة وحماية البيئة.<br>
+          • <strong>خامس وسادس:</strong> استكشاف «صحراء الربع الخالي والمناطق الرملية» ومشاريع الاستدامة والطاقة الشمسية وحماية الغطاء النباتي.
+        `,
+        notes: "تم تنفيذ النشاط في شات الحصة الافتراضية وتوثيق مشاركات الطالبات بلقطات الشاشة.",
+        signDate: "09 / 06 / 1448هـ"
+      },
+      {
+        weekKey: "14",
+        badge: "بطاقة تنفيذ عن بُعد — الأسبوع الرابع عشر",
+        programName: "اليوم العالمي لذوي الإعاقة + الأودية والسلع الاستهلاكية",
+        domain: "الأيام والمناسبات والتقنية / الجغرافيا والاقتصاد",
+        sessionsCount: "حسب دليل الخطط الدراسية / الإصدار السادس (حصة نشاط مدمجة)",
+        term: "الفصل الدراسي الأول 1448هـ",
+        startInfo: "اليوم: الاثنين | الأسبوع: 14 | التاريخ: 13 / 06 / 1448هـ",
+        endInfo: "اليوم: الخميس | الأسبوع: 14 | التاريخ: 16 / 06 / 1448هـ",
+        grade: "رابع (الثلاثاء ح4) | سادس (الاثنين ح4) | خامس (الخميس ح3)",
+        teacher: "أسماء ياسين الخيري",
+        studentsCount: "...... طالبة (من كشف حضور المنصة)",
+        disabledStudentsCount: "...... طالبة",
+        parentsCount: "...... ولي أمر",
+        selectedIcon: "قيمنا الغالية",
+        partnersCount: "0",
+        partnersNames: "لا يوجد (تنفيذ إلكتروني عبر منصة مدرستي)",
+        detailsHtml: `
+          <strong>التنفيذ عن بُعد عبر منصة مدرستي:</strong><br>
+          • <strong>رابع:</strong> تصنيف السلع الضرورية وغير الضرورية وكتابة عبارات ترحيب ودعم لزميلاتنا من ذوي الإعاقة.<br>
+          • <strong>خامس وسادس:</strong> تحديد أطول أودية المملكة (وادي الرمة ص97) والسلامة أثناء الأمطار واقتراح مبادرات لدمج ذوي الإعاقة.
+        `,
+        notes: "شهدت الحصص تفاعلاً إنسانياً وتربوياً مميزاً في تعزيز ثقافة دمج ذوي الإعاقة.",
+        signDate: "16 / 06 / 1448هـ"
+      },
+      {
+        weekKey: "15",
+        badge: "بطاقة تنفيذ عن بُعد — الأسبوع الخامس عشر",
+        programName: "النادي الثقافي والبيئي — المناطق الساحلية والجزر والتبادل التجاري",
+        domain: "النادي الثقافي / الجغرافيا والاقتصاد",
+        sessionsCount: "حسب دليل الخطط الدراسية / الإصدار السادس (حصة نشاط مدمجة)",
+        term: "الفصل الدراسي الأول 1448هـ",
+        startInfo: "اليوم: الاثنين | الأسبوع: 15 | التاريخ: 20 / 06 / 1448هـ",
+        endInfo: "اليوم: الخميس | الأسبوع: 15 | التاريخ: 23 / 06 / 1448هـ",
+        grade: "رابع (الثلاثاء ح4) | سادس (الاثنين ح4) | خامس (الخميس ح3)",
+        teacher: "أسماء ياسين الخيري",
+        studentsCount: "...... طالبة (من كشف حضور المنصة)",
+        disabledStudentsCount: "...... طالبة",
+        parentsCount: "...... ولي أمر",
+        selectedIcon: "بنك الإثراءات",
+        partnersCount: "0",
+        partnersNames: "لا يوجد (تنفيذ إلكتروني عبر منصة مدرستي)",
+        detailsHtml: `
+          <strong>التنفيذ عن بُعد عبر منصة مدرستي:</strong><br>
+          • <strong>رابع:</strong> مقارنة بين التبادل التجاري قديماً (المقايضة) وحديثاً (التسوق الإلكتروني الآمن).<br>
+          • <strong>خامس وسادس:</strong> رحلة افتراضية إلى جزر فرسان (ص93) والشعب المرجانية وتقديم نصائح لحماية البيئة البحرية.
+        `,
+        notes: "تم توثيق إجابات الطالبات في محادثة منصة مدرستي وإرفاق الشواهد في ملف الإنجاز.",
+        signDate: "23 / 06 / 1448هـ"
+      },
+      {
+        weekKey: "16",
+        badge: "بطاقة تنفيذ عن بُعد — الأسبوع السادس عشر",
+        programName: "اليوم العالمي للغة العربية وتحدي المناطق الإدارية الـ 13",
+        domain: "الأيام والمناسبات / الجغرافيا والمراجعة",
+        sessionsCount: "حسب دليل الخطط الدراسية / الإصدار السادس (حصة نشاط مدمجة)",
+        term: "الفصل الدراسي الأول 1448هـ",
+        startInfo: "اليوم: الاثنين | الأسبوع: 16 | التاريخ: 27 / 06 / 1448هـ",
+        endInfo: "اليوم: الخميس | الأسبوع: 16 | التاريخ: 01 / 07 / 1448هـ",
+        grade: "رابع (الثلاثاء ح4) | سادس (الاثنين ح4) | خامس (الخميس ح3)",
+        teacher: "أسماء ياسين الخيري",
+        studentsCount: "...... طالبة (من كشف حضور المنصة)",
+        disabledStudentsCount: "...... طالبة",
+        parentsCount: "...... ولي أمر",
+        selectedIcon: "نادي القراءة",
+        partnersCount: "0",
+        partnersNames: "لا يوجد (تنفيذ إلكتروني عبر منصة مدرستي)",
+        detailsHtml: `
+          <strong>التنفيذ عن بُعد عبر منصة مدرستي:</strong><br>
+          • <strong>رابع وسادس:</strong> صياغة جمل وتعريفات تاريخية وجغرافية بلغة عربية فصيحة احتفاءً باليوم العالمي للغة العربية.<br>
+          • <strong>خامس:</strong> مسابقة سريعة لتحديد المناطق الإدارية الـ 13 للمملكة (ص90) بلغة سليمة.
+        `,
+        notes: "أسهم النشاط في تعزيز الاعتزاز باللغة العربية الفصحى أثناء مراجعة المفاهيم الجغرافية.",
+        signDate: "01 / 07 / 1448هـ"
+      },
+      {
+        weekKey: "17",
+        badge: "بطاقة تنفيذ عن بُعد — الأسبوع السابع عشر",
+        programName: "المراجعة التفاعلية الشاملة (مسابقات إلكترونية لمقرر الفصل الأول)",
+        domain: "العلوم والتقنية / المراجعة الشاملة",
+        sessionsCount: "حسب دليل الخطط الدراسية / الإصدار السادس (حصة نشاط مدمجة)",
+        term: "الفصل الدراسي الأول 1448هـ",
+        startInfo: "اليوم: الاثنين | الأسبوع: 17 | التاريخ: 05 / 07 / 1448هـ",
+        endInfo: "اليوم: الخميس | الأسبوع: 17 | التاريخ: 08 / 07 / 1448هـ",
+        grade: "رابع (الثلاثاء ح4) | سادس (الاثنين ح4) | خامس (الخميس ح3)",
+        teacher: "أسماء ياسين الخيري",
+        studentsCount: "...... طالبة (من كشف حضور المنصة)",
+        disabledStudentsCount: "...... طالبة",
+        parentsCount: "...... ولي أمر",
+        selectedIcon: "التطوير الذاتي",
+        partnersCount: "0",
+        partnersNames: "لا يوجد (تنفيذ إلكتروني عبر منصة مدرستي)",
+        detailsHtml: `
+          <strong>التنفيذ عن بُعد عبر منصة مدرستي:</strong><br>
+          تنفيذ جولة تحدي ومسابقة إلكترونية سريعة شملت أبرز مفاهيم التاريخ والجغرافيا والمواطنة والاقتصاد للصفوف الرابع والخامس والسادس استعداداً للاختبارات النهائية.
+        `,
+        notes: "تفاعل مرتفع من الطالبات وسرعة استجابة عالية في أسئلة المراجعة التفاعلية.",
+        signDate: "08 / 07 / 1448هـ"
+      },
+      {
+        weekKey: "18",
+        badge: "بطاقة تنفيذ عن بُعد — الأسبوع الثامن عشر (الختام)",
+        programName: "الختام والتقويم — تقييم الأنشطة وتكريم المتميزات عن بُعد",
+        domain: "التقويم والختام / المواطنة والحياة",
+        sessionsCount: "حسب دليل الخطط الدراسية / الإصدار السادس (حصة نشاط مدمجة)",
+        term: "الفصل الدراسي الأول 1448هـ",
+        startInfo: "اليوم: الاثنين | الأسبوع: 18 | التاريخ: 19 / 07 / 1448هـ",
+        endInfo: "اليوم: الخميس | الأسبوع: 18 | التاريخ: 22 / 07 / 1448هـ",
+        grade: "رابع (الثلاثاء ح4) | سادس (الاثنين ح4) | خامس (الخميس ح3)",
+        teacher: "أسماء ياسين الخيري",
+        studentsCount: "...... طالبة (إجمالي المشاركات في الفصل الأول)",
+        disabledStudentsCount: "...... طالبة",
+        parentsCount: "...... ولي أمر",
+        selectedIcon: "قيمنا الغالية",
+        partnersCount: "0",
+        partnersNames: "لا يوجد (تنفيذ إلكتروني عبر منصة مدرستي)",
+        detailsHtml: `
+          <strong>التنفيذ عن بُعد عبر منصة مدرستي:</strong><br>
+          رصد تفاعل الطالبات في الأنشطة الصفية والإثرائية والواجبات، وتقديم رسائل الشكر والتكريم الرقمي للمتميزات، وإغلاق ملف الأنشطة للفصل الدراسي الأول.
+        `,
+        notes: "اكتملت جميع متطلبات خطة النشاط وتم إعداد الشواهد والتقرير الختامي للاعتماد.",
+        signDate: "22 / 07 / 1448هـ"
+      }
+    ];
+
+    /* ================= بناء الجداول والبطاقات ================= */
+    function renderPlanTables() {
+      const part1 = fullPlanData.slice(0, 10);
+      const part2 = fullPlanData.slice(10);
+
+      const mapRow = (row) => `
+        <tr>
+          <td class="val striped" contenteditable="true" style="text-align:center; font-weight:800; color:var(--primary-dark);">${row.week}</td>
+          <td class="val striped" contenteditable="true" style="font-weight:700; color:var(--primary);">${row.program}</td>
+          <td class="val striped" contenteditable="true">${row.lessons}</td>
+          <td class="val striped" contenteditable="true">${row.mechanism}</td>
+        </tr>
+      `;
+
+      document.getElementById("planPart1Body").innerHTML = part1.map(mapRow).join("");
+      document.getElementById("planPart2Body").innerHTML = part2.map(mapRow).join("");
+    }
+
+    
+const secondaryFullPlanData = [
+      {
+        week: "الأسبوع 1<br>03/10 – 03/14",
+        program: "التهيئة والاستعداد (حياكم)",
+        lessons: "• رابع وسادس: التهيئة.<br>• خامس: الخلفاء الراشدون (وصف البيعة).",
+        mechanism: "آلية تنفيذ النشاط ونوعه (مدمج ومنصة): نشاط تهيئة وتعارف لتهيئة الطالبات للعام الجديد، وتنفيذ نشاط للخامس حول مفهوم الشورى والبيعة في عهد الخلفاء الراشدين."
+      },
+      {
+        week: "الأسبوع 2<br>03/17 – 03/21",
+        program: "المواطنة والحياة<br>(مهارات طموحة: رحلة النجاح)",
+        lessons: "• رابع: المواطنة: الهوية الوطنية.<br>• خامس: الخليفة أبو بكر الصديق رضي الله عنه.<br>• سادس: الخلافة الراشدة: سمات الخلفاء.",
+        mechanism: "آلية تنفيذ النشاط ونوعه (مدمج ومنصة): بطاقات إثرائية لصفات أبي بكر (الصدق، العفة ص25) ومناقشة لرابع حول مفهوم الوطن والهوية الوطنية."
+      },
+      {
+        week: "الأسبوع 3<br>03/24 – 03/28",
+        program: "المواطنة والحياة<br>(سفراء الاستدامة)",
+        lessons: "• رابع: المواطنة: نظام الحكم.<br>• خامس وسادس: الخليفة عمر بن الخطاب رضي الله عنه.",
+        mechanism: "آلية تنفيذ النشاط ونوعه (مدمج ومنصة): تحليل تاريخي ووطني لاستنتاج معنى لقب الفاروق (ص30) وتلخيص إنجازاته، وتوضيح مفهوم الحكومة للرابع عبر خريطة مفاهيم."
+      },
+      {
+        week: "الأسبوع 4<br>04/02 – 04/06",
+        program: "الرياضة والصحة<br>(صحتي ومسؤوليتي)",
+        lessons: "• رابع: مراجعة (الرموز الوطنية).<br>• خامس وسادس: الخليفة عثمان بن عفان رضي الله عنه.",
+        mechanism: "آلية تنفيذ النشاط ونوعه (مدمج ومنصة): بحث وتلخيص لإبراز سبب تسمية عثمان بـ (ذو النورين ص37) واستشهاده وتنفيذ مسابقة مراجعة تفاعلية للصف الرابع."
+      },
+      {
+        week: "الأسبوع 5<br>04/09 – 04/13",
+        program: "الأيام والمناسبات<br>اليوم الوطني (الإرث والأمجاد)",
+        lessons: "• رابع: التاريخ: مفهوم التاريخ والمؤرخ.<br>• خامس وسادس: مراجعة عامة.<br>• الخميس 04/13: إجازة اليوم الوطني.",
+        mechanism: "آلية تنفيذ النشاط ونوعه (مدمج ومنصة): فعاليات اليوم الوطني (4 حصص) لتوثيق أمجاد الوطن وتوحيده وربط درس (المؤرخ) لرابع بتدوين تاريخ المملكة العربية السعودية."
+      },
+      {
+        week: "الأسبوع 6<br>04/16 – 04/20",
+        program: "الرياضة والصحة<br>(الإرث والأمجاد)",
+        lessons: "• رابع: التاريخ: المصادر (مفهوم الإشاعة).<br>• خامس وسادس: الدولة الأموية.",
+        mechanism: "آلية تنفيذ النشاط ونوعه (مدمج ومنصة): خرائط وتفكير ناقد لتحديد عاصمة الأمويين دمشق (ص50) ونسبهم، ونشاط لرابع حول التثبت من المصادر ومحاربة الإشاعة."
+      },
+      {
+        week: "الأسبوع 7<br>04/23 – 04/27",
+        program: "الأيام والمناسبات<br>(يوم المعلم + صانع الأثر)",
+        lessons: "• رابع: السبب والنتيجة (مناطق المملكة).<br>• خامس وسادس: الدولة العباسية.",
+        mechanism: "آلية تنفيذ النشاط ونوعه (مدمج ومنصة): خرائط وشخصيات لتحديد نسب الدولة العباسية للعباس بن عبد المطلب (ص58) وتعداد مناطق المملكة لرابع مع الاحتفاء بيوم المعلم."
+      },
+      {
+        week: "الأسبوع 8<br>04/30 – 05/04",
+        program: "الرياضة والصحة<br>(صحتي في بيئتي)",
+        lessons: "• رابع وسادس: مراجعة عامة.<br>• خامس: الحضارة الإسلامية.",
+        mechanism: "آلية تنفيذ النشاط ونوعه (مدمج ومنصة): تصميم بطاقة/مطوية مصغرة حول خصائص الحضارة الإسلامية وإسهاماتها وحل أوراق عمل مراجعة للرابع وسادس."
+      },
+      {
+        week: "الأسبوع 9<br>05/07 – 05/11",
+        program: "النشاط الكشفي<br>(بصمتي الكشفية)",
+        lessons: "• رابع: مفهوم الجغرافيا والخريطة.<br>• خامس وسادس: الأمن ورجال الأمن.",
+        mechanism: "آلية تنفيذ النشاط ونوعه (مدمج ومنصة): تدريب عملي على قراءة الخريطة وتحديد الموقع للرابع واستعراض بطولات رجال الأمن وكيفية المحافظة على نعمة الأمن."
+      },
+      {
+        week: "الأسبوع 10<br>05/14 – 05/18",
+        program: "النشاط الكشفي<br>(خيمتي الجميلة)",
+        lessons: "• رابع: الموقع والجهات الأصلية.<br>• خامس: أجهزة الأمن. • سادس: مراجعة.",
+        mechanism: "آلية تنفيذ النشاط ونوعه (مدمج ومنصة): تطبيق الجهات الأصلية للرابع وتصميم بطاقة أرقام الطوارئ (الشرطة 999، الدفاع المدني 998، 111) وواجبنا تجاه الشهداء."
+      },
+      {
+        week: "الأسبوع 11<br>05/21 – 05/25",
+        program: "النشاط الكشفي<br>(بوصلة الاكتشاف)",
+        lessons: "• رابع: المكان (الأماكن السياحية).<br>• خامس وسادس: الموقع والحدود.",
+        mechanism: "آلية تنفيذ النشاط ونوعه (مدمج ومنصة): تحديد حدود المملكة وأهمية موقعها الاستراتيجي لخامس وسادس وعرض صور لأبرز المعالم السياحية للرابع."
+      },
+      {
+        week: "الأسبوع 12<br>05/28 – 06/02",
+        program: "العلوم والتقنية<br>(إنترنت الأشياء - كن واعياً)",
+        lessons: "• رابع: البيئة وتكيف الإنسان.<br>• خامس وسادس: مظاهر السطح.",
+        mechanism: "آلية تنفيذ النشاط ونوعه (مدمج ومنصة): وصف المعالم التضاريسية (حمم وصخور بركانية، جبل الملساء، حرة رهط وخيبر ص62) واستعراض جبال عسير والسودة رقمياً."
+      },
+      {
+        week: "الأسبوع 13<br>06/05 – 06/09",
+        program: "العلوم والتقنية<br>(الاستدامة وجودة الحياة)",
+        lessons: "• رابع: الحركة (نقل البضائع) ومراجعة.<br>• خامس وسادس: المناطق الرملية.",
+        mechanism: "آلية تنفيذ النشاط ونوعه (مدمج ومنصة): وصف صحراء الربع الخالي (ص93) ومشاريع الاستدامة فيها، وتتبع وسائل وخطوط نقل البضائع في المملكة للرابع."
+      },
+      {
+        week: "الأسبوع 14<br>06/12 – 06/16",
+        program: "مناسبات وتقنية<br>(اليوم العالمي لذوي الإعاقة + AI)",
+        lessons: "• رابع: مفهوم الاقتصاد والسلع.<br>• خامس وسادس: جغرافية وطني: الأودية.",
+        mechanism: "آلية تنفيذ النشاط ونوعه (مدمج ومنصة): تحديد أطول أودية المملكة (وادي الرمة ص97) وتصنيف السلع الاستهلاكية للرابع مع تعزيز دمج ذوي الإعاقة."
+      },
+      {
+        week: "الأسبوع 15<br>06/19 – 06/23",
+        program: "النادي الثقافي<br>(الذكاء الاصطناعي وتطبيقاته)",
+        lessons: "• رابع: الاقتصاد: التبادل التجاري.<br>• خامس وسادس: المناطق الساحلية والجزر.",
+        mechanism: "آلية تنفيذ النشاط ونوعه (مدمج ومنصة): مقارنة بين التبادل التجاري قديماً وحديثاً للرابع واستكشاف جزر فرسان (ص93) والشعب المرجانية لخامس وسادس."
+      },
+      {
+        week: "الأسبوع 16<br>06/26 – 07/01",
+        program: "مناسبات وتقنية<br>(اليوم العالمي للغة العربية + AI)",
+        lessons: "• رابع وسادس: مراجعة عامة.<br>• خامس: المناطق الإدارية الـ 13.",
+        mechanism: "آلية تنفيذ النشاط ونوعه (مدمج ومنصة): مسابقة تحديد المناطق الإدارية الـ 13 للمملكة (ص90) لخامس وتعزيز الهوية واللغة العربية في أنشطة المراجعة."
+      },
+      {
+        week: "الأسبوع 17<br>07/04 – 07/08",
+        program: "العلوم والتقنية<br>(مشاريع الذكاء الاصطناعي)",
+        lessons: "• جميع الصفوف (رابع / خامس / سادس): مراجعة عامة شاملة.",
+        mechanism: "آلية تنفيذ النشاط ونوعه (مدمج ومنصة): مسابقات إلكترونية وأسئلة تفاعلية شاملة لمقررات الفصل الدراسي الأول عبر منصة مدرستي."
+      },
+      {
+        week: "الأسبوع 18 و 19<br>07/18 – 07/29",
+        program: "الختام والتقويم / الاختبارات النهائية",
+        lessons: "• الأسبوع 18: مراجعة نهائية وتقييم الأنشطة.<br>• الأسبوع 19: الاختبارات النهائية.",
+        mechanism: "آلية تنفيذ النشاط ونوعه (مدمج ومنصة): تكريم الطالبات المتفاعلات رقمياً، رصد الأنشطة والواجبات في منصة مدرستي والكتاب، وإعداد التقرير الختامي."
+      }
+    ];
+
+    /* ================= بيانات بطاقات التنفيذ المعبأة الفعلية ================= */
+    
+const secondaryExecutionCardsData = [
+      {
+        weekKey: "2",
+        badge: "بطاقة نشاط صفي / إثرائي — الأسبوع الثاني",
+        programName: "بطاقات إثرائية لصفات الخليفة أبي بكر الصديق رضي الله عنه (مهارات طموحة: رحلة النجاح)",
+        domain: "المواطنة والحياة — التكامل المنهجي (ص 25)",
+        sessionsCount: "حصتان (الحصة 1 يوم الأربعاء والحصة 3 يوم الخميس)",
+        term: "الفصل الدراسي الأول 1448هـ",
+        startInfo: "اليوم: الأربعاء | الأسبوع: 2 | التاريخ: 20 / 03 / 1448هـ",
+        endInfo: "اليوم: الخميس | الأسبوع: 2 | التاريخ: 21 / 03 / 1448هـ",
+        grade: "الصف الخامس الابتدائي (الحصة 1 و 3)",
+        teacher: "أسماء ياسين الخيري",
+        studentsCount: "نسبة تفاعل تتجاوز 95% من طالبات الصف الخامس",
+        disabledStudentsCount: "مشمولون بالدمج الصفي والتفاعلي",
+        parentsCount: "متابعة أسرية عبر منصة مدرستي",
+        selectedIcon: "قيمنا الغالية",
+        partnersCount: "0",
+        partnersNames: "لا يوجد (نشاط صفي وإثرائي منهجي)",
+        mechanismType: "آلية تنفيذ النشاط ونوعه (مدمج ومنصة): بطاقات إثرائية لصفات أبي بكر (الصدق، العفة ص25) ومناقشة لرابع حول مفهوم الوطن والهوية الوطنية عبر منصة مدرستي والكتاب المدرسي.",
+        detailsHtml: `
+          <strong>أهداف النشاط:</strong> تعدد الطالبة أبرز صفات أبي بكر الصديق رضي الله عنه (الصدق، العفة، التواضع، الحلم)، وتستنتج أثر التحلي بالصدق والأمانة في بناء المواطن الصالح.<br>
+          <strong>خطوات التنفيذ:</strong> عرض بصري تمهيدي، توزيع بطاقات مواقف من سيرته (ص 25)، استخراج الصفة القيادية وربطها بالسلوك اليومي للطالبة وتوثيقها في منصة مدرستي.
+        `,
+        notes: "تم توثيق نماذج البطاقات الإثرائية ورصد تفاعل الطالبات في سجل المتابعة ومنصة مدرستي.",
+        signDate: "21 / 03 / 1448هـ"
+      },
+      {
+        weekKey: "5",
+        badge: "بطاقة برنامج نشاط متكامل — الأسبوع الخامس",
+        programName: "اليوم الوطني السعودي (الإرث والأمجاد)",
+        domain: "الأيام والمناسبات الوطنية — التاريخ والمواطنة",
+        sessionsCount: "4 حصص (تكامل منهجي للصفوف العليا)",
+        term: "الفصل الدراسي الأول 1448هـ",
+        startInfo: "اليوم: الأحد | الأسبوع: 5 | التاريخ: 09 / 04 / 1448هـ",
+        endInfo: "اليوم: الأربعاء | الأسبوع: 5 | التاريخ: 12 / 04 / 1448هـ",
+        grade: "طالبات الصفوف العليا (رابع – خامس – سادس)",
+        teacher: "أسماء ياسين الخيري",
+        studentsCount: "جميع طالبات الصفوف العليا المشاركات بالفعاليات",
+        disabledStudentsCount: "مشاركة شاملة وميسّرة",
+        parentsCount: "مشاركة وتفاعل الأسرة في الأعمال الوطنية",
+        selectedIcon: "قيمنا الغالية",
+        partnersCount: "0",
+        partnersNames: "مبادرات داخلية ومعرض أعمال الطالبات بالمدرسة",
+        mechanismType: "آلية تنفيذ النشاط ونوعه (مدمج ومنصة): 4 حصص لتوثيق أمجاد الوطن وتوحيده وربط درس (المؤرخ) لرابع بتدوين تاريخ المملكة العربية السعودية عبر منصة مدرستي والأنشطة الصفية.",
+        detailsHtml: `
+          <strong>أهداف البرنامج:</strong> تعزيز قيم الانتماء والولاء للوطن والقيادة الرشيدة، وربط درس (مفهوم التاريخ والمؤرخ للصف الرابع) بتوثيق أمجاد توحيد المملكة.<br>
+          <strong>مراحل التنفيذ:</strong> عروض مرئية حول توحيد المملكة، نشاط «توثيق أمجاد الوطن» للصف الرابع، ومسابقات ثقافية وتاريخية تفاعلية للصفين الخامس والسادس.
+        `,
+        notes: "تم توثيق ألبوم صور الفعاليات والمسابقات ونماذج من مطويات ولوحات الطالبات الوطنية.",
+        signDate: "12 / 04 / 1448هـ"
+      },
+      {
+        weekKey: "13",
+        badge: "بطاقة تنفيذ عن بُعد — الأسبوع الثالث عشر",
+        programName: "الاستدامة وجودة الحياة (كن واعياً) — المناطق الرملية وحركة البضائع",
+        domain: "العلوم والتقنية / الجغرافيا",
+        sessionsCount: "حسب دليل الخطط الدراسية / الإصدار السادس (حصة نشاط مدمجة)",
+        term: "الفصل الدراسي الأول 1448هـ",
+        startInfo: "اليوم: الاثنين | الأسبوع: 13 | التاريخ: 06 / 06 / 1448هـ",
+        endInfo: "اليوم: الخميس | الأسبوع: 13 | التاريخ: 09 / 06 / 1448هـ",
+        grade: "رابع (الثلاثاء ح4) | سادس (الاثنين ح4) | خامس (الخميس ح3)",
+        teacher: "أسماء ياسين الخيري",
+        studentsCount: "...... طالبة (من كشف حضور المنصة)",
+        disabledStudentsCount: "...... طالبة",
+        parentsCount: "...... ولي أمر",
+        selectedIcon: "بنك الإثراءات",
+        partnersCount: "0",
+        partnersNames: "لا يوجد (تنفيذ إلكتروني عبر منصة مدرستي)",
+        mechanismType: "آلية تنفيذ النشاط ونوعه (مدمج ومنصة): وصف صحراء الربع الخالي (ص93) ومشاريع الاستدامة فيها، وتتبع وسائل وخطوط نقل البضائع في المملكة للرابع عبر منصة مدرستي.",
+        detailsHtml: `
+          <strong>التنفيذ عن بُعد عبر منصة مدرستي:</strong><br>
+          • <strong>رابع:</strong> نشاط «رحلة البضائع في وطني» وتحديد وسائل النقل الآمنة وحماية البيئة.<br>
+          • <strong>خامس وسادس:</strong> استكشاف «صحراء الربع الخالي والمناطق الرملية» ومشاريع الاستدامة والطاقة الشمسية وحماية الغطاء النباتي.
+        `,
+        notes: "تم تنفيذ النشاط في شات الحصة الافتراضية وتوثيق مشاركات الطالبات بلقطات الشاشة.",
+        signDate: "09 / 06 / 1448هـ"
+      },
+      {
+        weekKey: "14",
+        badge: "بطاقة تنفيذ عن بُعد — الأسبوع الرابع عشر",
+        programName: "اليوم العالمي لذوي الإعاقة + الأودية والسلع الاستهلاكية",
+        domain: "الأيام والمناسبات والتقنية / الجغرافيا والاقتصاد",
+        sessionsCount: "حسب دليل الخطط الدراسية / الإصدار السادس (حصة نشاط مدمجة)",
+        term: "الفصل الدراسي الأول 1448هـ",
+        startInfo: "اليوم: الاثنين | الأسبوع: 14 | التاريخ: 13 / 06 / 1448هـ",
+        endInfo: "اليوم: الخميس | الأسبوع: 14 | التاريخ: 16 / 06 / 1448هـ",
+        grade: "رابع (الثلاثاء ح4) | سادس (الاثنين ح4) | خامس (الخميس ح3)",
+        teacher: "أسماء ياسين الخيري",
+        studentsCount: "...... طالبة (من كشف حضور المنصة)",
+        disabledStudentsCount: "...... طالبة",
+        parentsCount: "...... ولي أمر",
+        selectedIcon: "قيمنا الغالية",
+        partnersCount: "0",
+        partnersNames: "لا يوجد (تنفيذ إلكتروني عبر منصة مدرستي)",
+        mechanismType: "آلية تنفيذ النشاط ونوعه (مدمج ومنصة): تحديد أطول أودية المملكة (وادي الرمة ص97) وتصنيف السلع الاستهلاكية للرابع مع تعزيز دمج ذوي الإعاقة عبر منصة مدرستي.",
+        detailsHtml: `
+          <strong>التنفيذ عن بُعد عبر منصة مدرستي:</strong><br>
+          • <strong>رابع:</strong> تصنيف السلع الضرورية وغير الضرورية وكتابة عبارات ترحيب ودعم لزميلاتنا من ذوي الإعاقة.<br>
+          • <strong>خامس وسادس:</strong> تحديد أطول أودية المملكة (وادي الرمة ص97) والسلامة أثناء الأمطار واقتراح مبادرات لدمج ذوي الإعاقة.
+        `,
+        notes: "شهدت الحصص تفاعلاً إنسانياً وتربوياً مميزاً في تعزيز ثقافة دمج ذوي الإعاقة.",
+        signDate: "16 / 06 / 1448هـ"
+      },
+      {
+        weekKey: "15",
+        badge: "بطاقة تنفيذ عن بُعد — الأسبوع الخامس عشر",
+        programName: "النادي الثقافي والبيئي — المناطق الساحلية والجزر والتبادل التجاري",
+        domain: "النادي الثقافي / الجغرافيا والاقتصاد",
+        sessionsCount: "حسب دليل الخطط الدراسية / الإصدار السادس (حصة نشاط مدمجة)",
+        term: "الفصل الدراسي الأول 1448هـ",
+        startInfo: "اليوم: الاثنين | الأسبوع: 15 | التاريخ: 20 / 06 / 1448هـ",
+        endInfo: "اليوم: الخميس | الأسبوع: 15 | التاريخ: 23 / 06 / 1448هـ",
+        grade: "رابع (الثلاثاء ح4) | سادس (الاثنين ح4) | خامس (الخميس ح3)",
+        teacher: "أسماء ياسين الخيري",
+        studentsCount: "...... طالبة (من كشف حضور المنصة)",
+        disabledStudentsCount: "...... طالبة",
+        parentsCount: "...... ولي أمر",
+        selectedIcon: "بنك الإثراءات",
+        partnersCount: "0",
+        partnersNames: "لا يوجد (تنفيذ إلكتروني عبر منصة مدرستي)",
+        mechanismType: "آلية تنفيذ النشاط ونوعه (مدمج ومنصة): مقارنة بين التبادل التجاري قديماً وحديثاً للرابع واستكشاف جزر فرسان (ص93) والشعب المرجانية لخامس وسادس عبر منصة مدرستي.",
+        detailsHtml: `
+          <strong>التنفيذ عن بُعد عبر منصة مدرستي:</strong><br>
+          • <strong>رابع:</strong> مقارنة بين التبادل التجاري قديماً (المقايضة) وحديثاً (التسوق الإلكتروني الآمن).<br>
+          • <strong>خامس وسادس:</strong> رحلة افتراضية إلى جزر فرسان (ص93) والشعب المرجانية وتقديم نصائح لحماية البيئة البحرية.
+        `,
+        notes: "تم توثيق إجابات الطالبات في محادثة منصة مدرستي وإرفاق الشواهد في ملف الإنجاز.",
+        signDate: "23 / 06 / 1448هـ"
+      },
+      {
+        weekKey: "16",
+        badge: "بطاقة تنفيذ عن بُعد — الأسبوع السادس عشر",
+        programName: "اليوم العالمي للغة العربية وتحدي المناطق الإدارية الـ 13",
+        domain: "الأيام والمناسبات / الجغرافيا والمراجعة",
+        sessionsCount: "حسب دليل الخطط الدراسية / الإصدار السادس (حصة نشاط مدمجة)",
+        term: "الفصل الدراسي الأول 1448هـ",
+        startInfo: "اليوم: الاثنين | الأسبوع: 16 | التاريخ: 27 / 06 / 1448هـ",
+        endInfo: "اليوم: الخميس | الأسبوع: 16 | التاريخ: 01 / 07 / 1448هـ",
+        grade: "رابع (الثلاثاء ح4) | سادس (الاثنين ح4) | خامس (الخميس ح3)",
+        teacher: "أسماء ياسين الخيري",
+        studentsCount: "...... طالبة (من كشف حضور المنصة)",
+        disabledStudentsCount: "...... طالبة",
+        parentsCount: "...... ولي أمر",
+        selectedIcon: "نادي القراءة",
+        partnersCount: "0",
+        partnersNames: "لا يوجد (تنفيذ إلكتروني عبر منصة مدرستي)",
+        mechanismType: "آلية تنفيذ النشاط ونوعه (مدمج ومنصة): مسابقة تحديد المناطق الإدارية الـ 13 للمملكة (ص90) لخامس وتعزيز الهوية واللغة العربية في أنشطة المراجعة عبر منصة مدرستي.",
+        detailsHtml: `
+          <strong>التنفيذ عن بُعد عبر منصة مدرستي:</strong><br>
+          • <strong>رابع وسادس:</strong> صياغة جمل وتعريفات تاريخية وجغرافية بلغة عربية فصيحة احتفاءً باليوم العالمي للغة العربية.<br>
+          • <strong>خامس:</strong> مسابقة سريعة لتحديد المناطق الإدارية الـ 13 للمملكة (ص90) بلغة سليمة.
+        `,
+        notes: "أسهم النشاط في تعزيز الاعتزاز باللغة العربية الفصحى أثناء مراجعة المفاهيم الجغرافية.",
+        signDate: "01 / 07 / 1448هـ"
+      },
+      {
+        weekKey: "17",
+        badge: "بطاقة تنفيذ عن بُعد — الأسبوع السابع عشر",
+        programName: "المراجعة التفاعلية الشاملة (مسابقات إلكترونية لمقرر الفصل الأول)",
+        domain: "العلوم والتقنية / المراجعة الشاملة",
+        sessionsCount: "حسب دليل الخطط الدراسية / الإصدار السادس (حصة نشاط مدمجة)",
+        term: "الفصل الدراسي الأول 1448هـ",
+        startInfo: "اليوم: الاثنين | الأسبوع: 17 | التاريخ: 05 / 07 / 1448هـ",
+        endInfo: "اليوم: الخميس | الأسبوع: 17 | التاريخ: 08 / 07 / 1448هـ",
+        grade: "رابع (الثلاثاء ح4) | سادس (الاثنين ح4) | خامس (الخميس ح3)",
+        teacher: "أسماء ياسين الخيري",
+        studentsCount: "...... طالبة (من كشف حضور المنصة)",
+        disabledStudentsCount: "...... طالبة",
+        parentsCount: "...... ولي أمر",
+        selectedIcon: "التطوير الذاتي",
+        partnersCount: "0",
+        partnersNames: "لا يوجد (تنفيذ إلكتروني عبر منصة مدرستي)",
+        mechanismType: "آلية تنفيذ النشاط ونوعه (مدمج ومنصة): مسابقات إلكترونية وأسئلة تفاعلية شاملة لمقررات الفصل الدراسي الأول عبر منصة مدرستي.",
+        detailsHtml: `
+          <strong>التنفيذ عن بُعد عبر منصة مدرستي:</strong><br>
+          تنفيذ جولة تحدي ومسابقة إلكترونية سريعة شملت أبرز مفاهيم التاريخ والجغرافيا والمواطنة والاقتصاد للصفوف الرابع والخامس والسادس استعداداً للاختبارات النهائية.
+        `,
+        notes: "تفاعل مرتفع من الطالبات وسرعة استجابة عالية في أسئلة المراجعة التفاعلية.",
+        signDate: "08 / 07 / 1448هـ"
+      },
+      {
+        weekKey: "18",
+        badge: "بطاقة تنفيذ عن بُعد — الأسبوع الثامن عشر (الختام)",
+        programName: "الختام والتقويم — تقييم الأنشطة وتكريم المتميزات عن بُعد",
+        domain: "التقويم والختام / المواطنة والحياة",
+        sessionsCount: "حسب دليل الخطط الدراسية / الإصدار السادس (حصة نشاط مدمجة)",
+        term: "الفصل الدراسي الأول 1448هـ",
+        startInfo: "اليوم: الاثنين | الأسبوع: 18 | التاريخ: 19 / 07 / 1448هـ",
+        endInfo: "اليوم: الخميس | الأسبوع: 18 | التاريخ: 22 / 07 / 1448هـ",
+        grade: "رابع (الثلاثاء ح4) | سادس (الاثنين ح4) | خامس (الخميس ح3)",
+        teacher: "أسماء ياسين الخيري",
+        studentsCount: "...... طالبة (إجمالي المشاركات في الفصل الأول)",
+        disabledStudentsCount: "...... طالبة",
+        parentsCount: "...... ولي أمر",
+        selectedIcon: "قيمنا الغالية",
+        partnersCount: "0",
+        partnersNames: "لا يوجد (تنفيذ إلكتروني عبر منصة مدرستي)",
+        mechanismType: "آلية تنفيذ النشاط ونوعه (مدمج ومنصة): تكريم الطالبات المتفاعلات رقمياً، رصد الأنشطة والواجبات في منصة مدرستي والكتاب، وإعداد التقرير الختامي.",
+        detailsHtml: `
+          <strong>التنفيذ عن بُعد عبر منصة مدرستي:</strong><br>
+          رصد تفاعل الطالبات في الأنشطة الصفية والإثرائية والواجبات، وتقديم رسائل الشكر والتكريم الرقمي للمتميزات، وإغلاق ملف الأنشطة للفصل الدراسي الأول.
+        `,
+        notes: "اكتملت جميع متطلبات خطة النشاط وتم إعداد الشواهد والتقرير الختامي للاعتماد.",
+        signDate: "22 / 07 / 1448هـ"
+      }
+    ];
+
+    /* ================= بناء الجداول والبطاقات ================= */
+    function renderPlanTables() {
+      const part1 = fullPlanData.slice(0, 10);
+      const part2 = fullPlanData.slice(10);
+
+      const mapRow = (row) => `
+        <tr>
+          <td class="val striped" style="text-align:center; font-weight:800; color:var(--primary-dark);">${row.week}</td>
+          <td class="val striped" style="font-weight:700; color:var(--primary);">${row.program}</td>
+          <td class="val striped">${row.lessons}</td>
+          <td class="val striped">${row.mechanism}</td>
+        </tr>
+      `;
+
+      document.getElementById("planPart1Body").innerHTML = part1.map(mapRow).join("");
+      document.getElementById("planPart2Body").innerHTML = part2.map(mapRow).join("");
+    }
+
+    
+const platformIcons = ["بنك الإثراءات", "التطوير الذاتي", "قيمنا الغالية", "نادي القراءة"];
+
+    function renderPlatformIcons(selected) {
+      return `
+        <div class="icons-grid">
+          ${platformIcons.map(name => {
+            const active = name === selected;
+            return `
+              <div class="icon-choice ${active ? 'checked' : ''}">
+                <span class="chk-box">${active ? '✓' : ''}</span>
+                <span>${name}</span>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function renderExecutionCards() {
+      const container = document.getElementById("cardsListContainer");
+      container.innerHTML = executionCardsData.map(card => `
+        <article class="a4-sheet exec-card" data-wk="${card.weekKey}">
+          <div>
+            <div class="official-header">
+              <div class="official-top-bar">
+                <span>المملكة العربية السعودية — وزارة التعليم</span>
+                <span class="gold-tag">إدارة تعليم نجران | مدرسة آمنة بنت عفان</span>
+              </div>
+              <div class="official-title-box">بطاقة تنفيذ برنامج نشاط طلابي</div>
+              <div class="official-meta-strip">
+                <span>${card.badge}</span>
+                <span>المادة: الدراسات الاجتماعية</span>
+                <span>التنفيذ: عن بُعد (منصة مدرستي)</span>
+              </div>
+            </div>
+
+            <table class="official-table">
+              <tbody>
+                <tr>
+                  <th class="lbl">اسم البرنامج</th>
+                  <td class="val" colspan="3">${card.programName}</td>
+                </tr>
+                <tr>
+                  <th class="lbl">المجال</th>
+                  <td class="val">${card.domain}</td>
+                  <th class="lbl">الفصل الدراسي</th>
+                  <td class="val">${card.term}</td>
+                </tr>
+                <tr>
+                  <th class="lbl">عدد حصص البرنامج</th>
+                  <td class="val" colspan="3">${card.sessionsCount}</td>
+                </tr>
+                <tr>
+                  <th class="lbl">بداية التنفيذ</th>
+                  <td class="val">${card.startInfo}</td>
+                  <th class="lbl">نهاية التنفيذ</th>
+                  <td class="val">${card.endInfo}</td>
+                </tr>
+                <tr>
+                  <th class="lbl">الصف</th>
+                  <td class="val">${card.grade}</td>
+                  <th class="lbl">المعلم/ة المنفذ/ة</th>
+                  <td class="val">${card.teacher}</td>
+                </tr>
+                <tr>
+                  <th class="lbl">آلية تنفيذ النشاط ونوعه (مدمج ومنصة)</th>
+                  <td class="val" colspan="3">${card.mechanismType}</td>
+                </tr>
+
+                <tr class="banner-row">
+                  <td colspan="4">بيانات المشاركة والتنفيذ عبر منصة مدرستي</td>
+                </tr>
+
+                <tr>
+                  <th class="lbl">عدد الطلبة المشاركين</th>
+                  <td class="val">${card.studentsCount}</td>
+                  <th class="lbl">عدد الطلبة المشاركين من ذوي الإعاقة</th>
+                  <td class="val">${card.disabledStudentsCount}</td>
+                </tr>
+                <tr>
+                  <th class="lbl">عدد أولياء الأمور المشاركين في البرنامج</th>
+                  <td class="val">${card.parentsCount}</td>
+                  <th class="lbl">عند تنفيذ المشاركة عبر منصة مدرستي ما هي أيقونة التنفيذ</th>
+                  <td class="val">${renderPlatformIcons(card.selectedIcon)}</td>
+                </tr>
+                <tr>
+                  <th class="lbl">عدد الشراكات المجتمعية</th>
+                  <td class="val">${card.partnersCount}</td>
+                  <th class="lbl">أسماء الشراكات المجتمعية</th>
+                  <td class="val">${card.partnersNames}</td>
+                </tr>
+                <tr>
+                  <th class="lbl">وصف التنفيذ والأثر</th>
+                  <td class="val" colspan="3">
+                    <div class="highlight-note">${card.detailsHtml}</div>
+                  </td>
+                </tr>
+                <tr>
+                  <th class="lbl">ملاحظات</th>
+                  <td class="val" colspan="3">${card.notes}</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <table class="sign-grid">
+              <thead>
+                <tr>
+                  <th>المعلم/ة المنفذ/ة</th>
+                  <th>رائد/ة النشاط</th>
+                  <th>مديرة المدرسة</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div><strong>الاسم:</strong> ${card.teacher}</div>
+                    <div><strong>التاريخ:</strong> ${card.signDate}</div>
+                    <div><strong>التوقيع:</strong> ....................................</div>
+                  </td>
+                  <td>
+                    <div><strong>الاسم:</strong> ....................................</div>
+                    <div><strong>التاريخ:</strong> ..... / ..... / 1448هـ</div>
+                    <div><strong>التوقيع:</strong> ....................................</div>
+                  </td>
+                  <td>
+                    <div><strong>الاسم:</strong> أ. البتول آل دويس</div>
+                    <div><strong>التاريخ:</strong> ..... / ..... / 1448هـ</div>
+                    <div><strong>التوقيع:</strong> ....................................</div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <footer class="official-footer">
+            <span>• يتم تعبئة هذه البطاقة عند استكمال الحصص المخصصة للبرنامج وفق ما ورد للبرنامج من حصص في دليل الخطط الدراسية / الإصدار السادس.</span>
+            <span class="moe-badge">www.MOE.GOV.SA</span>
+          </footer>
+        </article>
+      `).join("");
+    }
+
+    let currentActiveView = "plan";
+    let currentWeekFilter = "all";
+    let isExportingPdf = false;
+    let lastPdfBlobUrl = null;
+
+    /* ================= وظيفة التبديل بين الأيقونتين ================= */
+    function switchView(viewName, skipScroll) {
+      const planView = document.getElementById("planView");
+      const cardsView = document.getElementById("cardsView");
+      const tabPlanBtn = document.getElementById("tabPlanBtn");
+      const tabCardBtn = document.getElementById("tabCardBtn");
+
+      currentActiveView = (viewName === "cards") ? "cards" : "plan";
+
+      if (currentActiveView === "plan") {
+        planView.classList.remove("hidden");
+        cardsView.classList.add("hidden");
+        tabPlanBtn.classList.add("active");
+        tabCardBtn.classList.remove("active");
+      } else {
+        planView.classList.add("hidden");
+        cardsView.classList.remove("hidden");
+        tabPlanBtn.classList.remove("active");
+        tabCardBtn.classList.add("active");
+      }
+
+      closePdfReadyBanner();
+      try {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: "schoolActivitiesViewChanged", view: currentActiveView }, "*");
+        }
+      } catch (e) {}
+
+      if (!skipScroll) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    /* ================= تصفية بطاقات التنفيذ حسب الأسبوع ================= */
+    function filterCards(wk, btn) {
+      currentWeekFilter = wk || "all";
+      document.querySelectorAll(".wk-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+
+      document.querySelectorAll(".exec-card").forEach(card => {
+        if (wk === "all" || card.dataset.wk === wk) {
+          card.classList.remove("hidden-card");
+        } else {
+          card.classList.add("hidden-card");
+        }
+      });
+    }
+
+    /* ================= الطباعة وتصدير PDF الموثوق ================= */
+    function getActivePrintableSheets() {
+      if (currentActiveView === "cards") {
+        return Array.from(document.querySelectorAll("#cardsView .exec-card:not(.hidden-card)"));
+      }
+      return Array.from(document.querySelectorAll("#planView .a4-sheet"));
+    }
+
+    function openLastPdfBlob() {
+      if (!lastPdfBlobUrl) return;
+      let w = null;
+      try {
+        w = window.open(lastPdfBlobUrl, "_blank", "noopener,noreferrer");
+      } catch (e) {
+        w = null;
+      }
+      if (!w) {
+        const a = document.getElementById("pdfDirectDownloadLink");
+        if (a) a.click();
+      }
+    }
+
+    function closePdfReadyBanner() {
+      document.getElementById("pdfReadyBanner")?.classList.remove("show");
+    }
+
+    function loadExternalScript(src) {
+      return new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = src;
+        s.async = true;
+        s.onload = resolve;
+        s.onerror = reject;
+        document.head.appendChild(s);
+      });
+    }
+
+    async function ensurePdfLibrariesLoaded() {
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        await loadExternalScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+      }
+      if (typeof window.html2canvas !== "function") {
+        await loadExternalScript("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");
+      }
+      if (!window.jspdf || !window.jspdf.jsPDF || typeof window.html2canvas !== "function") {
+        throw new Error("تعذر تحميل مكتبات PDF");
+      }
+    }
+
+    async function ensureExportFontsLoaded() {
+      try {
+        if (document.fonts && typeof document.fonts.load === "function") {
+          await Promise.allSettled([
+            document.fonts.load("400 14px Cairo"),
+            document.fonts.load("600 14px Cairo"),
+            document.fonts.load("700 14px Cairo"),
+            document.fonts.load("800 16px Cairo")
+          ]);
+        }
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+      } catch (e) {}
+    }
+
+    function appendCanvasProportionalToPdf(pdf, canvas, isFirstPage) {
+      const pageWmm = 210;
+      const pageHmm = 297;
+      const maxAspectRatio = pageHmm / pageWmm;
+      const canvasRatio = canvas.height / Math.max(1, canvas.width);
+
+      if (canvasRatio <= maxAspectRatio + 0.03) {
+        if (!isFirstPage) pdf.addPage("a4", "p");
+        let renderW = pageWmm;
+        let renderH = canvasRatio * pageWmm;
+        if (renderH > pageHmm) {
+          renderH = pageHmm;
+          renderW = pageHmm / canvasRatio;
+        }
+        const offsetX = Math.max(0, (pageWmm - renderW) / 2);
+        const offsetY = Math.max(0, (pageHmm - renderH) / 2);
+        const imgData = canvas.toDataURL("image/jpeg", 0.9);
+        pdf.addImage(imgData, "JPEG", offsetX, offsetY, renderW, renderH, undefined, "FAST");
+        return;
+      }
+
+      const sliceMaxPxH = Math.floor(pageHmm * (canvas.width / pageWmm));
+      let yPx = 0;
+      let firstSlice = true;
+      while (yPx < canvas.height) {
+        const sliceH = Math.min(sliceMaxPxH, canvas.height - yPx);
+        if (sliceH <= 8) break;
+        const sliceCanvas = document.createElement("canvas");
+        sliceCanvas.width = canvas.width;
+        sliceCanvas.height = sliceMaxPxH;
+        const ctx = sliceCanvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, sliceCanvas.width, sliceCanvas.height);
+        ctx.drawImage(canvas, 0, yPx, canvas.width, sliceH, 0, 0, canvas.width, sliceH);
+
+        if (!isFirstPage || !firstSlice) {
+          pdf.addPage("a4", "p");
+        }
+        const imgData = sliceCanvas.toDataURL("image/jpeg", 0.9);
+        pdf.addImage(imgData, "JPEG", 0, 0, pageWmm, pageHmm, undefined, "FAST");
+        yPx += sliceH;
+        firstSlice = false;
+      }
+    }
+
+    async function exportActivitiesPDF(fromPrintFallback) {
+      if (isExportingPdf) return;
+      isExportingPdf = true;
+
+      const overlay = document.getElementById("pdfProgressOverlay");
+      const titleEl = document.getElementById("pdfProgressTitle");
+      const subEl = document.getElementById("pdfProgressSub");
+      const fillEl = document.getElementById("pdfProgressFill");
+      const pctEl = document.getElementById("pdfProgressPct");
+
+      if (document.activeElement && typeof document.activeElement.blur === "function") {
+        document.activeElement.blur();
+      }
+      closePdfReadyBanner();
+
+      if (overlay) overlay.classList.add("show");
+      if (titleEl) {
+        titleEl.textContent = fromPrintFallback
+          ? "جاري تجهيز نسخة PDF جاهزة للطباعة..."
+          : (currentActiveView === "cards" ? "جاري تصدير بطاقات تنفيذ النشاط PDF..." : "جاري تصدير ملف الأنشطة المدرسية PDF...");
+      }
+      if (subEl) subEl.textContent = "يرجى الانتظار لحظات حتى تكتمل كل الصفحات";
+      if (fillEl) fillEl.style.width = "5%";
+      if (pctEl) pctEl.textContent = "5%";
+
+      document.documentElement.classList.add("pdf-exporting");
+      document.body.classList.add("pdf-exporting");
+
+      const pruneClone = (clonedDoc) => {
+        clonedDoc.querySelectorAll(".app-topbar, .sub-filter-bar, .pdf-overlay, .pdf-ready-banner").forEach(n => n.remove());
+        const target = clonedDoc.querySelector('[data-h2c-target="1"]');
+        if (target) {
+          target.style.width = "794px";
+          target.style.minWidth = "794px";
+          target.style.maxWidth = "794px";
+          target.style.margin = "0";
+          target.style.boxShadow = "none";
+          target.style.borderRadius = "0";
+        }
+      };
+
+      try {
+        await ensurePdfLibrariesLoaded();
+        await ensureExportFontsLoaded();
+        await new Promise(r => requestAnimationFrame(r));
+
+        const sheets = getActivePrintableSheets();
+        if (!sheets.length) throw new Error("لا توجد صفحات نشطة للتصدير");
+
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ orientation: "p", unit: "mm", format: "a4", compress: true });
+        let isFirstPdfPage = true;
+
+        for (let i = 0; i < sheets.length; i++) {
+          const sheetEl = sheets[i];
+          const pct = Math.round(((i + 1) / sheets.length) * 94);
+          if (subEl) subEl.textContent = `جاري تجهيز الصفحة ${i + 1} من ${sheets.length}...`;
+          if (fillEl) fillEl.style.width = `${pct}%`;
+          if (pctEl) pctEl.textContent = `${pct}%`;
+
+          await new Promise(r => requestAnimationFrame(r));
+
+          const prevMinHeight = sheetEl.style.minHeight;
+          const prevHeight = sheetEl.style.height;
+          sheetEl.style.setProperty("height", "auto", "important");
+          sheetEl.style.setProperty("min-height", "1123px", "important");
+
+          const captureW = 794;
+          const captureH = Math.max(1123, sheetEl.scrollHeight);
+
+          sheetEl.setAttribute("data-h2c-target", "1");
+          let canvas;
+          try {
+            canvas = await window.html2canvas(sheetEl, {
+              scale: 1.5,
+              useCORS: true,
+              allowTaint: false,
+              backgroundColor: "#ffffff",
+              imageTimeout: 2500,
+              width: captureW,
+              height: captureH,
+              windowWidth: captureW,
+              windowHeight: captureH,
+              scrollX: 0,
+              scrollY: 0,
+              logging: false,
+              onclone: pruneClone
+            });
+          } finally {
+            sheetEl.removeAttribute("data-h2c-target");
+            sheetEl.style.minHeight = prevMinHeight;
+            sheetEl.style.height = prevHeight;
+          }
+
+          appendCanvasProportionalToPdf(pdf, canvas, isFirstPdfPage);
+          isFirstPdfPage = false;
+        }
+
+        if (subEl) subEl.textContent = "جاري حفظ ملف PDF...";
+        if (fillEl) fillEl.style.width = "100%";
+        if (pctEl) pctEl.textContent = "100%";
+
+        let filename = "ملف_الأنشطة_المدرسية.pdf";
+        if (currentActiveView === "cards") {
+          filename = (currentWeekFilter && currentWeekFilter !== "all")
+            ? `بطاقة_تنفيذ_نشاط_الأسبوع_${currentWeekFilter}.pdf`
+            : "بطاقات_تنفيذ_النشاط.pdf";
+        }
+
+        const pdfBlob = pdf.output("blob");
+        if (lastPdfBlobUrl) {
+          try { URL.revokeObjectURL(lastPdfBlobUrl); } catch (e) {}
+        }
+        lastPdfBlobUrl = URL.createObjectURL(pdfBlob);
+
+        const dlLink = document.getElementById("pdfDirectDownloadLink");
+        const readyLabel = document.getElementById("pdfReadyLabel");
+        if (dlLink) {
+          dlLink.href = lastPdfBlobUrl;
+          dlLink.download = filename;
+        }
+        if (readyLabel) {
+          readyLabel.textContent = `✅ جاهز للطباعة والحفظ (${sheets.length} صفحة):`;
+        }
+        document.getElementById("pdfReadyBanner")?.classList.add("show");
+
+        try {
+          pdf.save(filename);
+        } catch (saveErr) {
+          if (dlLink) dlLink.click();
+        }
+      } catch (err) {
+        const readyLabel = document.getElementById("pdfReadyLabel");
+        if (readyLabel) readyLabel.textContent = "❌ تعذر التصدير التلقائي، يرجى فتح الصفحة في تبويب مستقل للطباعة";
+        document.getElementById("pdfReadyBanner")?.classList.add("show");
+      } finally {
+        document.documentElement.classList.remove("pdf-exporting");
+        document.body.classList.remove("pdf-exporting");
+        if (overlay) overlay.classList.remove("show");
+        isExportingPdf = false;
+      }
+    }
+
+    function buildParentPrintPayload() {
+      const styleTags = Array.from(document.querySelectorAll("style"))
+        .map(s => s.outerHTML)
+        .join("\n");
+      const sheets = getActivePrintableSheets();
+      const viewClass = currentActiveView === "cards" ? "cards-print" : "plan-print";
+      const sheetsHtml = sheets.map(el => el.outerHTML).join("\n");
+      return {
+        stylesHtml: styleTags,
+        bodyHtml: `<div class="edu-direct-sheet-wrap ${viewClass}" dir="rtl">${sheetsHtml}</div>`
+      };
+    }
+
+    function printActivities() {
+      if (document.activeElement && typeof document.activeElement.blur === "function") {
+        document.activeElement.blur();
+      }
+      closePdfReadyBanner();
+
+      let nativePrintTriggered = false;
+      const markTriggered = () => { nativePrintTriggered = true; };
+      window.addEventListener("beforeprint", markTriggered, { once: true });
+
+      let mql = null;
+      const mqlHandler = (ev) => { if (ev.matches) nativePrintTriggered = true; };
+      try {
+        if (window.matchMedia) {
+          mql = window.matchMedia("print");
+          if (mql && typeof mql.addEventListener === "function") {
+            mql.addEventListener("change", mqlHandler);
+          }
+        }
+      } catch (e) {}
+
+      try {
+        window.focus();
+        window.print();
+      } catch (e) {}
+
+      setTimeout(() => {
+        try {
+          window.removeEventListener("beforeprint", markTriggered);
+          if (mql && typeof mql.removeEventListener === "function") {
+            mql.removeEventListener("change", mqlHandler);
+          }
+        } catch (e) {}
+
+        if (nativePrintTriggered) return;
+
+        try {
+          if (window.parent && window.parent !== window && typeof window.parent.printActivitiesViaParent === "function") {
+            const payload = buildParentPrintPayload();
+            window.parent.printActivitiesViaParent(payload.stylesHtml, payload.bodyHtml, () => {
+              exportActivitiesPDF(true);
+            });
+            return;
+          }
+        } catch (e) {}
+
+        exportActivitiesPDF(true);
+      }, 450);
+    }
+
+    renderPlanTables();
+    renderExecutionCards();
+
+    (function initViewFromUrl() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const viewParam = params.get("view");
+        if (viewParam === "cards" || viewParam === "plan") {
+          switchView(viewParam, true);
+        }
+        if (params.get("autoprint") === "1") {
+          setTimeout(() => printActivities(), 500);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
+
+    const ACTIVITIES_MODEL_STORAGE_KEY = "activities_active_model_v1";
+    let activeActivitiesModel = "primary";
+
+    function getActivePlanData() {
+      return activeActivitiesModel === "secondary" ? secondaryFullPlanData : primaryFullPlanData;
+    }
+
+    function getActiveCardsData() {
+      return activeActivitiesModel === "secondary" ? secondaryExecutionCardsData : primaryExecutionCardsData;
+    }
+
+    function applyPlanSectionTextsForModel() {
+      const modeCell = document.getElementById("planMechanismModeCell");
+      const sec3Banner = document.getElementById("planSec3BannerCell");
+      const sec3Lbl = document.getElementById("planSec3MechanismLbl");
+      if (activeActivitiesModel === "secondary") {
+        if (modeCell) modeCell.textContent = "آلية تنفيذ النشاط ونوعه (مدمج ومنصة) + الكتاب المدرسي";
+        if (sec3Banner) sec3Banner.textContent = "ثالثاً: المجالات المعتمدة وآلية تنفيذ النشاط ونوعه (مدمج ومنصة)";
+        if (sec3Lbl) sec3Lbl.textContent = "آلية تنفيذ النشاط ونوعه (مدمج ومنصة)";
+      } else {
+        if (modeCell) modeCell.textContent = "منصة مدرستي (عن بُعد) + الكتاب المدرسي";
+        if (sec3Banner) sec3Banner.textContent = "ثالثاً: المجالات المعتمدة وآلية التنفيذ عن بُعد عبر منصة مدرستي";
+        if (sec3Lbl) sec3Lbl.textContent = "خطوات التنفيذ في المنصة";
+      }
+      const pBtn = document.getElementById("btnActModelPrimary");
+      const sBtn = document.getElementById("btnActModelSecondary");
+      if (pBtn) pBtn.classList.toggle("active", activeActivitiesModel === "primary");
+      if (sBtn) sBtn.classList.toggle("active", activeActivitiesModel === "secondary");
+    }
+
+    function switchActivitiesModel(model, silent) {
+      const nextModel = model === "secondary" ? "secondary" : "primary";
+      activeActivitiesModel = nextModel;
+      try { localStorage.setItem(ACTIVITIES_MODEL_STORAGE_KEY, activeActivitiesModel); } catch (e) {}
+      applyPlanSectionTextsForModel();
+      renderPlanTables();
+      renderExecutionCards();
+      if (currentWeekFilter && currentWeekFilter !== "all") {
+        const activeWkBtn = document.querySelector(".wk-btn.active");
+        filterCards(currentWeekFilter, activeWkBtn);
+      }
+      if (!silent) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function renderPlanTables() {
+      const planList = getActivePlanData();
+      const firstHalf = planList.slice(0, 9);
+      const secondHalf = planList.slice(9);
+
+      const mapRow = (row) => `
+        <tr>
+          <td class="val striped" contenteditable="true" style="text-align:center; font-weight:800; color:var(--primary-dark);">${row.week}</td>
+          <td class="val striped" contenteditable="true" style="font-weight:700; color:var(--primary);">${row.program}</td>
+          <td class="val striped" contenteditable="true">${row.lessons}</td>
+          <td class="val striped" contenteditable="true">${row.mechanism}</td>
+        </tr>
+      `;
+
+      document.getElementById("planTablePage2Body").innerHTML = firstHalf.map(mapRow).join("");
+      document.getElementById("planTablePage3Body").innerHTML = secondHalf.map(mapRow).join("");
+    }
+
+    function renderPlatformIcons(selected) {
+      return `
+        <div class="icons-grid">
+          ${platformIcons.map(name => {
+            const active = name === selected;
+            return `
+              <div class="icon-choice ${active ? 'checked' : ''}" onclick="togglePlatformIcon(this)">
+                <span class="chk-box">${active ? '✓' : ''}</span>
+                <span>${name}</span>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function togglePlatformIcon(el) {
+      const grid = el.closest(".icons-grid");
+      if (!grid) return;
+      grid.querySelectorAll(".icon-choice").forEach(choice => {
+        choice.classList.remove("checked");
+        const box = choice.querySelector(".chk-box");
+        if (box) box.textContent = "";
+      });
+      el.classList.add("checked");
+      const box = el.querySelector(".chk-box");
+      if (box) box.textContent = "✓";
+    }
+
+    function renderExecutionCards() {
+      const container = document.getElementById("cardsListContainer");
+      const cards = getActiveCardsData();
+      container.innerHTML = cards.map(card => `
+        <article class="a4-sheet exec-card" data-wk="${card.weekKey}">
+          <div>
+            <div class="official-header">
+              <div class="official-top-bar">
+                <span>المملكة العربية السعودية — وزارة التعليم</span>
+                <span class="gold-tag">${card.weekLabel} | الصفوف العليا</span>
+              </div>
+              <div class="official-title-box">بطاقة تنفيذ نشاط</div>
+              <div class="official-meta-strip">
+                <span>المادة: الدراسات الاجتماعية</span>
+                <span>إدارة تعليم نجران — مدرسة آمنة بنت عفان</span>
+                <span>العام الدراسي 1448هـ</span>
+              </div>
+            </div>
+
+            <table class="official-table">
+              <tbody>
+                <tr>
+                  <th class="lbl">اسم البرنامج</th>
+                  <td class="val" colspan="3" contenteditable="true">${card.programName}</td>
+                </tr>
+                <tr>
+                  <th class="lbl">المجال</th>
+                  <td class="val" contenteditable="true">${card.domain}</td>
+                  <th class="lbl">الفصل الدراسي</th>
+                  <td class="val" contenteditable="true">${card.term}</td>
+                </tr>
+                <tr>
+                  <th class="lbl">عدد حصص البرنامج</th>
+                  <td class="val" colspan="3" contenteditable="true">${card.sessionsCount}</td>
+                </tr>
+                <tr>
+                  <th class="lbl">بداية التنفيذ</th>
+                  <td class="val" contenteditable="true">${card.startInfo}</td>
+                  <th class="lbl">نهاية التنفيذ</th>
+                  <td class="val" contenteditable="true">${card.endInfo}</td>
+                </tr>
+                <tr>
+                  <th class="lbl">الصف</th>
+                  <td class="val" contenteditable="true">${card.grade}</td>
+                  <th class="lbl">المعلم/ة المنفذ/ة</th>
+                  <td class="val" contenteditable="true">${card.teacher}</td>
+                </tr>
+                ${card.mechanismType ? `
+                <tr>
+                  <th class="lbl">آلية تنفيذ النشاط ونوعه (مدمج ومنصة)</th>
+                  <td class="val" colspan="3" contenteditable="true">${card.mechanismType}</td>
+                </tr>` : ''}
+                <tr class="banner-row">
+                  <td colspan="4">بيانات المشاركة والتنفيذ عبر منصة مدرستي</td>
+                </tr>
+                <tr>
+                  <th class="lbl">عدد الطلبة المشاركين</th>
+                  <td class="val" contenteditable="true">${card.studentsCount}</td>
+                  <th class="lbl">عدد الطلبة المشاركين من ذوي الإعاقة</th>
+                  <td class="val" contenteditable="true">${card.disabledStudentsCount}</td>
+                </tr>
+                <tr>
+                  <th class="lbl">عدد أولياء الأمور المشاركين في البرنامج</th>
+                  <td class="val" contenteditable="true">${card.parentsCount}</td>
+                  <th class="lbl">عند تنفيذ المشاركة عبر منصة مدرستي ما هي أيقونة التنفيذ</th>
+                  <td class="val">${renderPlatformIcons(card.selectedIcon)}</td>
+                </tr>
+                <tr>
+                  <th class="lbl">عدد الشراكات المجتمعية</th>
+                  <td class="val" contenteditable="true">${card.partnersCount}</td>
+                  <th class="lbl">أسماء الشراكات المجتمعية</th>
+                  <td class="val" contenteditable="true">${card.partnersNames}</td>
+                </tr>
+                <tr>
+                  <th class="lbl">وصف التنفيذ والأثر</th>
+                  <td class="val" colspan="3">
+                    <div class="highlight-note" contenteditable="true">${card.detailsHtml}</div>
+                  </td>
+                </tr>
+                <tr>
+                  <th class="lbl">ملاحظات</th>
+                  <td class="val" colspan="3" contenteditable="true">${card.notes}</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <table class="sign-grid">
+              <thead>
+                <tr>
+                  <th>المعلم/ة المنفذ/ة</th>
+                  <th>رائد/ة النشاط</th>
+                  <th>مديرة المدرسة</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td contenteditable="true">
+                    <div><strong>الاسم:</strong> ${card.teacher}</div>
+                    <div><strong>التاريخ:</strong> ${card.signDate}</div>
+                    <div><strong>التوقيع:</strong> ....................................</div>
+                  </td>
+                  <td contenteditable="true">
+                    <div><strong>الاسم:</strong> ....................................</div>
+                    <div><strong>التاريخ:</strong> ..... / ..... / 1448هـ</div>
+                    <div><strong>التوقيع:</strong> ....................................</div>
+                  </td>
+                  <td contenteditable="true">
+                    <div><strong>الاسم:</strong> أ. البتول آل دويس</div>
+                    <div><strong>التاريخ:</strong> ..... / ..... / 1448هـ</div>
+                    <div><strong>التوقيع:</strong> ....................................</div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <footer class="official-footer">
+            <span>• يتم تعبئة هذه البطاقة عند استكمال الحصص المخصصة للبرنامج وفق ما ورد للبرنامج من حصص في دليل الخطط الدراسية / الإصدار السادس.</span>
+            <span class="moe-badge">www.MOE.GOV.SA</span>
+          </footer>
+        </article>
+      `).join("");
+    }
+
+let currentActiveView = "plan";
+    let currentWeekFilter = "all";
+    let isExportingPdf = false;
+    let lastPdfBlobUrl = null;
+
+    /* ================= وظيفة التبديل بين الأيقونتين ================= */
+    function switchView(viewName, skipScroll) {
+      const planView = document.getElementById("planView");
+      const cardsView = document.getElementById("cardsView");
+      const tabPlanBtn = document.getElementById("tabPlanBtn");
+      const tabCardBtn = document.getElementById("tabCardBtn");
+
+      currentActiveView = (viewName === "cards") ? "cards" : "plan";
+
+      if (currentActiveView === "plan") {
+        planView.classList.remove("hidden");
+        cardsView.classList.add("hidden");
+        tabPlanBtn.classList.add("active");
+        tabCardBtn.classList.remove("active");
+      } else {
+        planView.classList.add("hidden");
+        cardsView.classList.remove("hidden");
+        tabPlanBtn.classList.remove("active");
+        tabCardBtn.classList.add("active");
+      }
+
+      closePdfReadyBanner();
+      try {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: "schoolActivitiesViewChanged", view: currentActiveView }, "*");
+        }
+      } catch (e) {}
+
+      if (!skipScroll) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    /* ================= تصفية بطاقات التنفيذ حسب الأسبوع ================= */
+    function filterCards(wk, btn) {
+      currentWeekFilter = wk || "all";
+      document.querySelectorAll(".wk-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+
+      document.querySelectorAll(".exec-card").forEach(card => {
+        if (wk === "all" || card.dataset.wk === wk) {
+          card.classList.remove("hidden-card");
+        } else {
+          card.classList.add("hidden-card");
+        }
+      });
+    }
+
+    /* ================= الطباعة وتصدير PDF الموثوق ================= */
+    function getActivePrintableSheets() {
+      if (currentActiveView === "cards") {
+        return Array.from(document.querySelectorAll("#cardsView .exec-card:not(.hidden-card)"));
+      }
+      return Array.from(document.querySelectorAll("#planView .a4-sheet"));
+    }
+
+    function openLastPdfBlob() {
+      if (!lastPdfBlobUrl) return;
+      let w = null;
+      try {
+        w = window.open(lastPdfBlobUrl, "_blank", "noopener,noreferrer");
+      } catch (e) {
+        w = null;
+      }
+      if (!w) {
+        const a = document.getElementById("pdfDirectDownloadLink");
+        if (a) a.click();
+      }
+    }
+
+    function closePdfReadyBanner() {
+      document.getElementById("pdfReadyBanner")?.classList.remove("show");
+    }
+
+    function loadExternalScript(src) {
+      return new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = src;
+        s.async = true;
+        s.onload = resolve;
+        s.onerror = reject;
+        document.head.appendChild(s);
+      });
+    }
+
+    async function ensurePdfLibrariesLoaded() {
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        await loadExternalScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+      }
+      if (typeof window.html2canvas !== "function") {
+        await loadExternalScript("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");
+      }
+      if (!window.jspdf || !window.jspdf.jsPDF || typeof window.html2canvas !== "function") {
+        throw new Error("تعذر تحميل مكتبات PDF");
+      }
+    }
+
+    async function ensureExportFontsLoaded() {
+      try {
+        if (document.fonts && typeof document.fonts.load === "function") {
+          await Promise.allSettled([
+            document.fonts.load("400 14px Cairo"),
+            document.fonts.load("600 14px Cairo"),
+            document.fonts.load("700 14px Cairo"),
+            document.fonts.load("800 16px Cairo")
+          ]);
+        }
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+      } catch (e) {}
+    }
+
+    function appendCanvasProportionalToPdf(pdf, canvas, isFirstPage) {
+      const pageWmm = 210;
+      const pageHmm = 297;
+      const maxAspectRatio = pageHmm / pageWmm;
+      const canvasRatio = canvas.height / Math.max(1, canvas.width);
+
+      if (canvasRatio <= maxAspectRatio + 0.03) {
+        if (!isFirstPage) pdf.addPage("a4", "p");
+        let renderW = pageWmm;
+        let renderH = canvasRatio * pageWmm;
+        if (renderH > pageHmm) {
+          renderH = pageHmm;
+          renderW = pageHmm / canvasRatio;
+        }
+        const offsetX = Math.max(0, (pageWmm - renderW) / 2);
+        const offsetY = Math.max(0, (pageHmm - renderH) / 2);
+        const imgData = canvas.toDataURL("image/jpeg", 0.9);
+        pdf.addImage(imgData, "JPEG", offsetX, offsetY, renderW, renderH, undefined, "FAST");
+        return;
+      }
+
+      const sliceMaxPxH = Math.floor(pageHmm * (canvas.width / pageWmm));
+      let yPx = 0;
+      let firstSlice = true;
+      while (yPx < canvas.height) {
+        const sliceH = Math.min(sliceMaxPxH, canvas.height - yPx);
+        if (sliceH <= 8) break;
+        const sliceCanvas = document.createElement("canvas");
+        sliceCanvas.width = canvas.width;
+        sliceCanvas.height = sliceMaxPxH;
+        const ctx = sliceCanvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, sliceCanvas.width, sliceCanvas.height);
+        ctx.drawImage(canvas, 0, yPx, canvas.width, sliceH, 0, 0, canvas.width, sliceH);
+
+        if (!isFirstPage || !firstSlice) {
+          pdf.addPage("a4", "p");
+        }
+        const imgData = sliceCanvas.toDataURL("image/jpeg", 0.9);
+        pdf.addImage(imgData, "JPEG", 0, 0, pageWmm, pageHmm, undefined, "FAST");
+        yPx += sliceH;
+        firstSlice = false;
+      }
+    }
+
+    async function exportActivitiesPDF(fromPrintFallback) {
+      if (isExportingPdf) return;
+      isExportingPdf = true;
+
+      const overlay = document.getElementById("pdfProgressOverlay");
+      const titleEl = document.getElementById("pdfProgressTitle");
+      const subEl = document.getElementById("pdfProgressSub");
+      const fillEl = document.getElementById("pdfProgressFill");
+      const pctEl = document.getElementById("pdfProgressPct");
+
+      if (document.activeElement && typeof document.activeElement.blur === "function") {
+        document.activeElement.blur();
+      }
+      closePdfReadyBanner();
+
+      if (overlay) overlay.classList.add("show");
+      if (titleEl) {
+        titleEl.textContent = fromPrintFallback
+          ? "جاري تجهيز نسخة PDF جاهزة للطباعة..."
+          : (currentActiveView === "cards" ? "جاري تصدير بطاقات تنفيذ النشاط PDF..." : "جاري تصدير ملف الأنشطة المدرسية PDF...");
+      }
+      if (subEl) subEl.textContent = "يرجى الانتظار لحظات حتى تكتمل كل الصفحات";
+      if (fillEl) fillEl.style.width = "5%";
+      if (pctEl) pctEl.textContent = "5%";
+
+      document.documentElement.classList.add("pdf-exporting");
+      document.body.classList.add("pdf-exporting");
+
+      const pruneClone = (clonedDoc) => {
+        clonedDoc.querySelectorAll(".app-topbar, .sub-filter-bar, .pdf-overlay, .pdf-ready-banner").forEach(n => n.remove());
+        const target = clonedDoc.querySelector('[data-h2c-target="1"]');
+        if (target) {
+          target.style.width = "794px";
+          target.style.minWidth = "794px";
+          target.style.maxWidth = "794px";
+          target.style.margin = "0";
+          target.style.boxShadow = "none";
+          target.style.borderRadius = "0";
+        }
+      };
+
+      try {
+        await ensurePdfLibrariesLoaded();
+        await ensureExportFontsLoaded();
+        await new Promise(r => requestAnimationFrame(r));
+
+        const sheets = getActivePrintableSheets();
+        if (!sheets.length) throw new Error("لا توجد صفحات نشطة للتصدير");
+
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ orientation: "p", unit: "mm", format: "a4", compress: true });
+        let isFirstPdfPage = true;
+
+        for (let i = 0; i < sheets.length; i++) {
+          const sheetEl = sheets[i];
+          const pct = Math.round(((i + 1) / sheets.length) * 94);
+          if (subEl) subEl.textContent = `جاري تجهيز الصفحة ${i + 1} من ${sheets.length}...`;
+          if (fillEl) fillEl.style.width = `${pct}%`;
+          if (pctEl) pctEl.textContent = `${pct}%`;
+
+          await new Promise(r => requestAnimationFrame(r));
+
+          const prevMinHeight = sheetEl.style.minHeight;
+          const prevHeight = sheetEl.style.height;
+          sheetEl.style.setProperty("height", "auto", "important");
+          sheetEl.style.setProperty("min-height", "1123px", "important");
+
+          const captureW = 794;
+          const captureH = Math.max(1123, sheetEl.scrollHeight);
+
+          sheetEl.setAttribute("data-h2c-target", "1");
+          let canvas;
+          try {
+            canvas = await window.html2canvas(sheetEl, {
+              scale: 1.5,
+              useCORS: true,
+              allowTaint: false,
+              backgroundColor: "#ffffff",
+              imageTimeout: 2500,
+              width: captureW,
+              height: captureH,
+              windowWidth: captureW,
+              windowHeight: captureH,
+              scrollX: 0,
+              scrollY: 0,
+              logging: false,
+              onclone: pruneClone
+            });
+          } finally {
+            sheetEl.removeAttribute("data-h2c-target");
+            sheetEl.style.minHeight = prevMinHeight;
+            sheetEl.style.height = prevHeight;
+          }
+
+          appendCanvasProportionalToPdf(pdf, canvas, isFirstPdfPage);
+          isFirstPdfPage = false;
+        }
+
+        if (subEl) subEl.textContent = "جاري حفظ ملف PDF...";
+        if (fillEl) fillEl.style.width = "100%";
+        if (pctEl) pctEl.textContent = "100%";
+
+        let filename = "ملف_الأنشطة_المدرسية.pdf";
+        if (currentActiveView === "cards") {
+          filename = (currentWeekFilter && currentWeekFilter !== "all")
+            ? `بطاقة_تنفيذ_نشاط_الأسبوع_${currentWeekFilter}.pdf`
+            : "بطاقات_تنفيذ_النشاط.pdf";
+        }
+
+        const pdfBlob = pdf.output("blob");
+        if (lastPdfBlobUrl) {
+          try { URL.revokeObjectURL(lastPdfBlobUrl); } catch (e) {}
+        }
+        lastPdfBlobUrl = URL.createObjectURL(pdfBlob);
+
+        const dlLink = document.getElementById("pdfDirectDownloadLink");
+        const readyLabel = document.getElementById("pdfReadyLabel");
+        if (dlLink) {
+          dlLink.href = lastPdfBlobUrl;
+          dlLink.download = filename;
+        }
+        if (readyLabel) {
+          readyLabel.textContent = `✅ جاهز للطباعة والحفظ (${sheets.length} صفحة):`;
+        }
+        document.getElementById("pdfReadyBanner")?.classList.add("show");
+
+        try {
+          pdf.save(filename);
+        } catch (saveErr) {
+          if (dlLink) dlLink.click();
+        }
+      } catch (err) {
+        const readyLabel = document.getElementById("pdfReadyLabel");
+        if (readyLabel) readyLabel.textContent = "❌ تعذر التصدير التلقائي، يرجى فتح الصفحة في تبويب مستقل للطباعة";
+        document.getElementById("pdfReadyBanner")?.classList.add("show");
+      } finally {
+        document.documentElement.classList.remove("pdf-exporting");
+        document.body.classList.remove("pdf-exporting");
+        if (overlay) overlay.classList.remove("show");
+        isExportingPdf = false;
+      }
+    }
+
+    function buildParentPrintPayload() {
+      const styleTags = Array.from(document.querySelectorAll("style"))
+        .map(s => s.outerHTML)
+        .join("\n");
+      const sheets = getActivePrintableSheets();
+      const viewClass = currentActiveView === "cards" ? "cards-print" : "plan-print";
+      const sheetsHtml = sheets.map(el => el.outerHTML).join("\n");
+      return {
+        stylesHtml: styleTags,
+        bodyHtml: `<div class="edu-direct-sheet-wrap ${viewClass}" dir="rtl">${sheetsHtml}</div>`
+      };
+    }
+
+    function printActivities() {
+      if (document.activeElement && typeof document.activeElement.blur === "function") {
+        document.activeElement.blur();
+      }
+      closePdfReadyBanner();
+
+      let nativePrintTriggered = false;
+      const markTriggered = () => { nativePrintTriggered = true; };
+      window.addEventListener("beforeprint", markTriggered, { once: true });
+
+      let mql = null;
+      const mqlHandler = (ev) => { if (ev.matches) nativePrintTriggered = true; };
+      try {
+        if (window.matchMedia) {
+          mql = window.matchMedia("print");
+          if (mql && typeof mql.addEventListener === "function") {
+            mql.addEventListener("change", mqlHandler);
+          }
+        }
+      } catch (e) {}
+
+      try {
+        window.focus();
+        window.print();
+      } catch (e) {}
+
+      setTimeout(() => {
+        try {
+          window.removeEventListener("beforeprint", markTriggered);
+          if (mql && typeof mql.removeEventListener === "function") {
+            mql.removeEventListener("change", mqlHandler);
+          }
+        } catch (e) {}
+
+        if (nativePrintTriggered) return;
+
+        try {
+          if (window.parent && window.parent !== window && typeof window.parent.printActivitiesViaParent === "function") {
+            const payload = buildParentPrintPayload();
+            window.parent.printActivitiesViaParent(payload.stylesHtml, payload.bodyHtml, () => {
+              exportActivitiesPDF(true);
+            });
+            return;
+          }
+        } catch (e) {}
+
+        exportActivitiesPDF(true);
+      }, 450);
+    }
+
+    renderPlanTables();
+    renderExecutionCards();
+
+    function goBackToDashboard() {
+      window.location.href = "/";
+    }
+
+    window.togglePrintPreview = function() {
+      printActivities();
+    };
+    window.exportPDF = function() {
+      return exportActivitiesPDF(false);
+    };
+
+    (function initViewFromUrl() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const isStandalone = window.self === window.top || params.get("standalone") === "1";
+        const backBtn = document.getElementById("btnBackHome");
+        if (backBtn && isStandalone) {
+          backBtn.style.display = "inline-flex";
+        }
+        const modelParam = params.get("model");
+        const savedModel = modelParam || localStorage.getItem(ACTIVITIES_MODEL_STORAGE_KEY) || "primary";
+        if (savedModel === "secondary") {
+          switchActivitiesModel("secondary", true);
+        }
+        const viewParam = params.get("view") || params.get("tab");
+        if (viewParam === "cards" || viewParam === "plan") {
+          switchView(viewParam, true);
+        }
+        if (params.get("autoprint") === "1") {
+          setTimeout(() => printActivities(), 500);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

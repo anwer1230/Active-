@@ -1,0 +1,220 @@
+{
+  "title": "الأمن البحري في مضيق باب المندب وتأثيره الإقليمي",
+  "template": "azure",
+  "customTheme": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "الأمن البحري في مضيق باب المندب وتأثيره الإقليمي",
+      "subtitle": "تحليل منظم للمحاور والبيانات الرئيسية",
+      "keywords": [
+        "الأمن",
+        "البحري",
+        "مضيق",
+        "باب",
+        "المندب"
+      ],
+      "icon": {
+        "name": "shield-alert",
+        "color": "B33A42",
+        "label": "سلامة وأمن ومخاطر"
+      },
+      "visual": {
+        "type": "diagram",
+        "subject": "الأمن البحري في مضيق باب المندب وتأثيره الإقليمي",
+        "style": "editorial",
+        "sourceRequired": false,
+        "searchQuery": "الأمن البحري في مضيق باب المندب وتأثيره الإقليمي الأمن البحري",
+        "aspectRatio": "4:3",
+        "position": "cover",
+        "fit": "contain"
+      },
+      "visualIntent": "diagram"
+    },
+    {
+      "layout": "image-right",
+      "title": "الموقع الجغرافي الاستراتيجي",
+      "subtitle": "",
+      "bullets": [
+        "يربط مضيق باب المندب البحر الأحمر بخليج عدن والمحيط الهندي ويمر عبره جزء كبير من التجارة العالمية."
+      ],
+      "keywords": [
+        "الموقع",
+        "الجغرافي",
+        "الاستراتيجي",
+        "يربط",
+        "مضيق"
+      ],
+      "icon": {
+        "name": "map-pin",
+        "color": "2F80ED",
+        "label": "خريطة وموقع جغرافي"
+      },
+      "visual": {
+        "type": "map",
+        "subject": "الموقع الجغرافي الاستراتيجي",
+        "style": "editorial",
+        "sourceRequired": true,
+        "searchQuery": "الموقع الجغرافي الاستراتيجي الموقع الجغرافي",
+        "aspectRatio": "3:2",
+        "position": "right",
+        "fit": "contain"
+      },
+      "visualIntent": "map"
+    },
+    {
+      "layout": "bullets",
+      "title": "التهديدات الأمنية والمخاطر العسكرية",
+      "subtitle": "",
+      "bullets": [
+        "تصاعد الهجمات البحرية يتطلب منظومات رصد وحماية متقدمة وتعاوناً إقليمياً لحماية السفن."
+      ],
+      "keywords": [
+        "التهديدات",
+        "الأمنية",
+        "والمخاطر",
+        "العسكرية",
+        "تصاعد"
+      ],
+      "icon": {
+        "name": "shield-alert",
+        "color": "B33A42",
+        "label": "سلامة وأمن ومخاطر"
+      },
+      "visual": {
+        "type": "diagram",
+        "subject": "التهديدات الأمنية والمخاطر العسكرية",
+        "style": "editorial",
+        "sourceRequired": false,
+        "searchQuery": "التهديدات الأمنية والمخاطر العسكرية التهديدات الأمنية",
+        "aspectRatio": "4:3",
+        "position": "left",
+        "fit": "contain"
+      },
+      "visualIntent": "diagram"
+    },
+    {
+      "layout": "bullets",
+      "title": "خطط الاستجابة والطوارئ الصحية",
+      "subtitle": "",
+      "bullets": [
+        "تجهيز المستشفيات والموانئ الساحلية في عدن وتعز بخطط إخلاء وإسعاف عاجل."
+      ],
+      "keywords": [
+        "خطط",
+        "الاستجابة",
+        "والطوارئ",
+        "الصحية",
+        "تجهيز"
+      ],
+      "icon": {
+        "name": "heart-pulse",
+        "color": "2F80ED",
+        "label": "قطاع صحي"
+      },
+      "visual": {
+        "type": "photo",
+        "subject": "خطط الاستجابة والطوارئ الصحية",
+        "style": "editorial",
+        "sourceRequired": true,
+        "searchQuery": "خطط الاستجابة والطوارئ الصحية خطط الاستجابة",
+        "aspectRatio": "3:2",
+        "position": "left",
+        "fit": "cover"
+      },
+      "visualIntent": "photo"
+    },
+    {
+      "layout": "chart",
+      "title": "مؤشرات حركة السفن",
+      "subtitle": "",
+      "chart": {
+        "type": "bar",
+        "title": "مؤشرات حركة السفن",
+        "labels": [
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ],
+        "values": [
+          21000,
+          18500,
+          12400,
+          16200
+        ]
+      },
+      "bullets": [
+        "مؤشرات حركة السفن: 2022 = 21000, 2023 = 18500, 2024 = 12400, 2025 = 16200"
+      ],
+      "keywords": [
+        "مؤشرات",
+        "حركة",
+        "السفن",
+        "2022",
+        "21000"
+      ],
+      "icon": {
+        "name": "bar-chart-3",
+        "color": "2F80ED",
+        "label": "بيانات ومؤشرات"
+      },
+      "visual": {
+        "type": "chart",
+        "subject": "مؤشرات حركة السفن",
+        "style": "editorial",
+        "sourceRequired": false,
+        "searchQuery": "مؤشرات حركة السفن مؤشرات حركة",
+        "aspectRatio": "4:3",
+        "position": "left",
+        "fit": "contain"
+      },
+      "visualIntent": "chart"
+    },
+    {
+      "layout": "table",
+      "title": "جدول البيانات والمقارنة",
+      "subtitle": "",
+      "table": {
+        "headers": [
+          "المحور",
+          "الإجراء المقترح",
+          "الأثر المتوقع"
+        ],
+        "rows": [
+          [
+            "المراقبة البحرية",
+            "تفعيل الرادار الساحلي",
+            "خفض المخاطر 45%"
+          ],
+          [
+            "التأمين اللوجستي",
+            "مسارات بديلة آمنة",
+            "استقرار الإمداد"
+          ]
+        ]
+      },
+      "keywords": [
+        "جدول",
+        "البيانات",
+        "والمقارنة"
+      ],
+      "icon": {
+        "name": "table-2",
+        "color": "2F80ED",
+        "label": "جدول ومقارنة"
+      },
+      "visual": {
+        "type": "diagram",
+        "subject": "جدول البيانات والمقارنة",
+        "style": "editorial",
+        "sourceRequired": false,
+        "searchQuery": "جدول البيانات والمقارنة جدول البيانات",
+        "aspectRatio": "4:3",
+        "position": "left",
+        "fit": "contain"
+      },
+      "visualIntent": "diagram"
+    }
+  ]
+}

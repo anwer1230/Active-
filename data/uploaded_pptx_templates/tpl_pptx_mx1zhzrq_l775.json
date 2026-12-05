@@ -1,0 +1,63 @@
+{
+  "template_id": "tpl_pptx_mx1zhzrq_l775",
+  "name": "test_local",
+  "filename": "test_local.pptx",
+  "slide_count": 3,
+  "width_emu": 9144000,
+  "height_emu": 5143500,
+  "width_in": 10,
+  "height_in": 5.63,
+  "aspect_ratio": "16:9",
+  "colors": [
+    "#0F172A",
+    "#3E2723",
+    "#A0522D",
+    "#F1C40F",
+    "#10B981",
+    "#3B82F6"
+  ],
+  "fonts": [
+    "Cairo",
+    "Courier New"
+  ],
+  "slides_summary": [
+    {
+      "index": 0,
+      "slide_number": 1,
+      "path": "ppt/slides/slide1.xml",
+      "title_preview": "💻",
+      "text_shapes_count": 4,
+      "pic_count": 0,
+      "graphic_count": 0,
+      "has_title_ph": false,
+      "has_body_ph": false,
+      "role": "cover"
+    },
+    {
+      "index": 1,
+      "slide_number": 2,
+      "path": "ppt/slides/slide2.xml",
+      "title_preview": "🌐",
+      "text_shapes_count": 8,
+      "pic_count": 0,
+      "graphic_count": 0,
+      "has_title_ph": false,
+      "has_body_ph": false,
+      "role": "content"
+    },
+    {
+      "index": 2,
+      "slide_number": 3,
+      "path": "ppt/slides/slide3.xml",
+      "title_preview": "جدول مقارنة",
+      "text_shapes_count": 3,
+      "pic_count": 0,
+      "graphic_count": 1,
+      "has_title_ph": false,
+      "has_body_ph": false,
+      "role": "content"
+    }
+  ],
+  "recommended_content_slide_index": 1,
+  "created_at": "2026-11-29T15:18:39.446Z"
+}

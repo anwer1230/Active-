@@ -1,0 +1,1731 @@
+SLIDEFORGE — SOURCE CODE BUNDLE
+Project: existing Arabic-first PowerPoint studio website (Node.js).
+This is a readable source bundle, not a directly executable single-file app.
+Generated presentations, node_modules, binaries, and secrets are intentionally excluded.
+========================================================================================
+
+
+
+========================================================================================
+FILE: .gitignore
+========================================================================================
+node_modules/
+generated/
+*.log
+.DS_Store
+
+
+
+========================================================================================
+FILE: Dockerfile
+========================================================================================
+FROM node:22-slim
+
+ENV NODE_ENV=production
+WORKDIR /app
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends poppler-utils ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
+COPY server.js ./server.js
+COPY public ./public
+RUN mkdir -p /app/generated && chown -R node:node /app/generated
+USER node
+EXPOSE 3000
+CMD ["node", "server.js"]
+
+
+
+========================================================================================
+FILE: TODO.md
+========================================================================================
+# قائمة الإنجاز
+
+## 1. [منجز] إنشاء العرض من النص وملفات PDF وHTML
+- «اضف اليها خانه لادخال اي نص لتحويلة الي عرض باوربوينت، او رفع ملف pdf ليتم عمل عرض باور بوينت من محتوي الملف».
+- «اضف خانه لادخال كود html ليتم تحويل محتواه الي عرض باوربوينت».
+- عند غياب خدمة AI، يجب أن يبقى مسار التحويل الاحتياطي قادرًا على تكوين شرائح من المحتوى، وألا يعرض نجاحًا لملف لم يُنشأ.
+
+## 2. [منجز] تنسيق عربي/إنجليزي تلقائيًا
+- «بالنسبة للتعامل مع المحتوي النصي عربي / وانجليزي. اجعل النظام يتعامل مع ذلك ويرتبه آليا».
+- اكتشاف اتجاه النص آليًا لكل عنوان وفقرة ونقطة وخلية؛ النص العربي RTL والإنجليزي/الكود LTR، والنص المختلط لا يُفرض عليه اتجاه واحد غير مناسب.
+- عرض شرائح قابل للتحرير والمعاينة قبل التصدير.
+
+## 3. [منجز] قوالب ومرئيات وصور المستخدم
+- «خاصية تعدد القوالب».
+- «خيارات إدراج صور ورموز بشكل الي الي العرض ام رفع صور محددة».
+- تفعيل المرئيات تلقائيًا افتراضيًا؛ مواءمة المرئيات مع محتوى الشريحة، وإدراج رموز/رسوم عند الحاجة.
+- إتاحة رفع صور محددة وإدراجها في شرائح العرض، مع التحقق من نوع الملف وحجمه.
+- «عندما اعطية نص ليخولة الي عروض باوربوينت واطلب منه يكون فية صور وايقونات وملون يفعل ذالك تلقاىيا»؛ إذا تعذّر توليد صورة، تبقى بدائل SVG/رسوم محلية.
+
+## 4. [منجز] إنشاء PPTX وJSON منظّم [منجز]
+- إنشاء ملف PowerPoint فعلي قابل للتحرير من بيانات العرض، وإنشاء نسخة JSON منظمة قابلة للتنزيل.
+- «JSON بالقوالب والرسم وتوليد الصور وكلها تكون تعمل وبشكل خفي في الخلفية وليست في الواجهة»؛ لا تُعرض تفاصيل JSON أو خطوات التقنية للمستخدم في تدفق الإنشاء العادي.
+- تطبيق القالب المختار، الاتجاهات، الرسوم، الصور، والأيقونات في الملف الناتج لا في المعاينة فقط.
+
+## 5. [منجز] الواجهة والتشغيل
+- واجهة عربية واضحة ومحسنة، متجاوبة للجوال وسطح المكتب، تدعم إدخال النص وPDF وHTML واختيار قالب وإضافة الصور.
+- عرض حالة التحويل، ورسائل خطأ مفهومة، ومنع إعلان النجاح عند فشل التحويل أو التصدير.
+- حفظ ملفات التصدير مؤقتًا وتنظيفها، وعدم كشف بيانات اعتماد الخدمة للمتصفح.
+- مزامنة `public/manus-routes.json` مع المسارات الفعلية للتطبيق.
+
+
+## 6. [منجز] عدد الشرائح المستهدف لكل تحويل
+- قبل التحويل من النص أو PDF أو HTML، أتحكم في عدد الشرائح التي أريد توليدها من المحتوى.
+- يمرر اختيار العدد إلى منظم العرض ويظهر العدد المطلوب في العرض الناتج، مع احتساب الغلاف ضمن العدد، وعدم تجاوز حد المنتج.
+- إذا لم تكف المادة لعدد الشرائح المحدد، تُوزع المادة دون تكرار غير مفيد أو اختراع معلومات.
+
+## 7. [منجز] مكتبة ومعرض القوالب الرسمية والقوالب المرفوعة
+- «خيار لتحميل قالب جديد من قوالب متعددة ومكتبات قوالب رسمية لأعاين أي قالب وأطبق المحتوى فيه مع خطوط مميزة وألوان جذابة».
+- عرض عدد أكبر من القوالب الجاهزة، مع معاينة مرئية مباشرة لكل قالب وتطبيقه على المحتوى قبل الإنشاء.
+- إضافة رابط واضح لمكتبة قوالب PowerPoint الرسمية من Microsoft؛ يمكن للمستخدم تنزيل القالب الرسمي ثم رفع ملف PPTX إلى التطبيق.
+- تمكين رفع قالب PPTX أو POTX محليًا، وتحليل ألوان وخطوط نسقه، ومعاينة الهوية الناتجة ثم تطبيقها على العرض.
+- استخدام أزواج خط عربية وإنجليزية متعددة ومميزة في معاينات القوالب وتصدير PPTX.
+- توضيح أن القالب المستورد يزوّد العرض بألوان وخطوط النسق فقط؛ لا ينقل تخطيط شرائح المصدر أو عناصره، وقد يستبدل PowerPoint خطًا غير مثبت على جهاز العرض.
+
+## 8. [جزئي] تنزيل قوالب Canva واستيرادها
+- «اضف لي الية تنزيل وجلب قوالب من كانفا الي داخل الواجهه وتطبيق العرض عليها.»
+- توفر الواجهة رابطًا إلى مكتبة Canva الرسمية لقوالب العروض، وتوضح تنزيل القالب بصيغة PPTX ثم اختياره داخل التطبيق لتحليل ألوانه وخطوطه وتطبيقها على الشرائح.
+- أُضيف معرض قوالب Brand Templates الخاص بفريق Canva، ويُحمّل ويبحث ويعرض معاينات، ثم يقرأ Dataset ويُظهر حقول النص قبل التصدير. الاعتماد Service App وليس OAuth مستخدم؛ لا يشمل مكتبة السوق العامة أو حسابًا شخصيًا خارج فريق التطبيق.
+
+## 9. [منجز] إبقاء الملفات المختارة بعد تحديث الصفحة
+- «عندما ارفع قالب محليا او ارفع ملف pdf يتم تحديث الصفحه تلقاىيا ولايظهر الملف الذي حملته اصلح ذالك».
+- بعد اختيار PDF أو قالب محلي، يظهر اسم الملف المختار وحالة رفعه؛ عند إعادة إنشاء الصفحة أو WebView تُستعاد حالة PDF والنسق المستورد وأسماؤهما من التخزين المحلي.
+- يمكن إزالة PDF أو النسق المستورد من الواجهة، وتبقى إمكانية اختيار ملف بديل متاحة.
+
+## 10. [جزئي] جلب قوالب فريق Canva وتصديرها
+- «اجعل الدخول الي كانفا يتم بالخلفية بشكل خفي والي. وثم يتم جلب القوالب من كانفا وعرضها في واجهه التطبيق نفسة كي اختار اي قالب اريد وعند اختيار اي قالب. حافض علي تطبيق المحتوي فية مع كل تفاصيل تصميمه وترتيبة وخطوطه والوانه كما هو بكل دقة ولا داعي للتغيير اطلاقا».
+- تُعرض قوالب العلامة التجارية المتاحة لفريق Canva داخل التطبيق بصورها المصغرة، ويمكن البحث والانتقال بين صفحات النتائج واختيار قالب.
+- بعد الاختيار، تُقرأ Dataset ويُعرض للمستخدم نموذج الحقول النصية قبل الإرسال؛ لا يُستبدل أو يعاد بناء تخطيط القالب أو ألوانه وخطوطه وعناصره غير المعلّمة.
+- بعد موافقة المستخدم على قيم الحقول، يُنشأ تصميم عبر Autofill ويُصدّر PPTX من Canva مع رابط فتح التصميم والمعاينة إن أتاحتها الخدمة.
+- القيم النصية تُدرج فقط في الحقول المعلّمة؛ لا يوجد ضمان لاحتواء نص طويل داخل مساحة الحقل. لا تُدّعى مطابقة مكتبة سوق Canva العامة أو حساب شخصي غير مرتبط بتطبيق الفريق.
+- متبقي: إعداد Canva Service App للفريق، إدخال `CANVA_CLIENT_ID` و`CANVA_CLIENT_SECRET` عبر مدخل الأسرار المحمي، التحقق من الصلاحيات/الخطة/الرصيد، ثم اختبار API حي وإضافة حماية دخول قبل إتاحة المسارات علنًا، ثم حفظ التغييرات في checkpoint. لم يُنشر الموقع.
+
+
+
+========================================================================================
+FILE: app.config.ts
+========================================================================================
+export default { logoUrl: "https://files.manuscdn.com/user_upload_by_module/session_file/310519664112884811/ltTqLtiZUICkuIHg.svg" };
+
+
+
+========================================================================================
+FILE: canva-connect.js
+========================================================================================
+const API_BASE = 'https://api.canva.com/rest/v1';
+const SERVICE_SCOPES = [
+  'service:brandtemplate:meta:read',
+  'service:brandtemplate:content:read',
+  'service:design:meta:read',
+  'service:design:content:write',
+  'service:design:content:read'
+].join(' ');
+
+class CanvaApiError extends Error {
+  constructor(message, status = 502, code = 'canva_api_error') {
+    super(message);
+    this.name = 'CanvaApiError';
+    this.status = status;
+    this.code = code;
+  }
+}
+
+function validCanvaId(value) {
+  return typeof value === 'string' && /^[A-Za-z0-9_-]{1,128}$/.test(value);
+}
+
+function safeCanvaUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && (url.hostname === 'canva.com' || url.hostname.endsWith('.canva.com')) ? url.href : '';
+  } catch {
+    return '';
+  }
+}
+
+class CanvaClient {
+  constructor({ clientId = process.env.CANVA_CLIENT_ID, clientSecret = process.env.CANVA_CLIENT_SECRET, fetchImpl = globalThis.fetch } = {}) {
+    this.clientId = clientId;
+    this.clientSecret = clientSecret;
+    this.fetch = fetchImpl;
+    this.tokenValue = '';
+    this.tokenExpiresAt = 0;
+  }
+
+  isConfigured() {
+    return Boolean(this.clientId && this.clientSecret && typeof this.fetch === 'function');
+  }
+
+  async accessToken(force = false) {
+    if (!this.isConfigured()) throw new CanvaApiError('يلزم إعداد بيانات Canva Service App على الخادم أولًا.', 503, 'canva_not_configured');
+    if (!force && this.tokenValue && Date.now() < this.tokenExpiresAt - 60000) return this.tokenValue;
+
+    const basic = Buffer.from(`${this.clientId}:${this.clientSecret}`).toString('base64');
+    const response = await this.fetch(`${API_BASE}/oauth/token`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Basic ${basic}`,
+        'Content-Type': 'application/x-www-form-urlencoded'
+      },
+      body: new URLSearchParams({ grant_type: 'client_credentials', scope: SERVICE_SCOPES }),
+      signal: AbortSignal.timeout(15000)
+    });
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok || !payload.access_token) {
+      this.tokenValue = '';
+      this.tokenExpiresAt = 0;
+      throw new CanvaApiError(payload.message || payload.error_description || 'تعذّر توثيق Canva Service App. راجع بيانات التطبيق والصلاحيات.', 502, payload.error || 'canva_auth_failed');
+    }
+    this.tokenValue = payload.access_token;
+    this.tokenExpiresAt = Date.now() + Math.max(60, Number(payload.expires_in) || 3600) * 1000;
+    return this.tokenValue;
+  }
+
+  async request(path, { method = 'GET', body } = {}, retry = true) {
+    if (!path.startsWith('/') || path.includes('..')) throw new CanvaApiError('مسار Canva غير صالح.', 400, 'invalid_path');
+    const token = await this.accessToken();
+    const response = await this.fetch(`${API_BASE}${path}`, {
+      method,
+      headers: {
+        Authorization: `Bearer ${token}`,
+        ...(body === undefined ? {} : { 'Content-Type': 'application/json' })
+      },
+      ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+      signal: AbortSignal.timeout(20000)
+    });
+    const payload = await response.json().catch(() => ({}));
+    if (response.status === 401 && retry) {
+      this.tokenValue = '';
+      this.tokenExpiresAt = 0;
+      await this.accessToken(true);
+      return this.request(path, { method, body }, false);
+    }
+    if (!response.ok) {
+      const status = response.status === 429 ? 429 : response.status >= 500 ? 502 : 400;
+      throw new CanvaApiError(payload.message || 'رفضت Canva الطلب. تحقق من صلاحيات التطبيق وإتاحة القالب.', status, payload.code || 'canva_request_failed');
+    }
+    return payload;
+  }
+
+  async listBrandTemplates({ query = '', continuation = '' } = {}) {
+    const params = new URLSearchParams({ limit: '100', sort_by: 'modified_descending' });
+    if (query) params.set('query', query.slice(0, 120));
+    if (continuation) params.set('continuation', continuation.slice(0, 2048));
+    const result = await this.request(`/brand-templates?${params}`);
+    return {
+      items: (Array.isArray(result.items) ? result.items : []).map(item => ({
+        id: item.id,
+        title: item.title || 'قالب Canva',
+        view_url: safeCanvaUrl(item.view_url),
+        create_url: safeCanvaUrl(item.create_url),
+        thumbnail: {
+          width: Number(item.thumbnail?.width) || 0,
+          height: Number(item.thumbnail?.height) || 0,
+          url: safeCanvaUrl(item.thumbnail?.url)
+        }
+      })).filter(item => validCanvaId(item.id)),
+      continuation: typeof result.continuation === 'string' ? result.continuation : ''
+    };
+  }
+
+  async getTemplateDataset(templateId) {
+    if (!validCanvaId(templateId)) throw new CanvaApiError('معرّف قالب Canva غير صالح.', 400, 'invalid_template_id');
+    const result = await this.request(`/brand-templates/${encodeURIComponent(templateId)}/dataset`);
+    return result.dataset && typeof result.dataset === 'object' ? result.dataset : {};
+  }
+
+  validateTextData(dataset, data) {
+    if (!data || typeof data !== 'object' || Array.isArray(data)) throw new CanvaApiError('لم تُرسل قيم حقول القالب.', 400, 'invalid_data');
+    const clean = {};
+    let total = 0;
+    for (const [name, value] of Object.entries(data)) {
+      if (!Object.hasOwn(dataset, name) || dataset[name]?.type !== 'text') throw new CanvaApiError(`الحقل «${name}» غير موجود أو ليس حقلًا نصيًا في القالب.`, 400, 'invalid_template_field');
+      if (!value || value.type !== 'text' || typeof value.text !== 'string') throw new CanvaApiError(`قيمة الحقل «${name}» غير صالحة.`, 400, 'invalid_text_field');
+      const text = value.text.slice(0, 12000);
+      total += Buffer.byteLength(text, 'utf8');
+      clean[name] = { type: 'text', text };
+    }
+    if (!Object.keys(clean).length) throw new CanvaApiError('القالب لا يحتوي حقولًا نصية قابلة للتعبئة.', 400, 'no_text_fields');
+    if (total > 200000) throw new CanvaApiError('إجمالي نص الحقول أكبر من الحد المسموح.', 400, 'text_too_large');
+    return clean;
+  }
+
+  async createAutofill(templateId, title, data) {
+    if (!validCanvaId(templateId)) throw new CanvaApiError('معرّف قالب Canva غير صالح.', 400, 'invalid_template_id');
+    const dataset = await this.getTemplateDataset(templateId);
+    const cleanData = this.validateTextData(dataset, data);
+    const result = await this.request('/autofills', {
+      method: 'POST',
+      body: {
+        type: 'create_from_brand_template',
+        brand_template_id: templateId,
+        title: String(title || 'عرض جديد').slice(0, 255),
+        data: cleanData
+      }
+    });
+    if (!result.job?.id) throw new CanvaApiError('لم تُرجع Canva مهمة إنشاء صالحة.', 502, 'invalid_autofill_job');
+    return result.job.id;
+  }
+
+  async waitForAutofill(jobId) {
+    if (!validCanvaId(jobId)) throw new CanvaApiError('معرّف مهمة Canva غير صالح.', 502, 'invalid_job_id');
+    for (let attempt = 0; attempt < 40; attempt++) {
+      if (attempt) await new Promise(resolve => setTimeout(resolve, 1500));
+      const result = await this.request(`/autofills/${encodeURIComponent(jobId)}`);
+      const job = result.job;
+      if (job?.status === 'failed') throw new CanvaApiError(job.error?.message || 'تعذّر إنشاء التصميم من قالب Canva.', 502, job.error?.code || 'autofill_failed');
+      if (job?.status === 'success' && job.result?.design?.id) {
+        return {
+          id: job.result.design.id,
+          url: safeCanvaUrl(job.result.design.url),
+          thumbnailUrl: safeCanvaUrl(job.result.design.thumbnail?.url)
+        };
+      }
+    }
+    throw new CanvaApiError('تأخر إنشاء التصميم في Canva. حاول مرة أخرى بعد قليل.', 504, 'autofill_timeout');
+  }
+
+  async exportPptx(designId) {
+    if (!validCanvaId(designId)) throw new CanvaApiError('معرّف تصميم Canva غير صالح.', 502, 'invalid_design_id');
+    const created = await this.request('/exports', {
+      method: 'POST',
+      body: { design_id: designId, format: { type: 'pptx' } }
+    });
+    const jobId = created.job?.id;
+    if (!validCanvaId(jobId)) throw new CanvaApiError('لم تُرجع Canva مهمة تصدير صالحة.', 502, 'invalid_export_job');
+    for (let attempt = 0; attempt < 40; attempt++) {
+      if (attempt) await new Promise(resolve => setTimeout(resolve, 1500));
+      const result = await this.request(`/exports/${encodeURIComponent(jobId)}`);
+      const job = result.job;
+      if (job?.status === 'failed') throw new CanvaApiError(job.error?.message || 'تعذّر تصدير التصميم إلى PowerPoint.', 502, job.error?.code || 'export_failed');
+      if (job?.status === 'success' && Array.isArray(job.urls) && job.urls.length) {
+        const url = safeCanvaUrl(job.urls[0]);
+        if (!url) throw new CanvaApiError('رابط تنزيل Canva غير صالح.', 502, 'invalid_export_url');
+        const file = await this.fetch(url, { signal: AbortSignal.timeout(45000) });
+        if (!file.ok) throw new CanvaApiError('تعذّر تنزيل ملف PowerPoint من Canva.', 502, 'export_download_failed');
+        const buffer = Buffer.from(await file.arrayBuffer());
+        if (!buffer.length || buffer.length > 45 * 1024 * 1024) throw new CanvaApiError('حجم ملف PowerPoint المصدر من Canva غير صالح.', 502, 'invalid_export_size');
+        return buffer;
+      }
+    }
+    throw new CanvaApiError('تأخر تصدير PowerPoint من Canva. حاول مرة أخرى بعد قليل.', 504, 'export_timeout');
+  }
+}
+
+module.exports = { CanvaClient, CanvaApiError, validCanvaId, SERVICE_SCOPES };
+
+
+
+========================================================================================
+FILE: canva-routes.js
+========================================================================================
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+const { CanvaApiError, validCanvaId } = require('./canva-connect');
+
+function sendError(res, error) {
+  const status = Number(error.status) || 502;
+  const message = error instanceof CanvaApiError || status < 500
+    ? error.message
+    : 'تعذّر إكمال طلب Canva حاليًا.';
+  return res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' })
+    && res.end(JSON.stringify({ ok: false, error: message, code: error.code || 'canva_request_failed' }));
+}
+
+async function handleCanvaRoute(req, res, pathname, dependencies) {
+  const { canva, readBody, send, OUT, safeName, validateDeck } = dependencies;
+  const url = new URL(req.url, 'http://localhost');
+  const fetchSite = req.headers['sec-fetch-site'];
+  if (fetchSite && !['same-origin', 'none'].includes(fetchSite)) {
+    return send(res, 403, { ok: false, error: 'يُسمح بطلبات Canva من داخل التطبيق فقط.' });
+  }
+
+  if (req.method === 'GET' && pathname === '/api/canva/status') {
+    return send(res, 200, { ok: true, configured: canva.isConfigured(), mode: 'service_app' });
+  }
+
+  if (req.method === 'GET' && pathname === '/api/canva/templates') {
+    try {
+      const query = String(url.searchParams.get('query') || '').trim();
+      const continuation = String(url.searchParams.get('continuation') || '');
+      if (query.length > 120 || continuation.length > 2048) throw new CanvaApiError('عبارة البحث أو مؤشر الصفحة طويل جدًا.', 400, 'invalid_query');
+      const result = await canva.listBrandTemplates({ query, continuation });
+      return send(res, 200, { ok: true, ...result });
+    } catch (error) { return sendError(res, error); }
+  }
+
+  const datasetMatch = pathname.match(/^\/api\/canva\/templates\/([^/]+)\/dataset$/);
+  if (req.method === 'GET' && datasetMatch) {
+    try {
+      const templateId = datasetMatch[1];
+      if (!validCanvaId(templateId)) throw new CanvaApiError('معرّف قالب Canva غير صالح.', 400, 'invalid_template_id');
+      const dataset = await canva.getTemplateDataset(templateId);
+      return send(res, 200, { ok: true, templateId, dataset });
+    } catch (error) { return sendError(res, error); }
+  }
+
+  if (req.method === 'POST' && pathname === '/api/canva/export') {
+    let directory;
+    try {
+      const body = JSON.parse(await readBody(req));
+      const slides = validateDeck(body.deck);
+      const templateId = String(body.templateId || '');
+      if (!validCanvaId(templateId)) throw new CanvaApiError('اختر قالب Canva صالحًا أولًا.', 400, 'invalid_template_id');
+      const title = safeName(body.title || slides[0].title);
+      const jobId = await canva.createAutofill(templateId, title, body.data);
+      const design = await canva.waitForAutofill(jobId);
+      const file = await canva.exportPptx(design.id);
+      if (file.subarray(0, 2).toString('ascii') !== 'PK') throw new CanvaApiError('الملف الذي أعادته Canva ليس PowerPoint صالحًا.', 502, 'invalid_pptx');
+
+      const id = `canva-${Date.now()}-${crypto.randomBytes(4).toString('hex')}`;
+      directory = path.join(OUT, id);
+      fs.mkdirSync(directory, { recursive: true });
+      const filename = `${title}.pptx`;
+      fs.writeFileSync(path.join(directory, filename), file);
+      setTimeout(() => fs.rmSync(directory, { recursive: true, force: true }), 60 * 60 * 1000).unref();
+      return send(res, 200, {
+        ok: true,
+        pptx: { url: `/downloads/${id}/${encodeURIComponent(filename)}` },
+        designUrl: design.url,
+        thumbnailUrl: design.thumbnailUrl,
+        templateId
+      });
+    } catch (error) {
+      if (directory) try { fs.rmSync(directory, { recursive: true, force: true }); } catch {}
+      if (!(error instanceof CanvaApiError) && !error.status) error.status = 400;
+      return sendError(res, error);
+    }
+  }
+
+  return false;
+}
+
+module.exports = { handleCanvaRoute };
+
+
+
+========================================================================================
+FILE: package.json
+========================================================================================
+{
+  "name": "slideforge-arabic-deck",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "npm@10.9.9",
+  "description": "Arabic-first smart PowerPoint studio",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check theme-utils.js && node --check pptx-builder.js && node --check public/app.js"
+  },
+  "dependencies": {
+    "jszip": "3.10.1",
+    "pptxgenjs": "4.0.1"
+  },
+  "overrides": {
+    "image-size": "2.3.0"
+  }
+}
+
+
+
+========================================================================================
+FILE: package-lock.json
+========================================================================================
+{
+  "name": "slideforge-arabic-deck",
+  "version": "1.0.0",
+  "lockfileVersion": 3,
+  "requires": true,
+  "packages": {
+    "": {
+      "name": "slideforge-arabic-deck",
+      "version": "1.0.0",
+      "dependencies": {
+        "jszip": "3.10.1",
+        "pptxgenjs": "4.0.1"
+      }
+    },
+    "node_modules/@types/node": {
+      "version": "22.20.7",
+      "resolved": "https://registry.npmjs.org/@types/node/-/node-22.20.7.tgz",
+      "integrity": "sha512-F/Mcc4pD3YwXQCG50hb8BjB5RmrOere6hge7n2XHf0V8tpkZOVEjwYv9Ql7n0MpMn8Bv7+q12P9w6UHsBm0Sfw==",
+      "license": "MIT",
+      "dependencies": {
+        "undici-types": "~6.21.0"
+      }
+    },
+    "node_modules/core-util-is": {
+      "version": "1.0.3",
+      "resolved": "https://registry.npmjs.org/core-util-is/-/core-util-is-1.0.3.tgz",
+      "integrity": "sha512-ZQBvi1DcpJ4GDqanjucZ2Hj3wEO5pZDS89BWbkcrvdxksJorwUDDZamX9ldFkp9aw2lmBDLgkObEA4DWNJ9FYQ==",
+      "license": "MIT"
+    },
+    "node_modules/https": {
+      "version": "1.0.0",
+      "resolved": "https://registry.npmjs.org/https/-/https-1.0.0.tgz",
+      "integrity": "sha512-4EC57ddXrkaF0x83Oj8sM6SLQHAWXw90Skqu2M4AEWENZ3F02dFJE/GARA8igO79tcgYqGrD7ae4f5L3um2lgg==",
+      "license": "ISC"
+    },
+    "node_modules/image-size": {
+      "version": "2.3.0",
+      "resolved": "https://registry.npmjs.org/image-size/-/image-size-2.3.0.tgz",
+      "integrity": "sha512-OirTT5/ya5cES3zMK1MHMIZMI+ibRSbLLoggn6dKJxdGI257GjXjmTz2+a5DzCSXrItGJuJb9H4pWYVMtUQ5JQ==",
+      "license": "MIT",
+      "bin": {
+        "image-size": "bin/image-size.js"
+      },
+      "engines": {
+        "node": ">=22"
+      }
+    },
+    "node_modules/immediate": {
+      "version": "3.0.6",
+      "resolved": "https://registry.npmjs.org/immediate/-/immediate-3.0.6.tgz",
+      "integrity": "sha512-XXOFtyqDjNDAQxVfYxuF7g9Il/IbWmmlQg2MYKOH8ExIT1qg6xc4zyS3HaEEATgs1btfzxq15ciUiY7gjSXRGQ==",
+      "license": "MIT"
+    },
+    "node_modules/inherits": {
+      "version": "2.0.4",
+      "resolved": "https://registry.npmjs.org/inherits/-/inherits-2.0.4.tgz",
+      "integrity": "sha512-k/vGaX4/Yla3WzyMCvTQOXYeIHvqOKtnqBduzTHpzpQZzAskKMhZ2K+EnBiSM9zGSoIFeMpXKxa4dYeZIQqewQ==",
+      "license": "ISC"
+    },
+    "node_modules/isarray": {
+      "version": "1.0.0",
+      "resolved": "https://registry.npmjs.org/isarray/-/isarray-1.0.0.tgz",
+      "integrity": "sha512-VLghIWNM6ELQzo7zwmcg0NmTVyWKYjvIeM83yjp0wRDTmUnrM678fQbcKBo6n2CJEF0szoG//ytg+TKla89ALQ==",
+      "license": "MIT"
+    },
+    "node_modules/jszip": {
+      "version": "3.10.1",
+      "resolved": "https://registry.npmjs.org/jszip/-/jszip-3.10.1.tgz",
+      "integrity": "sha512-xXDvecyTpGLrqFrvkrUSoxxfJI5AH7U8zxxtVclpsUtMCq4JQ290LY8AW5c7Ggnr/Y/oK+bQMbqK2qmtk3pN4g==",
+      "license": "(MIT OR GPL-3.0-or-later)",
+      "dependencies": {
+        "lie": "~3.3.0",
+        "pako": "~1.0.2",
+        "readable-stream": "~2.3.6",
+        "setimmediate": "^1.0.5"
+      }
+    },
+    "node_modules/lie": {
+      "version": "3.3.0",
+      "resolved": "https://registry.npmjs.org/lie/-/lie-3.3.0.tgz",
+      "integrity": "sha512-UaiMJzeWRlEujzAuw5LokY1L5ecNQYZKfmyZ9L7wDHb/p5etKaxXhohBcrw0EYby+G/NA52vRSN4N39dxHAIwQ==",
+      "license": "MIT",
+      "dependencies": {
+        "immediate": "~3.0.5"
+      }
+    },
+    "node_modules/pako": {
+      "version": "1.0.11",
+      "resolved": "https://registry.npmjs.org/pako/-/pako-1.0.11.tgz",
+      "integrity": "sha512-4hLB8Py4zZce5s4yd9XzopqwVv/yGNhV1Bl8NTmCq1763HeK2+EwVTv+leGeL13Dnh2wfbqowVPXCIO0z4taYw==",
+      "license": "(MIT AND Zlib)"
+    },
+    "node_modules/pptxgenjs": {
+      "version": "4.0.1",
+      "resolved": "https://registry.npmjs.org/pptxgenjs/-/pptxgenjs-4.0.1.tgz",
+      "integrity": "sha512-TeJISr8wouAuXw4C1F/mC33xbZs/FuEG6nH9FG1Zj+nuPcGMP5YRHl6X+j3HSUnS1f3at6k75ZZXPMZlA5Lj9A==",
+      "license": "MIT",
+      "dependencies": {
+        "@types/node": "^22.8.1",
+        "https": "^1.0.0",
+        "image-size": "^1.2.1",
+        "jszip": "^3.10.1"
+      }
+    },
+    "node_modules/process-nextick-args": {
+      "version": "2.0.1",
+      "resolved": "https://registry.npmjs.org/process-nextick-args/-/process-nextick-args-2.0.1.tgz",
+      "integrity": "sha512-3ouUOpQhtgrbOa17J7+uxOTpITYWaGP7/AhoR3+A+/1e9skrzelGi/dXzEYyvbxubEF6Wn2ypscTKiKJFFn1ag==",
+      "license": "MIT"
+    },
+    "node_modules/readable-stream": {
+      "version": "2.3.8",
+      "resolved": "https://registry.npmjs.org/readable-stream/-/readable-stream-2.3.8.tgz",
+      "integrity": "sha512-8p0AUk4XODgIewSi0l8Epjs+EVnWiK7NoDIEGU0HhE7+ZyY8D1IMY7odu5lRrFXGg71L15KG8QrPmum45RTtdA==",
+      "license": "MIT",
+      "dependencies": {
+        "core-util-is": "~1.0.0",
+        "inherits": "~2.0.3",
+        "isarray": "~1.0.0",
+        "process-nextick-args": "~2.0.0",
+        "safe-buffer": "~5.1.1",
+        "string_decoder": "~1.1.1",
+        "util-deprecate": "~1.0.1"
+      }
+    },
+    "node_modules/safe-buffer": {
+      "version": "5.1.2",
+      "resolved": "https://registry.npmjs.org/safe-buffer/-/safe-buffer-5.1.2.tgz",
+      "integrity": "sha512-Gd2UZBJDkXlY7GbJxfsE8/nvKkUEU1G38c1siN6QP6a9PT9MmHB8GnpscSmMJSoF8LOIrt8ud/wPtojys4G6+g==",
+      "license": "MIT"
+    },
+    "node_modules/setimmediate": {
+      "version": "1.0.5",
+      "resolved": "https://registry.npmjs.org/setimmediate/-/setimmediate-1.0.5.tgz",
+      "integrity": "sha512-MATJdZp8sLqDl/68LfQmbP8zKPLQNV6BIZoIgrscFDQ+RsvK/BxeDQOgyxKKoh0y/8h3BqVFnCqQ/gd+reiIXA==",
+      "license": "MIT"
+    },
+    "node_modules/string_decoder": {
+      "version": "1.1.1",
+      "resolved": "https://registry.npmjs.org/string_decoder/-/string_decoder-1.1.1.tgz",
+      "integrity": "sha512-n/ShnvDi6FHbbVfviro+WojiFzv+s8MPMHBczVePfUpDJLwoLT0ht1l4YwBCbi8pJAveEEdnkHyPyTP/mzRfwg==",
+      "license": "MIT",
+      "dependencies": {
+        "safe-buffer": "~5.1.0"
+      }
+    },
+    "node_modules/undici-types": {
+      "version": "6.21.0",
+      "resolved": "https://registry.npmjs.org/undici-types/-/undici-types-6.21.0.tgz",
+      "integrity": "sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==",
+      "license": "MIT"
+    },
+    "node_modules/util-deprecate": {
+      "version": "1.0.2",
+      "resolved": "https://registry.npmjs.org/util-deprecate/-/util-deprecate-1.0.2.tgz",
+      "integrity": "sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==",
+      "license": "MIT"
+    }
+  }
+}
+
+
+
+========================================================================================
+FILE: plan.md
+========================================================================================
+# خطة تنفيذ: استوديو العروض الذكية
+
+## النطاق والنهج
+
+بناء تطبيق ويب عربي يعمل من البداية للنهاية لإنشاء شرائح PowerPoint قابلة للتحرير من نص مباشر أو PDF أو HTML. سنستفيد من منطق المصدر المرفق في التقسيم الأولي، اكتشاف اتجاه العربية/الإنجليزية، تحرير الشرائح، اختيار القوالب، الصور المخصصة، وملفي PPTX وJSON، لكن سنستكمل النواقص بدل الاكتفاء بالمعاينة: خادم فعلي، تشكيل عرض منظم بمساعدة LLM المدمج عند توفره، استخراج PDF، توليد مرئيات تلقائية، وتصدير PPTX قابل للتحرير.
+
+كل منطق اللغة وبناء JSON وتخطيط الشرائح وتوليد الوسائط يجري في الخلفية؛ لا نعرض JSON أو التفاصيل التقنية للمستخدم في مسار الإنشاء العادي. يبقى محرر الشرائح ومعاينتها متاحًا، وتظل القوالب واختيار المرئيات المخصصة اختيارات واضحة. تُحفظ الصور المرفوعة وتُمرر للخادم بمحددات حجم، ولا تُعرض مفاتيح المنصة في المتصفح.
+
+## التصميم
+
+ثلاثة اتجاهات مرئية واحتمالاتها: «مختبر تحريري سويسري دافئ» 0.07، «استوديو أطلسي حرفي» 0.04، «لوحة تحكم تقنية زجاجية» 0.03. الاختيار: **مختبر تحريري سويسري دافئ**.
+
+- **الحركة التصميمية:** أدوات تحرير احترافية بطابع تحريري سويسري، مع دفء بصري مستوحى من الاستوديوهات العربية، من دون زخرفة تقليدية مباشرة.
+- **المبادئ الأساسية:** وضوح المحتوى أولًا؛ واجهة هادئة قليلة الخيارات الظاهرة؛ دعم عربي أصيل؛ إبراز المعاينة والنتيجة النهائية.
+- **فلسفة الألوان:** حبر كحلي داكن للثقة والتركيز، خلفية عاجية لتخفيف إجهاد القراءة، أخضر زمردي للإجراءات الناجحة، ولمسات برتقالية/مرجانية لإبراز التفاصيل.
+- **نموذج التخطيط:** مساحة عمل تحريرية غير متماثلة: شريط جانبي للتنقل والعرض، منطقة رئيسية واسعة لإدخال المحتوى/المعاينة، ولوحة تفاصيل قابلة للطي؛ نموذج الإنشاء خطوة واضحة أعلى مساحة العمل بدل شبكة بطاقات متساوية.
+- **العناصر المميزة:** مؤشر تقدم خطي رفيع يشرح مراحل التوليد؛ معاينة شريحة مؤطرة كصفحة مطبوعة؛ شارات صغيرة للقالب واللغة وحالة التصدير.
+- **فلسفة التفاعل:** إدخال مباشر، إظهار الحالة أثناء التحليل والتوليد، ومعاينة فورية قابلة للتعديل؛ لا تُطلب إعدادات تقنية من المستخدم.
+- **الحركة:** انتقالات قصيرة ناعمة (120–220ms)، حركة تحميل خطية هادئة عند البناء، وتبديل الشرائح دون قفزات أو مؤثرات مبالغ فيها؛ احترام `prefers-reduced-motion`.
+- **الخطوط:** `IBM Plex Sans Arabic` أو بديل عربي نظامي للنص العربي، و`Inter` للإنجليزية، مع ضبط RTL/LTR لكل كتلة نصية بدل قلب الواجهة كاملة.
+- **جوهر العلامة:** استوديو عربي يحول المادة الخام إلى شرائح جاهزة للعرض والتحرير دون إجبار المستخدم على تعلّم أدوات التصميم؛ الشخصية: دقيقة، هادئة، مساعدة.
+- **نبرة العلامة:** عناوين واثقة ومباشرة، وأزرار تصف النتيجة. أمثلة: «من المحتوى إلى العرض، بخطوة واحدة» و«عدّل الفكرة، وسنرتّب الشريحة».
+- **الشعار والكلمة:** علامة هندسية مبسطة تجمع ورقة عرض مع لمعة توليد صغيرة، بجانب كلمة «شرائح» بخط عربي واضح، لا حرف افتراضي منفرد.
+- **لون العلامة:** أخضر زمردي عميق مميز فوق لوحة الحبر الكحلي والعاجي.
+
+## البنية والمكونات
+
+- `server.js`: خادم Node HTTP على المنفذ المحدد من `PORT`، واجهات `/api/convert` و`/api/export` و`/api/health` ومسارات التنزيل المؤقتة؛ حدود للرفع والتحقق من JSON وملفات PDF/صور، ومسح دوري للملفات المؤقتة.
+- `public/index.html`: تطبيق عربي RTL متجاوب، محرر رئيسي لثلاثة مصادر (نص، PDF، HTML)، معرض القوالب، إعداد المرئيات ورفع الصور، ثم استوديو المعاينة.
+- `public/app.js`: حالة العرض والتنقل والتحرير؛ اكتشاف تلقائي للاتجاه لكل نص، معاينة 16:9، محرر شرائح، وطلب التصدير/التنزيل؛ مع فصل وحدات مساعدة صغيرة حيث يفيد ذلك.
+- `public/styles.css`: نظام تصميم متجاوب، ألوان وخطوط، حالات الرفع والتحميل، ومعاينة شرائح مناسبة للجوال وسطح المكتب.
+- `public/manus-routes.json`: قائمة صفحات التطبيق العامة، متزامنة مع المسارات الفعلية.
+- `public/sample-deck.json`: محتوى عينة جاهز لإظهار نتيجة فعلية.
+- `generator.js` أو وحدة توليد في الخادم: بناء JSON منظّم بالـLLM المدمج مع تحقق صارم وإعادة معالجة محدودة عند تعذر الخدمة، وإنشاء PPTX عبر `pptxgenjs` مع قوالب وألوان ورسوم قابلة للتحرير؛ تصدير JSON مرفق للتنزيل.
+- استخراج PDF: استخدام أداة `pdftotext` المتاحة في بيئة الخادم أو محلل PDF ملائم، ثم تمرير النص المستخرج لمسار التنظيم نفسه.
+- مرئيات تلقائية: إنشاء/اختيار وصف بصري لكل شريحة في الخلفية واستدعاء خدمة الصور المدمجة عند تفعيلها وتوفرها؛ إدراج الأيقونات/الرسوم المتجهة محليًا كخيار سريع، وإدراج الصور المرفوعة مع أولوية صور المستخدم. إذا لم تتوفر خدمة التوليد أو فشلت، استخدم مرئيات SVG وأيقونات محلية بدل إسقاط محتوى العرض.
+- `package.json` وملف القفل: تثبيت سلسلة Node وحزم التصدير/المعالجة اللازمة فقط.
+
+## متطلبات المنتج المنقولة
+
+1. «اضف اليها خانه لادخال اي نص لتحويلة الي عرض باوربوينت، او رفع ملف pdf ليتم عمل عرض باور بوينت من محتوي الملف».
+2. «خيارات إدراج صور ورموز بشكل الي الي العرض ام رفع صور محددة».
+3. «اضف خانه لادخال كود html ليتم تحويل محتواه الي عرض باوربوينت وايضا خاصية تعدد القوالب».
+4. «بالنسبة للتعامل مع المحتوي النصي عربي / وانجليزي. اجعل النظام يتعامل مع ذلك ويرتبه آليا».
+5. «JSON بالقوالب والرسم وتوليد الصور ... تكون تعمل وبشكل خفي في الخلفية وليست في الواجهة».
+6. الناتج منظم وملون ويحتوي صورًا وأيقونات تلقائيًا عند طلب المستخدم، مع قابلية تعديل الشرائح وتصديرها كـPowerPoint.
+
+## قرارات التنفيذ والقيود
+
+يُستخدم خادم التطبيق وواجهات Manus AI المدمجة من جهة الخادم فقط، ولا تُحفظ مفاتيحها في الواجهة. نموذج التوليد يصوغ مخطط الشرائح في JSON ويُلزم الخادم بالتحقق قبل العرض. التصدير إلى PPTX يبقى متاحًا حتى إن غاب التوليد الذكي، عبر تقسيم احتياطي منظم؛ أما صور AI فقد تتطلب رصيد الخدمة عند تشغيلها، لذا لن تُستدعى إلا ضمن مسار الإنشاء مع تمكين المرئيات تلقائيًا. ملفات PDF الممسوحة ضوئيًا بلا نص قابل للاستخراج قد تحتاج OCR خارجيًا غير متاح افتراضيًا؛ في هذه الحالة يعرض التطبيق رسالة مفهومة بدل إخراج عرض فارغ.
+
+
+## إضافة معتمدة لاحقًا: عدد الشرائح ومعرض القوالب
+
+أُضيفت متطلبات المستخدم اللاحقة: اختيار عدد الشرائح المطلوب قبل الإنشاء؛ والاختيار من مكتبة قوالب أكبر مع معاينة فورية وتطبيق المحتوى؛ وفتح مكتبة Microsoft PowerPoint الرسمية، وتمكين رفع قالب `.pptx` محليًا لتحليل لوحة ألوانه وخطوطه وتطبيق الهوية على الشرائح الجديدة. سيُضاف تصفح منفصل للقوالب الجاهزة داخل التطبيق، بما فيها واجهات preview ثم apply، مع عائلات خط عربية وإنجليزية متنوعة. خدمة Microsoft هي بوابة التصفح والتنزيل الرسمي، ويدخل المستخدم القالب الذي نزّله عبر خيار الرفع؛ التطبيق يطبق ألوان النسق وخطوطه على تخطيطه المنظم بدل تعديل الشرائح الأصلية في ملف القالب. تحديث مرجع قوالب Microsoft الذي تمت مراجعته في 2026-12-01: https://powerpoint.cloud.microsoft/search/templates .
+
+سيُنقل عدد الشرائح المختار إلى مسار بناء JSON، ويظهر للمُنشئ بوصفه العدد المستهدف شاملًا شريحة الغلاف. يطلبه محرك الذكاء الاصطناعي صراحة، بينما يوزّع المسار الاحتياطي المادة على العدد المستهدف بقدر كثافة المحتوى، من دون اختراع حقائق أو حشو. تُعد الملفات المرفوعة تفضيلات تصميم وليست محتوى مصادر إلا إذا اختار المستخدم إدخالها في العرض.
+
+
+### تفاصيل تنفيذ إضافة القوالب والعدد
+
+يحتوي `public/index.html` على محدد عدد الشرائح وبطاقات المعاينة ورابط Microsoft الرسمي ورفع PPTX/POTX. يتولى `public/app.js` تمرير العدد والنسق المختار، وتحديث المعاينة قبل التصدير. يوفر `theme-utils.js` تحليل XML داخل أرشيف Office بواسطة JSZip والتحقق من حدود الحجم وعدد المدخلات، ثم استخراج ألوان النسق وخطوطه. ينسق `pptx-builder.js` الشرائح المنظمة الجديدة باستخدام لوحة الألوان وأزواج الخطوط المختارة. قبول ملف القالب لا يعني نقل خلفيات الشرائح أو الـMaster/Layout أو عناصرها كما هي؛ المعروض بوضوح للمستخدم هو استيراد الهوية ثم إعادة تطبيقها على تخطيط الاستوديو.
+
+## تحديث: Canva واستعادة الملفات محليًا
+
+يوفر مسار يدوي قائم لتنزيل PPTX ثم رفعه، ويضيف التكامل الحالي معرض قوالب Brand Templates الخاص بفريق Canva عبر Service App من جهة الخادم. بعد اختيار القالب تُقرأ Dataset وتُراجع الحقول النصية، ثم يُنشأ Autofill ويُصدّر PPTX من Canva. لا يصل هذا المسار إلى مكتبة السوق العامة أو حساب شخصي خارج فريق التطبيق. يتطلب Service App من الفريق، ورصيد API، الصلاحيات `service:brandtemplate:meta:read`, `service:brandtemplate:content:read`, `service:design:meta:read`, `service:design:content:write`, `service:design:content:read` وسري Client ID/Secret محميين. لم تُضف الأسرار أو يُختبر الاتصال الحي بعد؛ لا تُنشر الخدمة قبل إضافة حماية دخول لمسارات Canva. [معرض قوالب Canva للعروض](https://www.canva.com/presentations/templates/) [تنزيل الملفات من Canva](https://www.canva.com/help/download-file-types/) [Canva Brand Templates API](https://www.canva.dev/docs/apps/rest-apis/reference/brand-templates/list-brand-templates/) [Canva REST APIs](https://www.canva.dev/docs/apps/rest-apis/)
+
+تُحفظ ملفات PDF والقوالب المختارة محليًا في IndexedDB، وتحفظ هوية النسق المستورد والاختيار في localStorage؛ عند إعادة فتح WebView تُستعاد ملفات PDF وأسماء الملفات ومعاينة النسق. لا تُرسل الملفات إلى خدمة طرف ثالث إلا عند استخدام واجهة المعالجة الموجودة بالفعل.
+
+## تحديث: Canva Service App والقوالب القابلة للتعبئة
+
+أُضيف عميل خادمي في `canva-connect.js` ومسارات في `canva-routes.js` لعرض قوالب العلامة التجارية المتاحة للفريق، وقراءة حقول Dataset، وإنشاء Autofill job ثم تصدير التصميم نفسه بصيغة PPTX. تتولى `server.js` توجيه واجهات `/api/canva/status`, `/api/canva/templates`, `/api/canva/templates/:id/dataset`, و`/api/canva/export`. تعرض `public/index.html` و`public/app.js` معرض الفريق مع صور مصغرة، بحث وترقيم صفحات، اختيار قالب، ومراجعة حقول النص قبل الإرسال. لا تُعرض بيانات Client ID/Secret في المتصفح. يتطلب التشغيل `CANVA_CLIENT_ID` و`CANVA_CLIENT_SECRET` المحميين على الخادم، Service App من فريق يملك قوالب Brand Templates، الصلاحيات `service:brandtemplate:meta:read`, `service:brandtemplate:content:read`, `service:design:content:write`, `service:design:content:read`، وخطة ورصيد API مناسبين. يظل الملف الناتج مبنيًا على قالب Canva؛ تُملأ فقط الحقول النصية المعلّمة، ولا يضمن التكامل احتواء النص الطويل داخل المساحات المحددة. لا يتاح بهذه الطريقة جلب مكتبة السوق العامة أو الوصول إلى مكتبة حساب شخصي غير مرتبطة بفريق Service App. لم تُضف الأسرار بعد ولم يُختبر التكامل حيًا، ولم يُنشر الموقع.
+
+
+
+========================================================================================
+FILE: pptx-builder.js
+========================================================================================
+'use strict';
+
+const PptxGenJS = require('pptxgenjs');
+const { paletteFor } = require('./theme-utils');
+
+function isRtl(text) {
+  return /[\u0600-\u06ff]/.test(String(text || ''));
+}
+
+function imageFromData(data) {
+  const match = String(data || '').match(/^data:image\/(png|jpeg|jpg|webp);base64,([\s\S]+)$/);
+  if (!match) return null;
+  const buffer = Buffer.from(match[2], 'base64');
+  if (buffer.length > 3 * 1024 * 1024) throw new Error('حجم إحدى الصور يتجاوز الحد.');
+  return { data: `image/${match[1] === 'jpg' ? 'jpeg' : match[1]};base64,${buffer.toString('base64')}` };
+}
+
+function addVisual(slide, data, theme) {
+  const image = imageFromData(data);
+  if (image) {
+    slide.addImage({ data: image.data, x: 0.75, y: 1.67, w: 3.35, h: 3.2, transparency: 0 });
+    return;
+  }
+  const soft = theme.soft;
+  slide.addShape('roundRect', { x: 0.78, y: 1.67, w: 3.35, h: 3.2, rectRadius: 0.15, line: { color: soft, transparency: 100 }, fill: { color: soft, transparency: 3 } });
+  const symbols = ['✳', '◈', '↗', '◉', '✣', '▦'];
+  slide.addText(symbols[(Math.abs(slide._slideNum || 1) - 1) % symbols.length], { x: 1.25, y: 2.2, w: 2.4, h: 1.6, fontFace: 'Arial', fontSize: 67, color: theme.accent, bold: true, align: 'center', valign: 'mid', margin: 0 });
+}
+
+async function createPptx(deck, template, autoVisuals, customTheme) {
+  const theme = paletteFor(template, customTheme);
+  const pptx = new PptxGenJS();
+  pptx.layout = 'LAYOUT_WIDE';
+  pptx.author = 'شرائح — استوديو العروض الذكية';
+  pptx.subject = 'عرض عربي وإنجليزي قابل للتحرير';
+  pptx.title = deck[0].title || 'عرض شرائح';
+  pptx.lang = 'ar-SA';
+  pptx.theme = { headFontFace: theme.headFont, bodyFontFace: theme.bodyFont, lang: 'ar-SA' };
+  const width = 13.333;
+  const height = 7.5;
+  const fontFor = (text, role = 'body') => isRtl(text) ? (role === 'head' ? theme.headFont : theme.bodyFont) : theme.latinFont;
+
+  for (const [index, data] of deck.entries()) {
+    const slide = pptx.addSlide();
+    slide.background = { color: theme.bg };
+    slide.addShape('rect', { x: 0, y: 0, w: 0.105, h: height, line: { color: theme.accent, transparency: 100 }, fill: { color: theme.accent } });
+    slide.addShape('rect', { x: 0, y: 0, w: width, h: 0.085, line: { color: theme.accent, transparency: 100 }, fill: { color: theme.accent, transparency: 10 } });
+
+    if (data.type === 'cover' || index === 0) {
+      slide.addShape('ellipse', { x: 9.75, y: -1.15, w: 4.5, h: 4.5, line: { color: theme.soft, transparency: 100 }, fill: { color: theme.soft, transparency: 25 } });
+      slide.addShape('ellipse', { x: 10.8, y: 0.25, w: 2.05, h: 2.05, line: { color: theme.accent, transparency: 100 }, fill: { color: theme.accent, transparency: 8 } });
+      slide.addText(data.title || 'عرض تقديمي', { x: 0.95, y: 1.6, w: 9.9, h: 1.65, fontFace: fontFor(data.title, 'head'), fontSize: 35, bold: true, color: theme.ink, align: isRtl(data.title) ? 'right' : 'left', valign: 'mid', margin: 0, breakLine: false, rtlMode: isRtl(data.title) });
+      if (data.subtitle) slide.addText(data.subtitle, { x: 0.98, y: 3.5, w: 8.7, h: 0.8, fontFace: fontFor(data.subtitle), fontSize: 18, color: theme.accent, align: isRtl(data.subtitle) ? 'right' : 'left', margin: 0, rtlMode: isRtl(data.subtitle) });
+      slide.addShape('line', { x: 0.98, y: 4.55, w: 1.05, h: 0, line: { color: theme.accent, width: 3, beginArrowType: 'none' } });
+      slide.addText('شرائح  ·  استوديو العروض الذكية', { x: 0.98, y: 6.72, w: 5.1, h: 0.25, fontFace: theme.bodyFont, fontSize: 9, color: theme.ink, transparency: 30, margin: 0 });
+      continue;
+    }
+
+    const rtlTitle = isRtl(data.title);
+    slide.addText(data.title || `الشريحة ${index + 1}`, { x: 0.82, y: 0.55, w: 11.55, h: 0.65, fontFace: fontFor(data.title, 'head'), fontSize: 25, bold: true, color: theme.ink, align: rtlTitle ? 'right' : 'left', margin: 0, rtlMode: rtlTitle });
+    if (data.subtitle) slide.addText(data.subtitle, { x: 0.85, y: 1.25, w: 11.4, h: 0.4, fontFace: fontFor(data.subtitle), fontSize: 11, color: theme.accent, align: isRtl(data.subtitle) ? 'right' : 'left', margin: 0, rtlMode: isRtl(data.subtitle) });
+    slide.addShape('line', { x: 0.84, y: 1.82, w: 11.6, h: 0, line: { color: theme.soft, width: 1.2 } });
+    if (data.visual_data) addVisual(slide, data.visual_data, theme);
+    else if (autoVisuals !== false) addVisual(slide, null, theme);
+
+    const bullets = (data.bullets || []).slice(0, 6);
+    bullets.forEach((bullet, bulletIndex) => {
+      const rtl = isRtl(bullet);
+      const y = 2 + bulletIndex * 0.7;
+      const textX = (data.visual_data || autoVisuals !== false) ? 4.4 : 0.95;
+      const textWidth = (data.visual_data || autoVisuals !== false) ? 7.8 : 11.3;
+      const markerX = rtl ? 12.3 : textX - 0.23;
+      slide.addShape('ellipse', { x: markerX, y: y + 0.1, w: 0.11, h: 0.11, line: { color: theme.accent, transparency: 100 }, fill: { color: theme.accent } });
+      slide.addText(bullet, { x: textX, y, w: textWidth, h: 0.55, fontFace: fontFor(bullet), fontSize: 15, color: theme.ink, align: rtl ? 'right' : 'left', valign: 'mid', margin: 0.04, breakLine: false, rtlMode: rtl, fit: 'shrink' });
+    });
+
+    if (data.chart?.labels && data.chart?.values) {
+      const chartType = { bar: pptx.ChartType.bar, line: pptx.ChartType.line, pie: pptx.ChartType.pie }[data.chart.type] || pptx.ChartType.bar;
+      slide.addChart(chartType, [{ name: data.chart.title || 'البيانات', labels: data.chart.labels, values: data.chart.values }], { x: 0.9, y: 5.6, w: 5.5, h: 1.35, showTitle: false, showLegend: false, showValue: true, chartColors: [theme.accent, theme.soft, 'E9825F', '719886'], showCatName: true, showValAxisTitle: false, showCatAxisTitle: false });
+    }
+    slide.addText(String(index + 1).padStart(2, '0'), { x: 0.78, y: 7.04, w: 0.45, h: 0.18, fontFace: 'Inter', fontSize: 8, color: theme.accent, margin: 0 });
+  }
+  return pptx;
+}
+
+module.exports = { createPptx };
+
+
+
+========================================================================================
+FILE: server.js
+========================================================================================
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+const { spawn } = require('child_process');
+const { palettes, normalizeCustomTheme, paletteFor, extractTheme } = require('./theme-utils');
+const { createPptx } = require('./pptx-builder');
+const { CanvaClient } = require('./canva-connect');
+const { handleCanvaRoute } = require('./canva-routes');
+
+const ROOT = __dirname, PUBLIC = path.join(ROOT, 'public'), OUT = path.join(ROOT, 'generated');
+const PORT = Number(process.env.PORT || 3000), MAX_BODY = 48 * 1024 * 1024;
+fs.mkdirSync(OUT,{recursive:true});
+const canva = new CanvaClient();
+const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'application/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.ico':'image/x-icon'};
+function send(res,status,data,headers={}){res.writeHead(status,{'Content-Type':typeof data==='string'?'text/plain; charset=utf-8':'application/json; charset=utf-8','Cache-Control':'no-store',...headers});res.end(typeof data==='string'?data:JSON.stringify(data))}
+function readBody(req){return new Promise((resolve,reject)=>{const chunks=[];let n=0,failed=false;req.on('data',c=>{n+=c.length;if(n>MAX_BODY){if(!failed)reject(new Error('إجمالي حجم الملفات والمحتوى أكبر من الحد المسموح (48MB).'));failed=true;return}if(!failed)chunks.push(c)});req.on('end',()=>{if(!failed)resolve(Buffer.concat(chunks).toString('utf8'))});req.on('error',e=>{if(!failed)reject(e)})})}
+function safeName(v){return String(v||'presentation').replace(/[^\w\u0600-\u06FF-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,65)||'presentation'}
+function validateDeck(input){const slides=Array.isArray(input)?input:input?.slides;if(!Array.isArray(slides)||!slides.length||slides.length>30)throw Error('يجب أن يحتوي العرض على شريحة واحدة إلى 30 شريحة.');for(const [i,s] of slides.entries()){if(!s||typeof s!=='object'||typeof s.title!=='string')throw Error(`عنوان الشريحة ${i+1} غير صالح.`);if(s.bullets!==undefined&&(!Array.isArray(s.bullets)||s.bullets.some(x=>typeof x!=='string')))throw Error(`نقاط الشريحة ${i+1} غير صالحة.`)}return slides}
+function stripHtml(s){return String(s||'').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,' ').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,' ').replace(/<[^>]+>/g,' ').replace(/&#(x[0-9a-f]+|[0-9]+);?/gi,(_,n)=>{const c=n[0].toLowerCase()==='x'?parseInt(n.slice(1),16):parseInt(n,10);return Number.isFinite(c)&&c>=0&&c<=0x10ffff?String.fromCodePoint(c):' '}).replace(/&([a-z]+);/gi,(m,n)=>({amp:'&',lt:'<',gt:'>',quot:'\"',apos:"'",nbsp:' ',mdash:'—',ndash:'–',copy:'©',reg:'®',hellip:'…',lsquo:'‘',rsquo:'’',ldquo:'“',rdquo:'”',bull:'•',middot:'·',euro:'€'}[n.toLowerCase()]??m)).replace(/[ \t]+/g,' ').trim()}
+function htmlToText(html){let src=String(html||'').replace(/<!--[\s\S]*?-->/g,' ').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,' ').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,' ');src=src.replace(/<(h[1-6]|p|li|tr|blockquote|section|article|br)\b[^>]*>/gi,'\n').replace(/<\/(h[1-6]|p|li|tr|blockquote|section|article)\s*>/gi,'\n');return stripHtml(src).replace(/\n\s*\n\s*\n/g,'\n\n').trim()}
+function splitContent(text){const lines=String(text||'').split(/\n+/).map(x=>x.replace(/^[-*•\d.)]+\s*/,'').trim()).filter(Boolean);if(lines.length>1)return lines;return(lines[0]||'').split(/(?<=[.!?؟])\s+/).map(x=>x.trim()).filter(Boolean)}
+function fallbackDeck(raw, source='text', targetSlides=8) {
+  const blocks = String(raw || '').replace(/\f/g, '\n\n').split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
+  const first = (blocks[0] || '').split('\n')[0].trim();
+  const title = first && first.length < 100 ? first : (source === 'pdf' ? 'عرض من ملف PDF' : 'عرض جديد');
+  const body = (first && first.length < 100 ? blocks.slice(1) : blocks).join('\n').trim();
+  const slides = [{type:'cover',title,subtitle:'من الفكرة إلى عرض تقديمي واضح'}];
+  if (!body) return slides;
+  const limit = Math.max(1, Math.min(19, Number(targetSlides) - 1 || 1));
+  let units = body.split(/\n+|(?<=[.!?؟])\s+|(?<=[،,؛;])\s+/).map(x=>x.replace(/^[-*•\d.)]+\s*/,'').trim()).filter(Boolean);
+  if (units.length < limit) {
+    const words = body.split(/\s+/).filter(Boolean);
+    if (words.length >= limit) {
+      units = [];
+      const size = Math.ceil(words.length / limit);
+      for (let i=0; i<words.length; i+=size) units.push(words.slice(i,i+size).join(' '));
+    }
+  }
+  const count = Math.min(limit, units.length);
+  for (let i=0; i<count; i++) {
+    const start = Math.floor(i * units.length / count);
+    const end = Math.floor((i + 1) * units.length / count);
+    slides.push({title:`المحور ${i+1}`,subtitle:'',bullets:units.slice(start,end).slice(0,5)});
+  }
+  return slides.slice(0, Math.min(20, Number(targetSlides) || 8));
+}
+function safeParseJson(text){let s=String(text||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'');try{return JSON.parse(s)}catch{}const i=s.indexOf('{'),j=s.lastIndexOf('}');if(i>=0&&j>i)return JSON.parse(s.slice(i,j+1));throw Error('تعذّر قراءة مخطط الشرائح الذي أنشأه النموذج.')}
+async function requestAiDeck(raw, source, template, targetSlides) {
+  if (!process.env.MANUS_API_URL || !process.env.MANUS_API_KEY) throw Error('منشئ الذكاء الاصطناعي غير متاح');
+  const base = process.env.MANUS_API_URL.replace(/\/$/, '');
+  const modelResponse = await fetch(`${base}/v1/models`, {headers:{Authorization:`Bearer ${process.env.MANUS_API_KEY}`}, signal:AbortSignal.timeout(12000)});
+  if (!modelResponse.ok) throw Error('قائمة نماذج الذكاء الاصطناعي غير متاحة');
+  const catalog = await modelResponse.json();
+  const models = catalog.data || catalog.models || [];
+  const preferred = models.map(item=>item.id||item.name).find(id=>/gpt-(4|5)|claude|gemini/i.test(id)) || models[0]?.id;
+  if (!preferred) throw Error('لا يوجد نموذج متاح لتنظيم الشرائح');
+  const prompt = `أنت محرر عروض تقديمية محترف وخبير بالعربية والإنجليزية. حوّل النص المصدر إلى عرض واضح وأمين للمصدر ومتوازن بصريًا. أنشئ بالضبط ${targetSlides} شرائح، مع احتساب شريحة الغلاف ضمن العدد. حافظ على نصوص المصدر ولغته قدر الإمكان ولا تخترع بيانات أو أرقامًا أو أمثلة غير موجودة. وزع المعلومات المتاحة على العدد المطلوب دون تكرار، واستخدم عناوين قصيرة ووصفًا مقتضبًا و2-5 نقاط لكل شريحة كلما سمحت المادة. إذا كانت المادة شديدة القِصر فلا تحشوها بتكرار، وأخرج أقل عدد ممكن بدل التضليل. اجعل شريحة الغلاف أولًا. أضف keywords إن وجدت. اجعل title وbullets بلغة المصدر واتجاهها الطبيعي دون ترجمة اعتباطية. أخرج JSON فقط بالشكل {"slides":[{"type":"cover","title":"...","subtitle":"..."},{"title":"...","subtitle":"...","bullets":["..."],"keywords":["..."]}]}. مصدر المادة: ${source}. هوية القالب: ${template}. الحد الأقصى 20 شريحة.\nالمحتوى:\n${String(raw).slice(0,45000)}`;
+  const response = await fetch(`${base}/v1/chat/completions`, {method:'POST',headers:{Authorization:`Bearer ${process.env.MANUS_API_KEY}`,'Content-Type':'application/json'},body:JSON.stringify({model:preferred,temperature:0.35,max_tokens:6500,messages:[{role:'user',content:prompt}]}),signal:AbortSignal.timeout(40000)});
+  if (!response.ok) throw Error('تعذّر ترتيب المحتوى بواسطة الذكاء الاصطناعي');
+  const result = await response.json();
+  if (result.error) throw Error(result.error.message || 'تعذّر إنشاء الشرائح');
+  const content = result.choices?.[0]?.message?.content;
+  if (!content) throw Error('لم يرجع النموذج شرائح');
+  const deck = safeParseJson(content).slides;
+  validateDeck(deck);
+  if (deck.length > targetSlides) return deck.slice(0, targetSlides);
+  return deck;
+}
+function runPdf(file){return new Promise((resolve,reject)=>{const c=spawn('pdftotext',['-layout',file,'-']);let out='',err='';c.stdout.on('data',x=>out+=x);c.stderr.on('data',x=>err+=x);c.on('error',reject);c.on('close',code=>code===0?resolve(out):reject(Error(err||'تعذّر استخراج النص من PDF.')))})}
+function imageModels(){const base=process.env.MANUS_API_URL;return fetch(`${base.replace(/\/$/,'')}/images.v1.ImageService/ListModels`,{method:'POST',headers:{Authorization:`Bearer ${process.env.MANUS_API_KEY}`,'Content-Type':'application/json','connect-protocol-version':'1'},body:'{}',signal:AbortSignal.timeout(12000)}).then(r=>r.ok?r.json():Promise.reject(Error('image models unavailable')))}
+async function generateVisual(prompt){if(!process.env.MANUS_API_URL||!process.env.MANUS_API_KEY)return null;try{const catalog=await imageModels();const models=catalog.models||[];const model=models[0]?.model;if(!model)return null;const base=process.env.MANUS_API_URL.replace(/\/$/,'');const r=await fetch(`${base}/images.v1.ImageService/GenerateImage`,{method:'POST',headers:{Authorization:`Bearer ${process.env.MANUS_API_KEY}`,'Content-Type':'application/json','connect-protocol-version':'1'},body:JSON.stringify({model,prompt,quality:'medium'}),signal:AbortSignal.timeout(60000)});if(!r.ok)return null;const d=await r.json();const img=d.image;if(img?.b64Json)return `data:${img.mimeType||'image/png'};base64,${img.b64Json}`;if(img?.url){const downloaded=await fetch(img.url,{signal:AbortSignal.timeout(18000)});if(downloaded.ok){const b=Buffer.from(await downloaded.arrayBuffer());if(b.length<5*1024*1024)return `data:${downloaded.headers.get('content-type')||'image/png'};base64,${b.toString('base64')}`}}}catch{}return null}
+async function addVisuals(slides,theme=palettes.azure){const eligible=slides.map((s,i)=>({s,i})).filter(x=>x.i>0);const targets=eligible.slice(0,Math.min(3,eligible.length));await Promise.all(targets.map(async({s,i})=>{const subject=[s.title,...(s.keywords||[]),...(s.bullets||[]).slice(0,2)].filter(Boolean).join(', ');const image=await generateVisual(`Create a polished presentation illustration about: ${subject}. Flat editorial vector artwork, elegant abstract editorial motif, harmonious palette based on #${theme.bg}, #${theme.accent}, and #${theme.soft}, ample clean negative space, no text or lettering, 16:9 slide visual.`);if(image)s.visual_data=image}));}
+function staticFile(res,urlPath){let relative=urlPath==='/'?'index.html':urlPath.replace(/^\/+/, '');if(relative==='studio')relative='index.html';const file=path.resolve(PUBLIC,relative);if(!file.startsWith(PUBLIC+path.sep))return send(res,403,'Forbidden');fs.stat(file,(err,st)=>{if(err||!st.isFile())return send(res,404,'Not found');res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream','Cache-Control':['.html','.js','.css','.json'].includes(path.extname(file))?'no-cache':'public, max-age=3600'});fs.createReadStream(file).pipe(res)})}
+function download(res,pathname){const part=pathname.split('/').filter(Boolean);if(part.length!==3)return send(res,404,'Not found');const file=path.resolve(OUT,part[1],part[2]);if(!file.startsWith(OUT+path.sep))return send(res,403,'Forbidden');fs.stat(file,(err,st)=>{if(err||!st.isFile())return send(res,404,'الملف غير موجود أو انتهت صلاحيته.');const ext=path.extname(file);const type=ext==='.pptx'?'application/vnd.openxmlformats-officedocument.presentationml.presentation':'application/json; charset=utf-8';const filename=path.basename(file);const fallback=filename.replace(/[^\x20-\x7E]/g,'_').replace(/["\\]/g,'_');res.writeHead(200,{'Content-Type':type,'Content-Disposition':`attachment; filename="${fallback}"; filename*=UTF-8''${encodeURIComponent(filename)}`,'Cache-Control':'no-store'});fs.createReadStream(file).pipe(res)})}
+const server=http.createServer(async(req,res)=>{let pathname;try{pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname)}catch{return send(res,400,{ok:false,error:'رابط غير صالح.'})}if(pathname.startsWith('/api/canva/')){const handled=await handleCanvaRoute(req,res,pathname,{canva,readBody,send,OUT,safeName,validateDeck});if(handled!==false)return handled}if(req.method==='GET'&&pathname==='/api/health')return send(res,200,{ok:true,service:'slideforge',time:new Date().toISOString()});if(req.method==='POST'&&pathname==='/api/theme'){try{const p=JSON.parse(await readBody(req));const encoded=String(p.pptxBase64||'').trim();if(!/^[A-Za-z0-9+/]+={0,2}$/.test(encoded)||encoded.length%4!==0||encoded.length>21*1024*1024)throw Error('ملف قالب PowerPoint غير صالح أو كبير جدًا.');const theme=await extractTheme(Buffer.from(encoded,'base64'),p.fileName||'قالب مخصص');return send(res,200,{ok:true,theme})}catch(e){return send(res,400,{ok:false,error:e.message||'تعذّر قراءة نسق القالب.'})}}if(req.method==='POST'&&pathname==='/api/convert'){let pdf;try{const p=JSON.parse(await readBody(req));const source=p.sourceType||'text';const targetSlides=Math.min(20,Math.max(3,Math.round(Number(p.targetSlides)||8)));const template=p.template==='custom'?'custom':(palettes[p.template]?p.template:'azure');const customTheme=template==='custom'?normalizeCustomTheme(p.customTheme):null;if(template==='custom'&&!customTheme)throw Error('أعد رفع قالب PowerPoint قبل استخدامه.');let raw=String(p.text||'');if(source==='html')raw=htmlToText(p.html);if(source==='pdf'){if(typeof p.pdfBase64!=='string'||!/^data:application\/pdf;base64,/.test(p.pdfBase64))throw Error('ارفع ملف PDF صالحًا أولًا.');const buf=Buffer.from(p.pdfBase64.split(',')[1],'base64');if(buf.length>15*1024*1024)throw Error('حجم ملف PDF يجب ألا يتجاوز 15MB.');pdf=path.join(OUT,`pdf-${crypto.randomUUID()}.pdf`);fs.writeFileSync(pdf,buf);raw=await runPdf(pdf)}if(!raw.trim())throw Error(source==='pdf'?'لم نعثر على نص داخل PDF. إذا كان المستند ممسوحًا ضوئيًا فجرّب نسخة قابلة للبحث.':'لم يتم العثور على محتوى قابل للتحويل.');let ai=false,deck;try{deck=await requestAiDeck(raw,source,template,targetSlides);ai=true}catch{deck=fallbackDeck(raw,source,targetSlides)}deck=deck.slice(0,30);if(p.autoVisuals!==false)await addVisuals(deck,paletteFor(template,customTheme));const images=Array.isArray(p.images)?p.images.slice(0,6):[];images.forEach((a,i)=>{if(typeof a.dataUrl==='string'&&/^data:image\/(png|jpeg|jpg|webp);base64,/.test(a.dataUrl)){const s=deck[Math.min(i+1,deck.length-1)];if(s)s.visual_data=a.dataUrl}});validateDeck(deck);send(res,200,{ok:true,deck,template,customTheme,targetSlides,ai,source})}catch(e){send(res,400,{ok:false,error:e.message||'تعذّر تحويل المحتوى.'})}finally{if(pdf)try{fs.unlinkSync(pdf)}catch{}}return}if(req.method==='POST'&&pathname==='/api/export'){let dir;try{const p=JSON.parse(await readBody(req));const deck=validateDeck(p);const id=`${Date.now()}-${crypto.randomBytes(4).toString('hex')}`;dir=path.join(OUT,id);fs.mkdirSync(dir,{recursive:true});const title=safeName(deck[0].title);const pptxPath=path.join(dir,`${title}.pptx`),jsonPath=path.join(dir,`${title}.json`);const template=p.template==='custom'?'custom':(palettes[p.template]?p.template:'azure');const customTheme=template==='custom'?normalizeCustomTheme(p.customTheme):null;if(template==='custom'&&!customTheme)throw Error('أعد رفع قالب PowerPoint قبل التصدير.');const pptx=await createPptx(deck,template,p.autoVisuals,customTheme);await pptx.writeFile({fileName:pptxPath});const jsonSlides=deck.map(s=>{const c={...s};if(c.visual_data){delete c.visual_data;c.visual='صورة مضمّنة في PowerPoint'}return c});fs.writeFileSync(jsonPath,JSON.stringify({title:deck[0].title,template,customTheme,slides:jsonSlides},null,2),'utf8');setTimeout(()=>fs.rmSync(dir,{recursive:true,force:true}),60*60*1000).unref();return send(res,200,{ok:true,pptx:{url:`/downloads/${id}/${encodeURIComponent(path.basename(pptxPath))}`},json:{url:`/downloads/${id}/${encodeURIComponent(path.basename(jsonPath))}`}})}catch(e){if(dir)try{fs.rmSync(dir,{recursive:true,force:true})}catch{}return send(res,400,{ok:false,error:e.message||'فشل تصدير العرض.'})}}if(req.method==='GET'&&pathname.startsWith('/downloads/'))return download(res,pathname);if(req.method==='GET')return staticFile(res,pathname);return send(res,405,{error:'Method not allowed'})});
+server.listen(PORT,'0.0.0.0',()=>console.log(`Slideforge listening on ${PORT}`));
+
+
+
+========================================================================================
+FILE: theme-utils.js
+========================================================================================
+'use strict';
+
+const JSZip = require('jszip');
+
+const palettes = {
+  azure: { name: 'أفق', bg: 'F0F5FB', ink: '183451', accent: '2F80ED', soft: 'D7E7F8', white: 'FFFFFF', headFont: 'Cairo', bodyFont: 'IBM Plex Sans Arabic', latinFont: 'Inter' },
+  midnight: { name: 'ليل', bg: '17243A', ink: 'F5F4EC', accent: '67B9A7', soft: '2E4051', white: 'FFFFFF', headFont: 'Changa', bodyFont: 'Cairo', latinFont: 'Montserrat' },
+  coral: { name: 'مرجان', bg: 'FFF3EE', ink: '503328', accent: 'E9825F', soft: 'F6D7CA', white: 'FFFFFF', headFont: 'Tajawal', bodyFont: 'Amiri', latinFont: 'Lora' },
+  minimal: { name: 'مساحة', bg: 'F5F5F1', ink: '29342D', accent: '668170', soft: 'E4E9E1', white: 'FFFFFF', headFont: 'IBM Plex Sans Arabic', bodyFont: 'Tajawal', latinFont: 'DM Sans' },
+  forest: { name: 'غابة', bg: 'EFF5EC', ink: '20382D', accent: '43815F', soft: 'D8E8D7', white: 'FFFFFF', headFont: 'Tajawal', bodyFont: 'IBM Plex Sans Arabic', latinFont: 'DM Sans' },
+  lavender: { name: 'بنفسج', bg: 'F3F0FA', ink: '342B4F', accent: '8064B5', soft: 'E3DCF1', white: 'FFFFFF', headFont: 'Cairo', bodyFont: 'Tajawal', latinFont: 'Montserrat' },
+  sunrise: { name: 'شروق', bg: 'FFF5E8', ink: '4B3223', accent: 'D97935', soft: 'F5DEC6', white: 'FFFFFF', headFont: 'Changa', bodyFont: 'IBM Plex Sans Arabic', latinFont: 'Lora' },
+  ocean: { name: 'محيط', bg: 'EAF5F6', ink: '173B45', accent: '168697', soft: 'CFE7E8', white: 'FFFFFF', headFont: 'Amiri', bodyFont: 'Cairo', latinFont: 'Inter' }
+};
+
+const HEX = /^[0-9a-f]{6}$/i;
+
+function validHex(value, fallback) {
+  const color = String(value || '').replace(/^#/, '').trim();
+  return HEX.test(color) ? color.toUpperCase() : fallback;
+}
+
+function safeFont(value, fallback) {
+  const font = String(value || '').replace(/[\u0000-\u001f<>"`]/g, '').replace(/\s+/g, ' ').trim().slice(0, 64);
+  if (!font || /^\+(?:mj|mn)-/i.test(font) || !/^[\p{L}\p{N} _.,&-]+$/u.test(font)) return fallback;
+  return font;
+}
+
+function normalizeCustomTheme(input) {
+  if (!input || typeof input !== 'object') return null;
+  const base = palettes.azure;
+  const name = String(input.name || 'قالب مخصص').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 72) || 'قالب مخصص';
+  return {
+    name,
+    bg: validHex(input.bg, base.bg),
+    ink: validHex(input.ink, base.ink),
+    accent: validHex(input.accent, base.accent),
+    soft: validHex(input.soft, base.soft),
+    white: 'FFFFFF',
+    headFont: safeFont(input.headFont, base.headFont),
+    bodyFont: safeFont(input.bodyFont, base.bodyFont),
+    latinFont: safeFont(input.latinFont, base.latinFont)
+  };
+}
+
+function paletteFor(template, customTheme) {
+  if (template === 'custom') return normalizeCustomTheme(customTheme) || palettes.azure;
+  return palettes[template] || palettes.azure;
+}
+
+function xmlColor(block, tag) {
+  const re = new RegExp(`<a:${tag}\\b[^>]*>([\\s\\S]*?)<\\/a:${tag}>`, 'i');
+  const match = block.match(re);
+  if (!match) return null;
+  const color = match[1].match(/<a:(?:srgbClr|sysClr)\b[^>]*?\b(?:lastClr|val)=["']([0-9a-f]{6})["']/i);
+  return color ? color[1].toUpperCase() : null;
+}
+
+function fontFace(block, tag) {
+  const re = new RegExp(`<a:${tag}\\b[^>]*?\\btypeface=["']([^"']*)["']`, 'i');
+  const match = block.match(re);
+  if (!match) return null;
+  return match[1].replace(/&amp;/g, '&').replace(/&quot;/g, '"').trim();
+}
+
+function blend(hex, background, ratio = 0.7) {
+  const a = hex.match(/.{2}/g).map(x => parseInt(x, 16));
+  const b = background.match(/.{2}/g).map(x => parseInt(x, 16));
+  return a.map((v, i) => Math.round(v * (1 - ratio) + b[i] * ratio).toString(16).padStart(2, '0')).join('').toUpperCase();
+}
+
+async function extractTheme(buffer, fileName = 'قالب مخصص') {
+  if (!Buffer.isBuffer(buffer) || buffer.length < 128 || buffer.length > 15 * 1024 * 1024) {
+    throw new Error('حجم قالب PowerPoint يجب أن يكون أقل من 15 ميغابايت.');
+  }
+
+  let zip;
+  try {
+    zip = await JSZip.loadAsync(buffer, { checkCRC32: false, createFolders: false });
+  } catch {
+    throw new Error('تعذّر فتح الملف كحزمة PowerPoint صالحة.');
+  }
+
+  const entries = Object.values(zip.files);
+  if (entries.length > 2500) throw new Error('يحتوي ملف القالب على عدد كبير غير مسموح من العناصر.');
+  const uncompressed = entries.reduce((sum, entry) => sum + (entry._data?.uncompressedSize || 0), 0);
+  if (uncompressed > 100 * 1024 * 1024) throw new Error('حجم محتوى القالب بعد فك الضغط يتجاوز الحد المسموح.');
+  if (!zip.file('[Content_Types].xml') || !zip.file('ppt/presentation.xml')) {
+    throw new Error('ارفع عرضًا أو قالب PowerPoint بصيغة PPTX أو POTX.');
+  }
+
+  const themePath = entries.map(entry => entry.name)
+    .filter(name => /^ppt\/theme\/theme\d+\.xml$/i.test(name))
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))[0];
+  if (!themePath) throw new Error('لم نعثر على ألوان وخطوط نسق PowerPoint داخل الملف.');
+  const xml = await zip.file(themePath).async('string');
+  if (xml.length > 5 * 1024 * 1024) throw new Error('ملف النسق داخل القالب أكبر من الحد المسموح.');
+  const scheme = xml.match(/<a:clrScheme\b[^>]*>([\s\S]*?)<\/a:clrScheme>/i)?.[1] || '';
+  const fontScheme = xml.match(/<a:fontScheme\b[^>]*>([\s\S]*?)<\/a:fontScheme>/i)?.[1] || '';
+  const major = fontScheme.match(/<a:majorFont\b[^>]*>([\s\S]*?)<\/a:majorFont>/i)?.[1] || '';
+  const minor = fontScheme.match(/<a:minorFont\b[^>]*>([\s\S]*?)<\/a:minorFont>/i)?.[1] || '';
+  const base = palettes.azure;
+  const bg = xmlColor(scheme, 'lt1') || base.bg;
+  const accent = xmlColor(scheme, 'accent1') || base.accent;
+  const altAccent = xmlColor(scheme, 'accent2') || blend(accent, bg);
+  const titleFont = safeFont(fontFace(major, 'cs') || fontFace(major, 'latin'), base.headFont);
+  const bodyFont = safeFont(fontFace(minor, 'cs') || fontFace(minor, 'latin'), base.bodyFont);
+  const latinFont = safeFont(fontFace(major, 'latin'), base.latinFont);
+  const rawName = String(fileName).split(/[\\/]/).pop().replace(/\.(pptx|potx)$/i, '').trim();
+  const name = (rawName || 'قالب مخصص').replace(/[\u0000-\u001f<>]/g, '').slice(0, 72);
+  return normalizeCustomTheme({
+    name, bg, ink: xmlColor(scheme, 'dk1') || base.ink, accent, soft: altAccent,
+    headFont: titleFont, bodyFont, latinFont
+  });
+}
+
+module.exports = { palettes, normalizeCustomTheme, paletteFor, extractTheme };
+
+
+
+========================================================================================
+FILE: public/app.js
+========================================================================================
+const state = {
+  deck: [],
+  current: 0,
+  template: 'azure',
+  customTheme: null,
+  customTemplateFileName: '',
+  assets: [],
+  pdfData: '',
+  pdfFileName: '',
+  activeSource: 'text'
+};
+
+const $ = selector => document.querySelector(selector);
+const $$ = selector => [...document.querySelectorAll(selector)];
+const defaultThemes = {
+  azure: { name: 'أفق', bg: 'F0F5FB', ink: '183451', accent: '2F80ED', soft: 'D7E7F8', headFont: 'Cairo', bodyFont: 'IBM Plex Sans Arabic', latinFont: 'Inter' },
+  midnight: { name: 'ليل', bg: '17243A', ink: 'F5F4EC', accent: '67B9A7', soft: '2E4051', headFont: 'Changa', bodyFont: 'Cairo', latinFont: 'Montserrat' },
+  coral: { name: 'مرجان', bg: 'FFF3EE', ink: '503328', accent: 'E9825F', soft: 'F6D7CA', headFont: 'Tajawal', bodyFont: 'Amiri', latinFont: 'Lora' },
+  minimal: { name: 'مساحة', bg: 'F5F5F1', ink: '29342D', accent: '668170', soft: 'E4E9E1', headFont: 'IBM Plex Sans Arabic', bodyFont: 'Tajawal', latinFont: 'DM Sans' },
+  forest: { name: 'غابة', bg: 'EFF5EC', ink: '20382D', accent: '43815F', soft: 'D8E8D7', headFont: 'Tajawal', bodyFont: 'IBM Plex Sans Arabic', latinFont: 'DM Sans' },
+  lavender: { name: 'بنفسج', bg: 'F3F0FA', ink: '342B4F', accent: '8064B5', soft: 'E3DCF1', headFont: 'Cairo', bodyFont: 'Tajawal', latinFont: 'Montserrat' },
+  sunrise: { name: 'شروق', bg: 'FFF5E8', ink: '4B3223', accent: 'D97935', soft: 'F5DEC6', headFont: 'Changa', bodyFont: 'IBM Plex Sans Arabic', latinFont: 'Lora' },
+  ocean: { name: 'محيط', bg: 'EAF5F6', ink: '173B45', accent: '168697', soft: 'CFE7E8', headFont: 'Amiri', bodyFont: 'Cairo', latinFont: 'Inter' }
+};
+
+function esc(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+}
+function direction(value) { return /[\u0600-\u06ff]/.test(String(value || '')) ? 'rtl' : 'ltr'; }
+function activeTheme() { return state.template === 'custom' ? (state.customTheme || defaultThemes.azure) : (defaultThemes[state.template] || defaultThemes.azure); }
+function fontFor(value, role = 'body') {
+  const theme = activeTheme();
+  return direction(value) === 'rtl' ? (role === 'head' ? theme.headFont : theme.bodyFont) : theme.latinFont;
+}
+function safeFontCss(value) { return `"${String(value || 'Arial').replace(/["'<>\\]/g, '')}", sans-serif`; }
+function templateName(key = state.template) { return key === 'custom' ? (state.customTheme?.name || 'قالب مخصص') : (defaultThemes[key]?.name || 'أفق'); }
+function toast(message, error = false) {
+  const el = $('#toast');
+  el.textContent = message;
+  el.style.background = error ? '#a33b35' : '';
+  el.classList.add('show');
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => el.classList.remove('show'), 3600);
+}
+function fileData(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+function openUploadDB() {
+  return new Promise((resolve, reject) => {
+    if (!window.indexedDB) return reject(new Error('التخزين المحلي غير متاح في هذا المتصفح.'));
+    const request = indexedDB.open('slideforge-upload-cache', 1);
+    request.onupgradeneeded = () => request.result.createObjectStore('uploads');
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error || new Error('تعذّر فتح التخزين المحلي.'));
+  });
+}
+async function storeUpload(key, file) {
+  const db = await openUploadDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('uploads', 'readwrite');
+    tx.objectStore('uploads').put({ blob: file, name: file.name, type: file.type, size: file.size }, key);
+    tx.oncomplete = () => { db.close(); resolve(); };
+    tx.onerror = () => { db.close(); reject(tx.error || new Error('تعذّر حفظ الملف محليًا.')); };
+    tx.onabort = () => { db.close(); reject(tx.error || new Error('أُلغي حفظ الملف.')); };
+  });
+}
+async function readStoredUpload(key) {
+  const db = await openUploadDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('uploads', 'readonly');
+    const request = tx.objectStore('uploads').get(key);
+    request.onsuccess = () => resolve(request.result || null);
+    request.onerror = () => reject(request.error || new Error('تعذّرت استعادة الملف.'));
+    tx.oncomplete = () => db.close();
+    tx.onerror = () => { db.close(); reject(tx.error || new Error('تعذّرت استعادة الملف.')); };
+  });
+}
+async function deleteStoredUpload(key) {
+  const db = await openUploadDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('uploads', 'readwrite');
+    tx.objectStore('uploads').delete(key);
+    tx.oncomplete = () => { db.close(); resolve(); };
+    tx.onerror = () => { db.close(); reject(tx.error || new Error('تعذّر حذف الملف المحلي.')); };
+  });
+}
+async function imageData(file) {
+  const raw = await fileData(file);
+  if (file.type !== 'image/webp') return raw;
+  const bitmap = await createImageBitmap(file);
+  const canvas = document.createElement('canvas');
+  canvas.width = bitmap.width;
+  canvas.height = bitmap.height;
+  canvas.getContext('2d').drawImage(bitmap, 0, 0);
+  return canvas.toDataURL('image/png');
+}
+function htmlText(html) {
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  doc.querySelectorAll('script,style,template,noscript,svg').forEach(node => node.remove());
+  for (const node of doc.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,tr,blockquote')) node.insertAdjacentText('afterend', '\n');
+  return (doc.body.textContent || '').replace(/\u00a0/g, ' ').replace(/[ \t]+/g, ' ').replace(/\n\s*\n\s*\n/g, '\n\n').trim();
+}
+function splitFallbackUnits(text) {
+  return String(text || '').replace(/\f/g, '\n').split(/\n+|(?<=[.!?؟])\s+|(?<=[،,؛;])\s+/).map(x => x.replace(/^[-*•\d.)]+\s*/, '').trim()).filter(Boolean);
+}
+function makeFallback(text, sourceType, targetSlides = 8) {
+  const blocks = String(text || '').replace(/\f/g, '\n\n').split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
+  const firstLine = (blocks[0] || '').split('\n')[0].trim();
+  const title = firstLine && firstLine.length < 95 ? firstLine : (sourceType === 'pdf' ? 'عرض من ملف PDF' : 'عرض جديد');
+  const remaining = firstLine && firstLine.length < 95 ? blocks.slice(1) : blocks;
+  const body = remaining.join('\n').trim();
+  const slides = [{ type: 'cover', title, subtitle: 'عرض تقديمي من إعداد شرائح' }];
+  if (!body) return slides;
+
+  let units = splitFallbackUnits(body);
+  const requestedBodySlides = Math.max(1, Math.min(19, Number(targetSlides) - 1 || 1));
+  if (units.length < requestedBodySlides) {
+    const words = body.split(/\s+/).filter(Boolean);
+    if (words.length >= requestedBodySlides) {
+      units = [];
+      const perChunk = Math.ceil(words.length / requestedBodySlides);
+      for (let i = 0; i < words.length; i += perChunk) units.push(words.slice(i, i + perChunk).join(' '));
+    }
+  }
+  const count = Math.min(requestedBodySlides, units.length);
+  for (let i = 0; i < count; i++) {
+    const start = Math.floor(i * units.length / count);
+    const end = Math.floor((i + 1) * units.length / count);
+    const bullets = units.slice(start, end).slice(0, 5);
+    slides.push({ title: `المحور ${i + 1}`, subtitle: '', bullets: bullets.length ? bullets : [units[start]] });
+  }
+  return slides.slice(0, Math.min(20, targetSlides));
+}
+
+function renderTemplatePicker() {
+  const button = $('#custom-template-card');
+  if (state.customTheme) {
+    const theme = state.customTheme;
+    button.hidden = false;
+    button.style.setProperty('--preview-bg', `#${theme.bg}`);
+    button.style.setProperty('--preview-accent', `#${theme.accent}`);
+    button.style.setProperty('--preview-soft', `#${theme.soft}`);
+    button.innerHTML = `<span class="theme-preview"><i></i><b></b><em></em></span><strong>${esc(theme.name)}</strong><small>${esc(theme.headFont)} · ${esc(theme.latinFont)}</small><span class="selected-mark">✓</span>`;
+    const colors = [theme.bg, theme.ink, theme.accent, theme.soft].map(color => `<i style="background:#${esc(color)}"></i>`).join('');
+    $('#custom-theme-summary').innerHTML = `<strong>${esc(theme.name)}</strong> · العناوين: ${esc(theme.headFont)} · النص: ${esc(theme.bodyFont)} · اللاتينية: ${esc(theme.latinFont)} <span class="theme-swatches">${colors}</span>`;
+    $('#custom-theme-summary').hidden = false;
+    $('#remove-template').hidden = false;
+    $('#template-file-name').textContent = state.customTemplateFileName ? `القالب المحمّل: ${state.customTemplateFileName}` : '';
+  } else {
+    button.hidden = true;
+    $('#custom-theme-summary').hidden = true;
+    $('#remove-template').hidden = true;
+    $('#template-file-name').textContent = '';
+  }
+  $$('.template-card').forEach(card => card.classList.toggle('selected', card.dataset.template === state.template));
+}
+function setTemplate(key) {
+  if (key === 'custom' && !state.customTheme) return;
+  state.template = defaultThemes[key] || key === 'custom' ? key : 'azure';
+  try { localStorage.setItem('slideforge-template-choice', state.template); } catch {}
+  renderTemplatePicker();
+  $('#template-badge').textContent = `قالب ${templateName()}`;
+  renderCanvas();
+}
+
+function layoutSlide(slide, index) {
+  const theme = activeTheme();
+  const isCover = slide.type === 'cover' || index === 0;
+  const bullets = slide.bullets || [];
+  let visual = slide.visual_data ? `<div class="preview-visual"><img src="${esc(slide.visual_data)}" alt="" /></div>` : '';
+  if (!visual && $('#auto-visuals').checked && !isCover) {
+    const icons = ['✳', '◈', '↗', '◉', '✣', '▦'];
+    visual = `<div class="preview-visual" style="background:#${theme.soft};color:#${theme.accent}"><span class="visual-symbol">${icons[(index - 1) % icons.length]}</span></div>`;
+  }
+  const titleAlign = direction(slide.title) === 'rtl' ? 'right' : 'left';
+  const subtitleAlign = direction(slide.subtitle) === 'rtl' ? 'right' : 'left';
+  return `<div class="slide-preview ${isCover ? 'cover' : ''}" style="background:#${theme.bg};color:#${theme.ink};--accent:#${theme.accent};font-family:${esc(safeFontCss(theme.bodyFont))}"><span class="preview-band" style="background:#${theme.accent}"></span><span class="preview-accent" style="background:#${theme.accent}"></span><h2 dir="${direction(slide.title)}" style="font-family:${esc(safeFontCss(fontFor(slide.title, 'head')))};text-align:${titleAlign}">${esc(slide.title || `شريحة ${index + 1}`)}</h2><p dir="${direction(slide.subtitle)}" style="font-family:${esc(safeFontCss(fontFor(slide.subtitle)))};text-align:${subtitleAlign}">${esc(slide.subtitle || '')}</p>${!isCover ? `<div class="preview-content">${bullets.slice(0, 5).map(item => `<div class="preview-bullet" dir="${direction(item)}" style="font-family:${esc(safeFontCss(fontFor(item)))};text-align:${direction(item) === 'rtl' ? 'right' : 'left'}">${esc(item)}</div>`).join('')}${slide.code ? `<pre dir="ltr">${esc(slide.code)}</pre>` : ''}</div>${visual}<span class="preview-number">${String(index + 1).padStart(2, '0')}</span>` : ''}</div>`;
+}
+function renderList() {
+  const theme = activeTheme();
+  $('#slides-list').innerHTML = state.deck.map((slide, index) => `<button type="button" class="slide-list-item ${index === state.current ? 'active' : ''}" data-slide="${index}"><span class="thumb ${slide.type === 'cover' ? 'cover' : ''}" style="${slide.type === 'cover' ? '' : `background:#${theme.bg};color:#${theme.ink}`} "><span class="thumb-title">${esc(slide.title || 'شريحة')}</span><span class="thumb-subtitle">${esc(slide.subtitle || '')}</span><span class="thumb-art" style="background:#${theme.accent}"></span></span><span class="slide-list-meta"><strong>${esc(slide.title || `شريحة ${index + 1}`)}</strong><span>${String(index + 1).padStart(2, '0')}</span></span></button>`).join('');
+  $('#slide-count').textContent = `${state.deck.length} شرائح`;
+}
+function renderInspector() {
+  const slide = state.deck[state.current];
+  if (!slide) return;
+  $('#inspector-form').innerHTML = `<label>عنوان الشريحة<input data-field="title" value="${esc(slide.title || '')}" /></label><label>وصف قصير<input data-field="subtitle" value="${esc(slide.subtitle || '')}" /></label>${slide.type === 'cover' ? '' : `<label>النقاط — كل نقطة في سطر<textarea data-field="bullets">${esc((slide.bullets || []).join('\n'))}</textarea></label>`}`;
+}
+function renderCanvas() {
+  const slide = state.deck[state.current];
+  const canvas = $('#slide-canvas');
+  if (!slide) {
+    canvas.className = 'slide-canvas empty-canvas';
+    canvas.innerHTML = '<span class="empty-star">✳</span><strong>ستظهر الشرائح هنا</strong><small>اختر المحتوى أعلاه للبدء</small>';
+    $('#canvas-title').textContent = 'ابدأ بإنشاء عرضك';
+    $('#canvas-index').textContent = '0 / 0';
+    $('#inspector-badge').textContent = '—';
+    $('#inspector-form').innerHTML = '<div class="inspector-empty">أنشئ عرضًا لتعديل عناوينه ونقاطه.</div>';
+    $('#delete-slide').disabled = true;
+    return;
+  }
+  canvas.className = 'slide-canvas';
+  canvas.innerHTML = layoutSlide(slide, state.current);
+  $('#canvas-title').textContent = slide.title || 'شريحة';
+  $('#canvas-index').textContent = `${state.current + 1} / ${state.deck.length}`;
+  $('#inspector-badge').textContent = String(state.current + 1).padStart(2, '0');
+  $('#delete-slide').disabled = state.deck.length < 2;
+  renderInspector();
+  renderList();
+}
+function renderAll() { renderList(); renderCanvas(); }
+function assignUserImages() {
+  if (!state.assets.length || !state.deck.length) return;
+  state.assets.forEach((asset, index) => {
+    const slide = state.deck[Math.min(index + 1, state.deck.length - 1)];
+    if (slide) slide.visual_data = asset.dataUrl;
+  });
+}
+
+async function convert() {
+  const button = $('#create-deck');
+  const source = state.activeSource;
+  const targetSlides = Number($('#slide-target').value || 8);
+  const payload = {
+    sourceType: source,
+    template: state.template,
+    targetSlides,
+    customTheme: state.template === 'custom' ? state.customTheme : undefined,
+    autoVisuals: $('#auto-visuals').checked,
+    images: state.assets
+  };
+  if (source === 'text') payload.text = $('#source-text').value.trim();
+  if (source === 'html') payload.html = $('#source-html').value.trim();
+  if (source === 'pdf') payload.pdfBase64 = state.pdfData;
+  if (source === 'text' && !payload.text) return toast('أضف نصًا لنحوّله إلى عرض.', true);
+  if (source === 'html' && !payload.html) return toast('أضف كود HTML أولًا.', true);
+  if (source === 'pdf' && !payload.pdfBase64) return toast('اختر ملف PDF أولًا.', true);
+
+  button.disabled = true;
+  button.innerHTML = '<span class="create-stars">✳</span> نرتّب أفكارك…';
+  try {
+    const response = await fetch('/api/convert', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+    const data = await response.json();
+    if (!response.ok || !data.ok) throw new Error(data.error || 'تعذّر إنشاء العرض.');
+    state.deck = data.deck;
+    state.template = data.template || state.template;
+    if (data.customTheme) state.customTheme = data.customTheme;
+    assignUserImages();
+    state.current = 0;
+    renderTemplatePicker();
+    renderAll();
+    $('#workspace').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const countNote = state.deck.length === targetSlides ? `اكتمل عرضك في ${state.deck.length} شرائح.` : `أُنشئت ${state.deck.length} من ${targetSlides} شرائح؛ لم نكرر محتوى غير كافٍ.`;
+    toast(data.ai ? `${countNote} نظم الذكاء الاصطناعي المحتوى.` : `${countNote} راجع العرض وعدّله قبل التنزيل.`);
+  } catch (error) {
+    const raw = source === 'text' ? payload.text : source === 'html' ? htmlText(payload.html) : '';
+    if (source !== 'pdf' && raw) {
+      state.deck = makeFallback(raw, source, targetSlides);
+      assignUserImages();
+      state.current = 0;
+      renderAll();
+      $('#workspace').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      toast(`أُنشئت مسودة من ${state.deck.length} شرائح دون الترتيب الذكي.`);
+    } else {
+      toast(error.message || 'تعذّر استخراج محتوى PDF.', true);
+    }
+  } finally {
+    button.disabled = false;
+    button.innerHTML = '<span class="create-stars">✳</span> أنشئ عرضي <span class="arrow">←</span>';
+  }
+}
+
+function validateDeck() {
+  if (!state.deck.length) throw Error('أنشئ عرضًا قبل التصدير.');
+  if (state.deck.length > 30) throw Error('الحد الأقصى 30 شريحة.');
+  state.deck.forEach((slide, index) => {
+    if (!slide || typeof slide.title !== 'string') throw Error(`عنوان الشريحة ${index + 1} غير صالح.`);
+    if (slide.bullets && !Array.isArray(slide.bullets)) throw Error('قائمة النقاط غير صالحة.');
+  });
+}
+async function exportDeck() {
+  const button = $('#export-top');
+  button.disabled = true;
+  try {
+    validateDeck();
+    const response = await fetch('/api/export', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ slides: state.deck, template: state.template, customTheme: state.template === 'custom' ? state.customTheme : undefined, assets: state.assets, autoVisuals: $('#auto-visuals').checked })
+    });
+    const data = await response.json();
+    if (!response.ok || !data.ok) throw Error(data.error || 'تعذّر تصدير العرض.');
+    $('#download-links').innerHTML = `<a class="download-link" href="${esc(data.pptx.url)}"><span>تنزيل PowerPoint</span><span>ملف PPTX ←</span></a><a class="download-link" href="${esc(data.json.url)}"><span>تنزيل هيكل الشرائح</span><span>ملف JSON ←</span></a>`;
+    $('#download-modal').hidden = false;
+    toast('تم إنشاء ملف PowerPoint قابل للتحرير.');
+  } catch (error) {
+    toast(error.message || 'فشل تصدير العرض.', true);
+  } finally {
+    button.disabled = false;
+  }
+}
+async function importTemplate(file, restoring = false) {
+  if (!file) return;
+  if (!/\.(pptx|potx)$/i.test(file.name)) {
+    toast('اختر قالب PowerPoint بصيغة PPTX أو POTX.', true);
+    $('#template-input').value = '';
+    return;
+  }
+  if (file.size > 15 * 1024 * 1024) {
+    toast('حجم القالب يجب ألا يتجاوز 15 ميغابايت.', true);
+    $('#template-input').value = '';
+    return;
+  }
+  const button = $('#template-input');
+  if (!restoring) button.disabled = true;
+  let fileCached = restoring;
+  try {
+    if (!restoring) { try { await storeUpload('template', file); fileCached = true; } catch {} }
+    const dataUrl = await fileData(file);
+    const base64 = String(dataUrl).split(',')[1];
+    const response = await fetch('/api/theme', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fileName: file.name, pptxBase64: base64 }) });
+    const data = await response.json();
+    if (!response.ok || !data.ok) throw new Error(data.error || 'تعذّر قراءة نسق القالب.');
+    state.customTheme = data.theme;
+    state.customTemplateFileName = file.name;
+    let themeCached = false;
+    try { localStorage.setItem('slideforge-custom-theme', JSON.stringify({ theme: data.theme, fileName: file.name })); themeCached = true; } catch {}
+    if (themeCached) { try { await deleteStoredUpload('template'); fileCached = false; } catch {} }
+    renderTemplatePicker();
+    setTemplate('custom');
+    const persistenceNote = themeCached ? '' : fileCached ? ' احتُفظ بملف القالب لاستعادته عند إعادة الفتح.' : ' سيبقى النسق لهذه الجلسة فقط لأن التخزين المحلي غير متاح.';
+    toast(`تمت معاينة نسق «${data.theme.name}» وتطبيقه على شرائح العرض.${persistenceNote}`);
+  } catch (error) {
+    try { await deleteStoredUpload('template'); } catch {}
+    toast(error.message || 'تعذّر فتح قالب PowerPoint.', true);
+  } finally {
+    if (!restoring) { button.disabled = false; button.value = ''; }
+  }
+}
+async function removeCustomTemplate() {
+  state.customTheme = null;
+  state.customTemplateFileName = '';
+  try { localStorage.removeItem('slideforge-custom-theme'); } catch {}
+  try { await deleteStoredUpload('template'); } catch {}
+  $('#template-input').value = '';
+  if (state.template === 'custom') state.template = 'azure';
+  renderTemplatePicker();
+  setTemplate(state.template);
+  toast('تمت إزالة القالب المخصص.');
+}
+function loadDemo() {
+  state.deck = [
+    { type: 'cover', title: 'مستقبل المدن الخضراء', subtitle: 'رؤية عملية لحياة حضرية أفضل' },
+    { title: 'لماذا المدن الخضراء الآن؟', subtitle: 'فرصة للتغيير تبدأ اليوم', bullets: ['يعيش أكثر من نصف سكان العالم في المدن.', 'تُسهم المباني والنقل في جانب كبير من الانبعاثات.', 'التصميم الذكي يجعل النمو أكثر صحة واستدامة.'] },
+    { title: 'ثلاثة محاور للتغيير', subtitle: 'من الرؤية إلى أثر ملموس', bullets: ['طاقة نظيفة: مبانٍ تستهلك أقل وتنتج أكثر.', 'تنقّل ذكي: نقل عام ومسارات آمنة للدراجات.', 'مساحات حيوية: حدائق قريبة ومجتمع مترابط.'] },
+    { title: 'نقيس الأثر', subtitle: 'مؤشرات تساعدنا على التقدم', bullets: ['خفض استهلاك الطاقة وانبعاثات الكربون.', 'زيادة المساحات الخضراء المتاحة للسكان.', 'تحسين الوصول إلى وسائل النقل المستدامة.'] }
+  ];
+  state.current = 0;
+  setTemplate('coral');
+  renderAll();
+  $('#workspace').scrollIntoView({ behavior: 'smooth' });
+  toast('تم تحميل نموذج عرضك.');
+}
+function activateSource(source) {
+  state.activeSource = source;
+  $$('.source-tab').forEach(tab => tab.classList.toggle('active', tab.dataset.source === source));
+  $$('.source-panel').forEach(panel => panel.classList.toggle('active', panel.dataset.panel === source));
+}
+async function restoreUploadedState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('slideforge-custom-theme') || 'null');
+    const theme = saved?.theme;
+    const validColors = ['bg', 'ink', 'accent', 'soft'].every(key => /^[0-9a-f]{6}$/i.test(theme?.[key] || ''));
+    if (validColors && ['name', 'headFont', 'bodyFont', 'latinFont'].every(key => typeof theme[key] === 'string')) {
+      state.customTheme = theme;
+      state.customTemplateFileName = String(saved.fileName || 'قالب مخصص').slice(0, 160);
+    }
+  } catch {}
+  let choice = 'azure';
+  try { choice = localStorage.getItem('slideforge-template-choice') || 'azure'; } catch {}
+  state.template = choice === 'custom' && state.customTheme ? 'custom' : (defaultThemes[choice] ? choice : 'azure');
+  renderTemplatePicker();
+  $('#template-badge').textContent = `قالب ${templateName()}`;
+  renderCanvas();
+  try {
+    const pdfExpected = localStorage.getItem('slideforge-pdf-present') === '1';
+    const pdf = await readStoredUpload('pdf');
+    if (pdf?.blob) {
+      state.pdfData = await fileData(pdf.blob);
+      state.pdfFileName = pdf.name || 'ملف PDF';
+      $('#pdf-file-name').textContent = `${state.pdfFileName} · ${(Number(pdf.size || pdf.blob.size) / 1024 / 1024).toFixed(1)} MB`;
+      $('#clear-pdf').hidden = false;
+      activateSource('pdf');
+    } else if (pdfExpected) {
+      localStorage.removeItem('slideforge-pdf-present');
+      toast('لم نستطع استعادة ملف PDF المحفوظ. اختره من جديد.', true);
+    }
+  } catch {
+    try { if (localStorage.getItem('slideforge-pdf-present') === '1') toast('تعذرت استعادة ملف PDF من التخزين المحلي. اختره من جديد.', true); } catch {}
+  }
+  try {
+    const pending = await readStoredUpload('template');
+    if (pending?.blob) await importTemplate(new File([pending.blob], pending.name || 'قالب.pptx', { type: pending.type || 'application/vnd.openxmlformats-officedocument.presentationml.presentation' }), true);
+  } catch { toast('تعذرت استعادة القالب المحلي. أعد اختيار ملف PPTX أو POTX.', true); }
+}
+
+$$('.source-tab').forEach(button => button.addEventListener('click', () => {
+  activateSource(button.dataset.source);
+}));
+$('#template-options').addEventListener('click', event => {
+  const button = event.target.closest('[data-template]');
+  if (button) setTemplate(button.dataset.template);
+});
+$('#template-input').addEventListener('change', event => importTemplate(event.target.files?.[0]));
+$('#choose-canva-template').addEventListener('click', () => $('#template-input').click());
+$('#remove-template').addEventListener('click', removeCustomTemplate);
+$('#create-deck').addEventListener('click', convert);
+$('#export-top').addEventListener('click', exportDeck);
+$('#export-workspace').addEventListener('click', exportDeck);
+$('#load-demo').addEventListener('click', loadDemo);
+$('#add-slide').addEventListener('click', () => {
+  state.deck.push({ title: 'شريحة جديدة', subtitle: '', bullets: ['أضف فكرتك هنا'] });
+  state.current = state.deck.length - 1;
+  renderAll();
+});
+$('#delete-slide').addEventListener('click', () => {
+  if (state.deck.length < 2) return;
+  state.deck.splice(state.current, 1);
+  state.current = Math.max(0, state.current - 1);
+  renderAll();
+});
+$('#prev-slide').addEventListener('click', () => {
+  if (state.deck.length) { state.current = Math.max(0, state.current - 1); renderAll(); }
+});
+$('#next-slide').addEventListener('click', () => {
+  if (state.deck.length) { state.current = Math.min(state.deck.length - 1, state.current + 1); renderAll(); }
+});
+$('#slides-list').addEventListener('click', event => {
+  const button = event.target.closest('[data-slide]');
+  if (button) { state.current = Number(button.dataset.slide); renderAll(); }
+});
+$('#inspector-form').addEventListener('input', event => {
+  const field = event.target.dataset.field;
+  const slide = state.deck[state.current];
+  if (!field || !slide) return;
+  if (field === 'bullets') slide.bullets = event.target.value.split('\n').filter(item => item.trim());
+  else slide[field] = event.target.value;
+  renderCanvas();
+  renderList();
+});
+$('#pdf-input').addEventListener('change', async event => {
+  const file = event.target.files?.[0];
+  if (!file) return;
+  if (file.size > 15 * 1024 * 1024) {
+    toast('حجم PDF يجب ألا يتجاوز 15 ميغابايت.', true);
+    event.target.value = '';
+    return;
+  }
+  try {
+    let fileCached = false;
+    try {
+      await storeUpload('pdf', file);
+      fileCached = true;
+      try { localStorage.setItem('slideforge-pdf-present', '1'); } catch {}
+    } catch {}
+    state.pdfData = await fileData(file);
+    state.pdfFileName = file.name;
+    $('#pdf-file-name').textContent = `${file.name} · ${(file.size / 1024 / 1024).toFixed(1)} MB`;
+    $('#clear-pdf').hidden = false;
+    activateSource('pdf');
+    toast(fileCached ? 'تم حفظ ملف PDF محليًا وسيبقى ظاهرًا إذا أُعيد فتح الصفحة.' : 'تم تحميل PDF لهذه الجلسة، لكن التخزين المحلي غير متاح لضمان استعادته بعد إعادة فتح الصفحة.');
+  } catch {
+    toast('تعذّر قراءة ملف PDF. حاول اختيار الملف مجددًا.', true);
+  }
+});
+$('#clear-pdf').addEventListener('click', async () => {
+  state.pdfData = '';
+  state.pdfFileName = '';
+  $('#pdf-input').value = '';
+  $('#pdf-file-name').textContent = 'PDF حتى 15 ميغابايت';
+  $('#clear-pdf').hidden = true;
+  try { localStorage.removeItem('slideforge-pdf-present'); } catch {}
+  try { await deleteStoredUpload('pdf'); } catch {}
+  toast('تمت إزالة ملف PDF.');
+});
+$('#image-input').addEventListener('change', async event => {
+  const files = [...(event.target.files || [])].slice(0, 6);
+  state.assets = [];
+  for (const file of files) {
+    if (!file.type.startsWith('image/')) continue;
+    if (file.size > 2 * 1024 * 1024) { toast(`الصورة ${file.name} أكبر من 2 ميغابايت.`, true); continue; }
+    state.assets.push({ name: file.name, dataUrl: await imageData(file) });
+  }
+  const box = $('#selected-images');
+  box.hidden = !state.assets.length;
+  box.innerHTML = state.assets.map((asset, index) => `<span class="asset-chip"><img src="${asset.dataUrl}" alt="" />${esc(asset.name)}<button data-remove="${index}" aria-label="إزالة الصورة">×</button></span>`).join('');
+});
+$('#selected-images').addEventListener('click', event => {
+  const button = event.target.closest('[data-remove]');
+  if (!button) return;
+  state.assets.splice(Number(button.dataset.remove), 1);
+  $('#image-input').value = '';
+  button.closest('.asset-chip')?.remove();
+  $('#selected-images').hidden = !state.assets.length;
+});
+$('#close-download').addEventListener('click', () => { $('#download-modal').hidden = true; });
+$('#download-modal').addEventListener('click', event => { if (event.target.id === 'download-modal') event.currentTarget.hidden = true; });
+$('#source-text').addEventListener('input', event => { $('#text-count').textContent = `${event.target.value.trim() ? event.target.value.trim().split(/\s+/).length : 0} كلمة`; });
+$('#auto-visuals').addEventListener('change', renderCanvas);
+document.addEventListener('keydown', event => { if (event.key === 'Escape') $('#download-modal').hidden = true; });
+renderTemplatePicker();
+restoreUploadedState();
+
+let canvaSelected = null;
+let canvaDataset = {};
+let canvaContinuation = '';
+async function loadCanvaTemplates(reset = true) {
+  const status = $('#canva-status');
+  const gallery = $('#canva-gallery');
+  if (reset) { canvaContinuation = ''; gallery.innerHTML = ''; }
+  status.textContent = 'جارٍ جلب قوالب فريق Canva…';
+  const params = new URLSearchParams();
+  const query = $('#canva-search').value.trim();
+  if (query) params.set('query', query);
+  if (!reset && canvaContinuation) params.set('continuation', canvaContinuation);
+  try {
+    const response = await fetch(`/api/canva/templates?${params}`);
+    const result = await response.json();
+    if (!response.ok || !result.ok) throw Error(result.error || 'تعذّر تحميل القوالب.');
+    canvaContinuation = result.continuation || '';
+    status.textContent = `${result.items.length} قالب متاح لفريقك.`;
+    if (!result.items.length && reset) gallery.innerHTML = '<p class="canva-empty">لم نعثر على قوالب مطابقة.</p>';
+    result.items.forEach(item => {
+      const card = document.createElement('button');
+      card.type = 'button'; card.className = 'canva-template-card';
+      card.innerHTML = `${item.thumbnail.url ? `<img src="${esc(item.thumbnail.url)}" alt="" loading="lazy">` : '<span class="canva-thumb-placeholder">Canva</span>'}<strong>${esc(item.title)}</strong><small>اختيار القالب</small>`;
+      card.addEventListener('click', () => selectCanvaTemplate(item));
+      gallery.append(card);
+    });
+    gallery.querySelector('.canva-more')?.remove();
+    if (canvaContinuation) { const more=document.createElement('button');more.type='button';more.className='canva-more';more.textContent='تحميل المزيد';more.addEventListener('click',()=>loadCanvaTemplates(false));gallery.append(more); }
+  } catch (error) {
+    status.textContent = error.message;
+    if (reset) gallery.innerHTML = '<p class="canva-empty">لم يتصل التطبيق بمكتبة Canva. تحقّق من إعداد Service App على الخادم.</p>';
+  }
+}
+async function selectCanvaTemplate(item) {
+  $('#canva-status').textContent = `جارٍ قراءة حقول «${item.title}»…`;
+  try {
+    const response = await fetch(`/api/canva/templates/${encodeURIComponent(item.id)}/dataset`);
+    const result = await response.json();
+    if (!response.ok || !result.ok) throw Error(result.error || 'تعذّر قراءة حقول القالب.');
+    canvaSelected = item; canvaDataset = result.dataset || {};
+    $('#canva-selected').hidden = false;
+    $('#canva-selected').innerHTML = `<strong>القالب المحدد: ${esc(item.title)}</strong>${item.thumbnail.url ? `<img src="${esc(item.thumbnail.url)}" alt="معاينة القالب">` : ''}<span>${Object.values(canvaDataset).filter(x=>x?.type==='text').length} حقل نصي قابل للتعبئة</span>`;
+    $('#canva-status').textContent = 'تم اختيار القالب. أنشئ عرضًا ثم طبّق القالب عليه.';
+    $('#export-canva').hidden = false;
+    toast('تم تحديد قالب Canva.');
+  } catch (error) { toast(error.message, true); }
+}
+function openCanvaMapping() {
+  if (!canvaSelected) return toast('اختر قالبًا من مكتبة Canva أولًا.', true);
+  if (!state.deck.length) return toast('أنشئ عرضًا أولًا ثم طبّق عليه قالب Canva.', true);
+  const fields = Object.entries(canvaDataset).filter(([,meta])=>meta?.type==='text');
+  if (!fields.length) return toast('هذا القالب لا يحتوي حقولًا نصية معلّمة.', true);
+  $('#canva-field-controls').innerHTML = fields.map(([key],i) => {
+    const normalized=key.toLowerCase();
+    const numbered=normalized.match(/(?:slide|page|شريحة)[ _-]*(\d+)/i);
+    const slideIndex=numbered?Math.max(0,Math.min(state.deck.length-1,Number(numbered[1])-1)):Math.min(i,state.deck.length-1);
+    const slide=state.deck[slideIndex];
+    const titleField=/(title|heading|headline|عنوان|رأس)/i.test(key);
+    const subtitleField=/(subtitle|subheading|description|وصف)/i.test(key);
+    let initial;
+    if(titleField) initial=slide.title||'';
+    else if(subtitleField) initial=slide.subtitle||'';
+    else if(fields.length===1) initial=state.deck.map((item,n)=>[`[${n+1}] ${item.title}`,item.subtitle,...(item.bullets||[])].filter(Boolean).join('\n')).join('\n\n');
+    else initial=[slide.title,slide.subtitle,...(slide.bullets||[])].filter(Boolean).join('\n');
+    return `<label>${esc(key)}<textarea data-canva-key="${esc(key)}">${esc(initial)}</textarea></label>`;
+  }).join('');
+  $('#canva-result').innerHTML=''; $('#canva-create').disabled=false; $('#canva-create').textContent='إنشاء وتصدير PPTX';
+  $('#canva-map-modal').hidden=false;
+}
+async function createCanvaPresentation() {
+  const button=$('#canva-create');button.disabled=true;button.textContent='جارٍ إنشاء نسخة في Canva…';
+  try {
+    const data={};
+    $$('#canva-field-controls textarea').forEach(el=>data[el.dataset.canvaKey]={type:'text',text:el.value});
+    const response=await fetch('/api/canva/export',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({templateId:canvaSelected.id,title:state.deck[0]?.title,deck:{slides:state.deck},data})});
+    const result=await response.json();if(!response.ok||!result.ok)throw Error(result.error||'تعذّر إنشاء عرض Canva.');
+    $('#canva-result').innerHTML=`<a class="download-link" href="${esc(result.pptx.url)}"><span>تنزيل PowerPoint من Canva</span><span>PPTX ←</span></a>${result.designUrl?`<a class="download-link" href="${esc(result.designUrl)}" target="_blank" rel="noopener noreferrer"><span>فتح التصميم في Canva</span><span>معاينة ↗</span></a>`:''}${result.thumbnailUrl?`<img class="canva-result-preview" src="${esc(result.thumbnailUrl)}" alt="معاينة التصميم الناتج">`:''}`;
+    button.textContent='تم إنشاء PPTX';toast('أنشأت Canva التصميم وحافظت على القالب الأصلي.');
+  } catch(error){toast(error.message||'فشل تصدير Canva.',true);button.disabled=false;button.textContent='إعادة المحاولة';}
+}
+$('#canva-refresh').addEventListener('click',()=>loadCanvaTemplates(true));
+$('#canva-search-button').addEventListener('click',()=>loadCanvaTemplates(true));
+$('#canva-search').addEventListener('keydown',event=>{if(event.key==='Enter')loadCanvaTemplates(true)});
+$('#export-canva').addEventListener('click',openCanvaMapping);
+$('#canva-create').addEventListener('click',createCanvaPresentation);
+$('#close-canva-map').addEventListener('click',()=>$('#canva-map-modal').hidden=true);
+$('#canva-map-modal').addEventListener('click',event=>{if(event.target.id==='canva-map-modal')event.currentTarget.hidden=true});
+fetch('/api/canva/status').then(r=>r.json()).then(status=>{if(status.configured)loadCanvaTemplates();else $('#canva-status').textContent='بانتظار إعداد بيانات Canva Service App الآمنة على الخادم.'}).catch(()=>$('#canva-status').textContent='تعذّر التحقق من اتصال Canva.');
+
+
+
+========================================================================================
+FILE: public/index.html
+========================================================================================
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f7f2" />
+  <meta name="description" content="استوديو عربي لإنشاء عروض PowerPoint قابلة للتحرير من النصوص وملفات PDF وHTML." />
+  <title>شرائح — استوديو العروض الذكية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=Changa:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="شرائح - الرئيسية"><span class="brand-symbol"><i></i><i></i><i></i></span><span><strong>شرائح</strong><small>استوديو عروض ذكي</small></span></a>
+    <nav class="topnav"><a class="nav-link active" href="#create">إنشاء عرض</a><a class="nav-link" href="#workspace">مساحة العمل</a></nav>
+    <div class="top-actions"><span class="save-indicator"><i></i> مساحة خاصة</span><button id="export-top" class="button button-dark" type="button">تصدير العرض <span>↓</span></button></div>
+  </header>
+
+  <main>
+    <section class="welcome-band">
+      <div class="welcome-copy"><div class="eyebrow"><span class="sparkle">✳</span> من الفكرة إلى الشرائح</div><h1>محتواك يستحق<br /><em>عرضًا يُتذكّر.</em></h1><p>ابدأ بمحتواك — نصًا أو مستندًا أو صفحة ويب — ودع الترتيب والتصميم يعملان تلقائيًا.</p></div>
+      <div class="welcome-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="mini-slide mini-back"><span></span><span></span><b>01</b></div><div class="mini-slide mini-front"><i>✳</i><strong>فكرتك،<br />على الشاشة.</strong><span class="mini-dots">• • •</span></div><span class="art-spark art-spark-one">✳</span><span class="art-spark art-spark-two">✴</span></div>
+    </section>
+
+    <section id="create" class="create-layout">
+      <div class="composer">
+        <div class="section-top"><div><span class="section-label">١ — أضف المحتوى</span><h2>ابدأ من أي مكان</h2></div><span class="step-mark">01 <i>—</i> 02</span></div>
+        <div class="source-tabs" role="tablist" aria-label="مصدر المحتوى"><button class="source-tab active" type="button" data-source="text"><span>✎</span> نص</button><button class="source-tab" type="button" data-source="pdf"><span>▤</span> ملف PDF</button><button class="source-tab" type="button" data-source="html"><span>‹/›</span> كود HTML</button></div>
+        <div class="source-panels">
+          <div class="source-panel active" data-panel="text"><label class="sr-only" for="source-text">محتوى العرض</label><textarea id="source-text" placeholder="ألصق ملاحظاتك، تقريرك، أو أي محتوى تريد عرضه…&#10;&#10;مثال:&#10;التحول الرقمي في التعليم&#10;كيف تعيد التقنية تشكيل الفصول الدراسية؟&#10;&#10;التعلّم المخصص أصبح ممكنًا بفضل الذكاء الاصطناعي."></textarea><div class="input-footer"><span>يدعم العربية والإنجليزية تلقائيًا</span><span id="text-count">0 كلمة</span></div></div>
+          <div class="source-panel" data-panel="pdf"><div class="pdf-upload-wrap"><label class="upload-zone" for="pdf-input"><span class="upload-glyph">↥</span><strong>أفلت الملف هنا أو <u>تصفّح ملفاتك</u></strong><small id="pdf-file-name">PDF حتى 15 ميغابايت</small><input id="pdf-input" type="file" accept="application/pdf,.pdf" /></label><button id="clear-pdf" class="remove-template" type="button" hidden>إزالة الملف</button></div></div>
+          <div class="source-panel" data-panel="html"><label class="sr-only" for="source-html">كود HTML للمحتوى</label><textarea id="source-html" class="html-editor" dir="ltr" placeholder="<h1>عنوان العرض</h1>&#10;<h2>المحور الأول</h2>&#10;<ul><li>نقطة رئيسية</li><li>Key insight</li></ul>"></textarea><div class="input-footer"><span>نستخرج العناوين والقوائم والجداول</span><span>HTML</span></div></div>
+        </div>
+
+        <div class="slide-target-control"><label for="slide-target"><strong>عدد الشرائح</strong><small>يشمل شريحة الغلاف</small></label><select id="slide-target"><option value="4">٤ شرائح</option><option value="6">٦ شرائح</option><option value="8" selected>٨ شرائح</option><option value="10">١٠ شرائح</option><option value="12">١٢ شريحة</option><option value="15">١٥ شريحة</option><option value="20">٢٠ شريحة</option></select></div>
+        <div class="section-top choices-top"><div><span class="section-label">٢ — اختر الهوية والتصميم</span><h2>لمسة تعكس فكرتك</h2></div><a class="official-template-link" href="https://powerpoint.cloud.microsoft/search/templates" target="_blank" rel="noopener noreferrer">استعرض قوالب Microsoft الرسمية <span>↗</span></a></div>
+        <div id="template-options" class="template-options">
+          <button class="template-card selected" type="button" data-template="azure" style="--preview-bg:#f0f5fb;--preview-accent:#2f80ed;--preview-soft:#9abbe2"><span class="theme-preview"><i></i><b></b><em></em></span><strong>أفق</strong><small>احترافي · Cairo / Inter</small><span class="selected-mark">✓</span></button>
+          <button class="template-card" type="button" data-template="midnight" style="--preview-bg:#17243a;--preview-accent:#67b9a7;--preview-soft:#b6d3cf"><span class="theme-preview"><i></i><b></b><em></em></span><strong>ليل</strong><small>جريء · Changa / Montserrat</small><span class="selected-mark">✓</span></button>
+          <button class="template-card" type="button" data-template="coral" style="--preview-bg:#fff3ee;--preview-accent:#e9825f;--preview-soft:#d9a48f"><span class="theme-preview"><i></i><b></b><em></em></span><strong>مرجان</strong><small>حيوي · Tajawal / Lora</small><span class="selected-mark">✓</span></button>
+          <button class="template-card" type="button" data-template="minimal" style="--preview-bg:#f5f5f1;--preview-accent:#668170;--preview-soft:#a7b0a9"><span class="theme-preview"><i></i><b></b><em></em></span><strong>مساحة</strong><small>هادئ · Plex / DM Sans</small><span class="selected-mark">✓</span></button>
+          <button class="template-card" type="button" data-template="forest" style="--preview-bg:#eff5ec;--preview-accent:#43815f;--preview-soft:#9ebda5"><span class="theme-preview"><i></i><b></b><em></em></span><strong>غابة</strong><small>طبيعي · Tajawal / DM Sans</small><span class="selected-mark">✓</span></button>
+          <button class="template-card" type="button" data-template="lavender" style="--preview-bg:#f3f0fa;--preview-accent:#8064b5;--preview-soft:#b9aad4"><span class="theme-preview"><i></i><b></b><em></em></span><strong>بنفسج</strong><small>إبداعي · Cairo / Montserrat</small><span class="selected-mark">✓</span></button>
+          <button class="template-card" type="button" data-template="sunrise" style="--preview-bg:#fff5e8;--preview-accent:#d97935;--preview-soft:#d6a57c"><span class="theme-preview"><i></i><b></b><em></em></span><strong>شروق</strong><small>متفائل · Changa / Lora</small><span class="selected-mark">✓</span></button>
+          <button class="template-card" type="button" data-template="ocean" style="--preview-bg:#eaf5f6;--preview-accent:#168697;--preview-soft:#92bac0"><span class="theme-preview"><i></i><b></b><em></em></span><strong>محيط</strong><small>منعش · Amiri / Inter</small><span class="selected-mark">✓</span></button>
+          <button id="custom-template-card" class="template-card" type="button" data-template="custom" hidden></button>
+        </div>
+        <div class="template-import"><div><strong>استخدم قالب PowerPoint من جهازك</strong><small>نزّل قالبًا من Microsoft أو Canva ثم ارفعه لمعاينة ألوانه وخطوطه.</small><small id="template-file-name" class="upload-file-status" aria-live="polite"></small></div><div class="template-import-actions"><label class="template-upload" for="template-input">↑ <span>رفع قالب PPTX</span><input id="template-input" type="file" accept=".pptx,.potx,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.openxmlformats-officedocument.presentationml.template" /></label><button id="remove-template" class="remove-template" type="button" hidden>إزالة</button></div></div>
+        <div class="canva-import" aria-label="استيراد قالب من Canva"><div class="canva-import-head"><span class="canva-wordmark">Canva</span><span class="canva-import-tag">مكتبة Canva الرسمية</span></div><p>استعرض قالبًا في Canva، ثم نزّله بصيغة <b>Microsoft PowerPoint (.pptx)</b> وارفعه هنا. سنعاين ألوانه وخطوطه ونطبقها على العرض.</p><div class="canva-import-actions"><a class="canva-browse" href="https://www.canva.com/presentations/templates/" target="_blank" rel="noopener noreferrer">استعراض قوالب Canva <span>↗</span></a><button id="choose-canva-template" class="canva-choose" type="button">اختر ملف PPTX المنزّل</button></div><small class="canva-limit-note">يمكنك الاستمرار برفع PPTX يدويًا. كما يمكن جلب قوالب العلامة التجارية المتاحة لفريق Canva عند إعداد Service App؛ لا يشمل ذلك مكتبة السوق العامة أو حسابًا شخصيًا غير مرتبط بالفريق. <a href="https://www.canva.com/help/download-file-types/" target="_blank" rel="noopener noreferrer">تعليمات تصدير PPTX من Canva ↗</a></small></div>
+        <section class="canva-library" aria-label="قوالب فريق Canva"><div class="canva-library-head"><div><strong>قوالب فريق Canva</strong><small id="canva-status" role="status">جارٍ التحقق من الاتصال…</small></div><button id="canva-refresh" type="button">تحديث القوالب</button></div><div class="canva-search"><input id="canva-search" type="search" placeholder="ابحث في قوالب الفريق" aria-label="ابحث في قوالب Canva" /><button id="canva-search-button" type="button">بحث</button></div><div id="canva-gallery" class="canva-gallery"><p class="canva-empty">تظهر هنا قوالب العلامة التجارية المتاحة لفريقك.</p></div><div id="canva-selected" class="canva-selected" hidden></div><small class="canva-limit-note">يتطلب Canva Service App لفريق مؤهل ورصيد API. المصادقة تتم من الخادم؛ لا يوجد دخول لحساب Canva شخصي. نملأ الحقول النصية المعلّمة فقط؛ يبقى التصميم الأصلي، لكن الملاءمة تعتمد على سعة الحقول.</small></section>
+        <div id="custom-theme-summary" class="custom-theme-summary" hidden></div>
+        <p class="template-limit-note">نستورد ألوان النسق والخطوط ونطبقها على تخطيط شرائح قابل للتحرير؛ لا يُستورد تخطيط الشرائح الأصلية نفسه، وقد يستبدل PowerPoint الخط إذا لم يكن مثبتًا على جهاز العرض.</p>
+
+        <div class="visual-controls"><div class="visual-description"><span class="auto-icon">✳</span><span><strong>الصور والرموز التلقائية</strong><small>تظهر بما يلائم فكرة كل شريحة</small></span></div><label class="switch"><input type="checkbox" id="auto-visuals" checked /><span></span></label></div>
+        <div class="upload-images"><div><strong>أضف صورك الخاصة</strong><small>تحل صورك محل المرئيات المقترحة حيث تناسب.</small></div><label for="image-input" class="image-select">＋ <span>إضافة صور</span><input id="image-input" type="file" accept="image/png,image/jpeg,image/webp" multiple /></label></div>
+        <div id="selected-images" class="selected-images" hidden></div>
+        <button class="button button-create" id="create-deck" type="button"><span class="create-stars">✳</span> أنشئ عرضي <span class="arrow">←</span></button>
+        <div class="secure-note"><span>✦</span> يعمل الترتيب والتصميم في الخلفية. راجع عرضك وعدّله قبل التنزيل.</div>
+      </div>
+      <aside class="process-aside"><div class="aside-card"><span class="aside-caption">سهل من البداية</span><div class="aside-list"><div><b>01</b><span><strong>ألصق محتواك</strong><small>أو ارفع مستندًا</small></span><i>↙</i></div><div><b>02</b><span><strong>نرتّب الشرائح</strong><small>المحتوى والمرئيات بتناسق</small></span><i>✳</i></div><div><b>03</b><span><strong>نزّل عرضك</strong><small>ملف PowerPoint قابل للتحرير</small></span><i>↓</i></div></div><div class="aside-foot"><span class="status-pill"><i></i> يدعم العربية والإنجليزية</span></div></div><div class="aside-quote"><span>“</span><p>كل عرض ممتاز يبدأ بفكرة واضحة — نحن نتكفّل بالباقي.</p><small>استوديو شرائح</small></div></aside>
+    </section>
+
+    <section id="workspace" class="workspace-section">
+      <div class="workspace-heading"><div><span class="section-label">مساحة العمل</span><h2>عرضك، كما سيبدو.</h2></div><div class="workspace-actions"><button id="load-demo" class="button button-outline" type="button">جرّب نموذجًا</button><button id="export-workspace" class="button button-dark" type="button">تنزيل PowerPoint <span>↓</span></button><button id="export-canva" class="button button-canva" type="button" hidden>تطبيق قالب Canva</button></div></div>
+      <div class="editor-shell">
+        <aside class="slide-rail"><div class="rail-heading"><span>الشرائح</span><button id="add-slide" class="icon-add" type="button" title="إضافة شريحة">＋</button></div><div id="slides-list" class="slides-list"></div><div class="rail-foot"><span id="slide-count">٠ شرائح</span><span class="key-hint">16:9</span></div></aside>
+        <div class="canvas-column"><div class="canvas-toolbar"><div class="canvas-title"><span class="live-dot"></span><strong id="canvas-title">ابدأ بإنشاء عرضك</strong></div><div class="canvas-controls"><button id="prev-slide" type="button" aria-label="الشريحة السابقة">›</button><span id="canvas-index">0 / 0</span><button id="next-slide" type="button" aria-label="الشريحة التالية">‹</button></div></div><div class="canvas-stage"><div id="slide-canvas" class="slide-canvas empty-canvas"><span class="empty-star">✳</span><strong>ستظهر الشرائح هنا</strong><small>اختر المحتوى أعلاه للبدء</small></div></div><div class="canvas-bottom"><span><i></i> معاينة العرض</span><span id="template-badge">قالب أفق</span></div></div>
+        <aside class="inspector"><div class="inspector-title"><span>تحرير الشريحة</span><span id="inspector-badge" class="inspector-index">—</span></div><div id="inspector-form" class="inspector-form"><div class="inspector-empty">أنشئ عرضًا لتعديل عناوينه ونقاطه.</div></div><button id="delete-slide" class="delete-slide" type="button" disabled>حذف الشريحة</button></aside>
+      </div>
+    </section>
+    <footer><a class="brand footer-brand" href="#create"><span class="brand-symbol"><i></i><i></i><i></i></span><span><strong>شرائح</strong><small>استوديو عروض ذكي</small></span></a><span>من الكلمة الأولى إلى الشريحة الأخيرة.</span><span>RTL · LTR · PPTX</span></footer>
+  </main>
+
+  <div id="download-modal" class="modal-backdrop" hidden><div class="download-card"><button id="close-download" class="close-modal" aria-label="إغلاق">×</button><span class="download-check">✓</span><span class="section-label">جاهز للتقديم</span><h2>عرضك أصبح جاهزًا.</h2><p>حمّل ملف PowerPoint لتعديله، أو احتفظ بنسخة JSON المنظمة.</p><div id="download-links" class="download-links"></div></div></div>
+  <div id="canva-map-modal" class="modal-backdrop" hidden><div class="download-card canva-map-card"><button id="close-canva-map" class="close-modal" aria-label="إغلاق">×</button><span class="section-label">قالب Canva</span><h2>راجع الحقول قبل الإنشاء</h2><p>ستُرسل النصوص الظاهرة أدناه إلى Canva عند الضغط على إنشاء. نحدّث الحقول المعلّمة فقط؛ لا نغيّر بقية عناصر التصميم.</p><div id="canva-field-controls" class="canva-field-controls"></div><button id="canva-create" class="button button-dark" type="button">إنشاء وتصدير PPTX</button><div id="canva-result" class="canva-result" aria-live="polite"></div></div></div>
+  <script src="/app.js"></script>
+</body>
+</html>
+
+
+
+========================================================================================
+FILE: public/manus-routes.json
+========================================================================================
+{"routes":[{"path":"/","title":"استوديو العروض الذكية"},{"path":"/studio","title":"استوديو العروض الذكية"}]}
+
+
+
+========================================================================================
+FILE: public/sample-deck.json
+========================================================================================
+{"title":"المدن الخضراء","template":"coral","slides":[{"type":"cover","title":"مستقبل المدن الخضراء","subtitle":"رؤية عملية لحياة حضرية أفضل"},{"title":"لماذا المدن الخضراء الآن؟","subtitle":"فرصة للتغيير تبدأ اليوم","bullets":["يعيش أكثر من نصف سكان العالم في المدن.","تُسهم المباني والنقل في جانب كبير من الانبعاثات.","التصميم الذكي يجعل النمو أكثر صحة واستدامة."],"keywords":["مدن مستدامة","بيئة"]},{"title":"ثلاثة محاور للتغيير","subtitle":"من الرؤية إلى أثر ملموس","bullets":["طاقة نظيفة: مبانٍ تستهلك أقل وتنتج أكثر.","تنقّل ذكي: نقل عام ومسارات آمنة للدراجات.","مساحات حيوية: حدائق قريبة ومجتمع مترابط."],"keywords":["طاقة","تنقل","حدائق"]}]}
+
+
+
+========================================================================================
+FILE: public/slideforge-logo.svg
+========================================================================================
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">علامة استوديو شرائح</title>
+  <rect x="6" y="6" width="116" height="116" rx="32" fill="#18734c"/>
+  <path d="M36 78h12V94H36zM58 48h12v46H58zM80 62h12v32H80z" fill="#edf5ef"/>
+  <path d="M93 29l2.7 6.3L102 38l-6.3 2.7L93 47l-2.7-6.3L84 38l6.3-2.7L93 29z" fill="#e9825f"/>
+</svg>
+
+
+
+========================================================================================
+FILE: public/styles.css
+========================================================================================
+:root{--paper:#f7f7f2;--white:#fff;--ink:#19261f;--muted:#718078;--line:#e7e9e3;--green:#18734c;--green-dark:#0e5236;--green-pale:#edf5ef;--coral:#e9825f;--shadow:0 14px 42px #1d332010;--radius:18px;font-family:'IBM Plex Sans Arabic',Inter,Arial,sans-serif;color:var(--ink);background:var(--paper);font-synthesis:none;text-rendering:optimizeLegibility}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper)}button,input,textarea,select{font:inherit}button{color:inherit;cursor:pointer}a{color:inherit;text-decoration:none}.topbar{height:78px;padding:0 clamp(22px,6vw,98px);display:flex;align-items:center;justify-content:space-between;background:#f9f9f5;border-bottom:1px solid #e9eae5;position:sticky;top:0;z-index:20}.brand{display:flex;align-items:center;gap:11px}.brand-symbol{width:36px;height:36px;border-radius:11px;background:var(--green);display:flex;align-items:end;gap:3px;padding:9px;transform:rotate(-4deg)}.brand-symbol i{display:block;width:4px;background:#eaf1db;border-radius:5px}.brand-symbol i:first-child{height:10px}.brand-symbol i:nth-child(2){height:17px}.brand-symbol i:last-child{height:13px}.brand strong{font-size:17px;line-height:1.1;display:block}.brand small{display:block;font:10px Inter,sans-serif;color:#839088;margin-top:3px}.topnav{display:flex;gap:36px;height:100%;align-items:center}.nav-link{font-size:13px;color:#718078;height:100%;display:flex;align-items:center;position:relative}.nav-link.active{color:var(--ink);font-weight:600}.nav-link.active:after{content:'';position:absolute;bottom:0;left:20%;right:20%;height:2px;background:var(--green)}.top-actions{display:flex;align-items:center;gap:20px}.save-indicator{font-size:11px;color:#7a8880}.save-indicator i,.status-pill i,.canvas-bottom i,.live-dot{display:inline-block;width:7px;height:7px;background:#45a56f;border-radius:50%;margin-left:6px}.button{border:0;border-radius:10px;padding:11px 17px;font-size:12px;font-weight:600;transition:transform .18s,background .18s,box-shadow .18s}.button:hover{transform:translateY(-1px)}.button-dark{background:var(--ink);color:white}.button-dark:hover{background:#263b31}.button-dark span{margin-right:9px}.welcome-band{max-width:1270px;margin:0 auto;padding:67px 42px 62px;display:flex;align-items:center;justify-content:space-between;min-height:342px;overflow:hidden}.welcome-copy{position:relative;z-index:2}.eyebrow,.section-label{font-size:10px;font-weight:600;letter-spacing:.04em;color:var(--green);display:flex;align-items:center;gap:8px}.sparkle{font-size:19px}.welcome-copy h1{font-size:clamp(35px,4vw,54px);letter-spacing:-.05em;line-height:1.23;margin:17px 0 12px;font-weight:600}.welcome-copy h1 em{font-style:normal;color:var(--green)}.welcome-copy p{color:#748077;font-size:13px;max-width:425px;line-height:1.9;margin:0}.welcome-art{position:relative;width:365px;height:250px;margin-left:60px;flex-shrink:0}.art-orbit{position:absolute;border:1px solid #dce6d9;border-radius:50%;transform:rotate(-28deg)}.orbit-one{width:360px;height:180px;top:33px;left:-2px}.orbit-two{width:300px;height:130px;top:58px;left:30px;transform:rotate(33deg);border-color:#e6dcd2}.mini-slide{position:absolute;width:155px;height:120px;border-radius:12px;box-shadow:0 15px 38px #304e3820}.mini-back{background:#e7efe2;top:53px;right:37px;transform:rotate(8deg);padding:18px}.mini-back span{display:block;height:4px;background:#cad6c5;border-radius:4px;width:60%;margin:8px 0}.mini-back span:nth-child(2){width:38%}.mini-back b{position:absolute;bottom:14px;left:15px;font:9px Inter;color:#8e9c8d}.mini-front{background:#166d48;color:#f5f7ea;top:76px;right:130px;transform:rotate(-7deg);padding:18px 18px 12px}.mini-front i{font-size:17px;color:#cbe3a8;font-style:normal}.mini-front strong{display:block;font-size:17px;line-height:1.35;margin-top:7px}.mini-dots{position:absolute;bottom:8px;left:14px;color:#a4c298;font-size:12px;letter-spacing:5px}.art-spark{position:absolute;color:#d58164}.art-spark-one{font-size:22px;top:36px;left:68px}.art-spark-two{font-size:13px;bottom:22px;right:27px}.create-layout{max-width:1270px;margin:0 auto 94px;padding:0 42px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:start}.composer{background:white;border:1px solid #e7e9e3;border-radius:var(--radius);padding:29px 32px 24px;box-shadow:var(--shadow)}.section-top{display:flex;align-items:center;justify-content:space-between}.section-top h2,.workspace-heading h2{font-size:19px;font-weight:600;letter-spacing:-.025em;margin:5px 0 0}.step-mark{font:10px Inter;color:#adb6ae}.step-mark i{color:#c7d1c6;font-style:normal;margin:0 5px}.source-tabs{display:flex;gap:7px;margin:24px 0 12px;border-bottom:1px solid var(--line)}.source-tab{border:0;background:transparent;padding:10px 15px 12px;font-size:12px;color:#7d8880;position:relative}.source-tab span{font:13px Inter;margin-left:6px}.source-tab.active{color:var(--green);font-weight:600}.source-tab.active:after{content:'';height:2px;position:absolute;bottom:-1px;left:12px;right:12px;background:var(--green)}.source-panel{display:none}.source-panel.active{display:block}.source-panel textarea{width:100%;height:160px;border:0;outline:none;resize:vertical;padding:14px 3px;font-size:14px;line-height:1.85;color:var(--ink);background:white}.source-panel textarea::placeholder{color:#abb4ae}.source-panel .html-editor{font:12px/1.8 ui-monospace,SFMono-Regular,monospace;text-align:left;direction:ltr;background:#f8faf8;padding:14px;border-radius:9px;height:155px}.input-footer{height:30px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #f0f1ed;color:#929d95;font-size:10px}.upload-zone{min-height:163px;border:1px dashed #d4ddd4;border-radius:12px;background:#fbfcf9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;cursor:pointer;color:#65736a}.upload-glyph{width:33px;height:33px;border-radius:10px;display:grid;place-items:center;background:#edf5ef;color:var(--green);font-size:20px}.upload-zone strong{font-size:12px}.upload-zone strong u{color:var(--green)}.upload-zone small{font-size:10px;color:#929d95}.upload-zone input,.image-select input{display:none}.choices-top{margin-top:25px}.choices-top .section-label{color:#898f88}.template-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-top:15px}.template-card{position:relative;text-align:right;border:1px solid #eaede8;background:white;border-radius:11px;padding:8px 8px 10px;min-width:0;transition:border .2s,transform .2s}.template-card:hover{transform:translateY(-2px)}.template-card.selected{border-color:#398563;box-shadow:0 0 0 1px #398563}.template-card strong,.template-card small{display:block}.template-card strong{font-size:11px;margin:7px 0 2px}.template-card small{font-size:9px;color:#949f96}.selected-mark{display:none;position:absolute;left:12px;bottom:14px;width:15px;height:15px;border-radius:50%;background:var(--green);color:white;font-size:9px;text-align:center;line-height:15px}.template-card.selected .selected-mark{display:block}.theme-preview{height:55px;border-radius:6px;display:block;position:relative;overflow:hidden}.theme-preview i,.theme-preview b,.theme-preview em{position:absolute;display:block;border-radius:2px}.theme-preview i{top:12px;right:11px;width:45%;height:5px}.theme-preview b{top:23px;right:11px;width:63%;height:3px;opacity:.65}.theme-preview em{bottom:9px;right:11px;width:19px;height:13px;border-radius:3px}.theme-azure{background:#eaf2fb}.theme-azure i,.theme-azure em{background:#2f80ed}.theme-azure b{background:#7b9fc9}.theme-midnight{background:#19273d}.theme-midnight i,.theme-midnight em{background:#70b8b0}.theme-midnight b{background:#bfd5d2}.theme-coral{background:#fff0e9}.theme-coral i,.theme-coral em{background:#ec815e}.theme-coral b{background:#bd8874}.theme-minimal{background:#f0f0ec}.theme-minimal i,.theme-minimal em{background:#333e36}.theme-minimal b{background:#999f99}.visual-controls{border-top:1px solid #f0f1ed;margin-top:20px;padding:15px 1px;display:flex;align-items:center;justify-content:space-between}.visual-description{display:flex;align-items:center;gap:10px}.auto-icon{width:29px;height:29px;background:#edf5ef;color:var(--green);border-radius:9px;display:grid;place-items:center}.visual-description strong,.visual-description small{display:block}.visual-description strong{font-size:11px}.visual-description small{font-size:9px;color:#89948d;margin-top:2px}.switch{position:relative;width:37px;height:21px}.switch input{opacity:0;width:0;height:0}.switch span{position:absolute;inset:0;border-radius:20px;background:#d9ded9;transition:.2s}.switch span:before{content:'';position:absolute;width:15px;height:15px;top:3px;right:3px;border-radius:50%;background:white;transition:.2s;box-shadow:0 1px 3px #0002}.switch input:checked+span{background:#3d9870}.switch input:checked+span:before{transform:translateX(-16px)}.upload-images{border-top:1px solid #f0f1ed;padding:14px 1px;display:flex;align-items:center;justify-content:space-between}.upload-images strong,.upload-images small{display:block}.upload-images strong{font-size:11px}.upload-images small{font-size:9px;color:#89948d;margin-top:4px}.image-select{border:1px solid #e1e8e1;border-radius:8px;padding:8px 11px;color:var(--green);font-size:11px;cursor:pointer}.image-select span{color:#516259}.selected-images{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 9px}.asset-chip{background:#f1f5f1;border-radius:15px;padding:4px 8px 4px 4px;display:flex;gap:6px;align-items:center;font-size:9px;color:#58645b}.asset-chip img{width:20px;height:20px;border-radius:50%;object-fit:cover}.asset-chip button{border:0;background:none;color:#89948d}.button-create{width:100%;height:47px;color:white;background:var(--green);font-size:13px;display:flex;align-items:center;justify-content:center;gap:9px;margin-top:3px}.button-create:hover{background:var(--green-dark);box-shadow:0 6px 18px #18734c2e}.button-create:disabled{opacity:.7;cursor:wait}.create-stars{font-size:16px;color:#d7e9b8}.arrow{position:absolute;left:calc(50% - 78px);font-size:17px}.secure-note{text-align:center;font-size:9px;color:#89948d;margin-top:11px}.secure-note span{color:#c77f63}.process-aside{padding-top:27px}.aside-card{padding:18px 20px 15px;background:#f0f3eb;border-radius:14px}.aside-caption{color:#879188;font-size:9px}.aside-list{margin:17px 0}.aside-list>div{display:grid;grid-template-columns:26px 1fr 19px;align-items:center;gap:8px;padding:14px 0;border-bottom:1px solid #dfe5dc}.aside-list>div:last-child{border:0}.aside-list>div>b{font:9px Inter;color:#95a28e;align-self:start;padding-top:2px}.aside-list strong,.aside-list small{display:block}.aside-list strong{font-size:11px}.aside-list small{font-size:9px;color:#869188;margin-top:3px}.aside-list>div>i{font-style:normal;color:var(--green);font-size:14px;text-align:center}.aside-foot{border-top:1px solid #dfe5dc;padding-top:12px}.status-pill{background:white;border-radius:20px;padding:7px 10px;font-size:9px;color:#637067}.aside-quote{position:relative;margin-top:17px;background:#f5ede5;border-radius:14px;padding:23px 20px 17px}.aside-quote>span{font:40px Georgia;color:#d99b80;line-height:.7}.aside-quote p{font-size:13px;line-height:1.75;margin:7px 0 10px}.aside-quote small{font-size:9px;color:#96887e}.workspace-section{background:#f0f1eb;padding:60px max(42px,calc((100vw - 1186px)/2)) 72px}.workspace-heading{max-width:1186px;margin:0 auto 21px;display:flex;align-items:end;justify-content:space-between}.workspace-heading .section-label{color:#878e85}.workspace-heading h2{font-size:22px;margin-top:4px}.workspace-actions{display:flex;gap:9px}.button-outline{border:1px solid #d8dfd6;background:#fafbf8;color:#4f6156}.editor-shell{max-width:1186px;margin:0 auto;background:#fff;border:1px solid #e2e5df;border-radius:15px;min-height:430px;display:grid;grid-template-columns:210px minmax(0,1fr) 235px;overflow:hidden;box-shadow:0 8px 28px #1d332008}.slide-rail{background:#fafbf8;border-left:1px solid #ebece7;padding:15px 12px;display:flex;flex-direction:column;min-height:430px}.rail-heading,.rail-foot{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:600;padding:1px 5px 11px}.icon-add{border:1px solid #dce4da;background:white;width:26px;height:25px;border-radius:7px;color:var(--green);font-size:16px}.slides-list{display:flex;flex-direction:column;gap:9px;overflow:auto;max-height:335px}.slide-list-item{border:1px solid #eaede8;background:white;border-radius:8px;padding:5px;text-align:right;display:flex;align-items:center;gap:8px}.slide-list-item.active{border-color:#4b8d6b;box-shadow:0 0 0 1px #4b8d6b}.thumb{width:78px;height:47px;border-radius:4px;overflow:hidden;background:#eaf2fb;position:relative;padding:7px;color:#234464}.thumb.cover{background:#176d49;color:#f7f9ee}.thumb-title{font-size:7px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.thumb-subtitle{font-size:5px;margin-top:3px;opacity:.72}.thumb-lines{position:absolute;right:7px;bottom:5px;left:7px;height:10px;background:repeating-linear-gradient(to bottom,transparent 0 3px,#9eafba 3px 4px)}.thumb-art{position:absolute;left:7px;bottom:7px;width:19px;height:15px;border-radius:4px;background:#78afd5}.thumb.cover .thumb-art{background:#a4c884}.slide-list-meta{min-width:0}.slide-list-meta strong{display:block;font-size:9px;max-width:81px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.slide-list-meta span{font:8px Inter;color:#98a198}.rail-foot{margin-top:auto;padding-top:11px;padding-bottom:0;border-top:1px solid #e9ece6;color:#929b92;font-size:9px;font-weight:400}.key-hint{font:8px Inter}.canvas-column{min-width:0;display:flex;flex-direction:column}.canvas-toolbar{height:46px;border-bottom:1px solid #eff0ec;display:flex;align-items:center;justify-content:space-between;padding:0 17px}.canvas-title{display:flex;gap:8px;align-items:center;font-size:10px}.live-dot{width:6px;height:6px;margin:0}.canvas-controls{display:flex;align-items:center;gap:10px;font:9px Inter;color:#859187}.canvas-controls button{border:1px solid #e5e9e2;background:white;width:23px;height:23px;border-radius:6px;color:#758278}.canvas-stage{min-height:333px;flex:1;background:repeating-linear-gradient(135deg,#f7f8f5,#f7f8f5 8px,#f4f5f1 8px,#f4f5f1 9px);display:grid;place-items:center;padding:23px}.slide-canvas{width:min(100%,560px);aspect-ratio:16/9;position:relative;border-radius:7px;box-shadow:0 6px 25px #20332c18;overflow:hidden}.slide-preview{position:absolute;inset:0;padding:7% 8%;display:flex;flex-direction:column}.slide-preview.cover{justify-content:center}.slide-preview h2{font-size:clamp(15px,2.4vw,27px);line-height:1.45;margin:0 0 7px;max-width:78%}.slide-preview p{font-size:clamp(8px,1vw,12px);margin:0;color:inherit;opacity:.7;max-width:74%;line-height:1.6}.preview-accent{width:42px;height:4px;border-radius:5px;margin-bottom:15px}.preview-content{margin-top:16px;width:64%;max-height:70%;overflow:hidden}.preview-bullet{font-size:clamp(7px,.9vw,11px);line-height:1.6;margin:7px 0;display:flex;gap:6px}.preview-bullet:before{content:'•';color:var(--accent);font-size:14px}.preview-visual{position:absolute;left:8%;top:29%;width:25%;height:45%;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden}.preview-visual img{width:100%;height:100%;object-fit:cover}.preview-visual .visual-symbol{font-size:45px}.preview-number{position:absolute;bottom:7%;left:8%;font:8px Inter;opacity:.55}.preview-band{position:absolute;top:0;right:0;width:8px;height:100%}.empty-canvas{background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#66746b}.empty-star{font-size:30px;color:#8daa91}.empty-canvas strong{font-size:14px;margin-top:8px}.empty-canvas small{font-size:10px;color:#9ca69e;margin-top:4px}.canvas-bottom{height:34px;border-top:1px solid #eff0ec;display:flex;align-items:center;justify-content:space-between;padding:0 17px;font-size:9px;color:#8b968d}.canvas-bottom i{margin-left:5px;width:5px;height:5px}.inspector{border-right:1px solid #ebece7;padding:17px 15px;display:flex;flex-direction:column}.inspector-title{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:600;margin-bottom:17px}.inspector-index{font:9px Inter;color:#9aa39c}.inspector-form{display:flex;flex-direction:column;gap:12px}.inspector-form label{font-size:10px;color:#647168}.inspector-form input,.inspector-form textarea,.inspector-form select{display:block;width:100%;border:1px solid #e3e8e1;background:#fbfcfa;border-radius:7px;padding:8px;margin-top:5px;outline:none;font-size:10px;color:#25372c}.inspector-form textarea{min-height:91px;resize:vertical;line-height:1.7}.inspector-form input:focus,.inspector-form textarea:focus{border-color:#7aa48c}.inspector-empty{font-size:10px;line-height:1.7;color:#919c93}.delete-slide{margin-top:auto;border:0;background:none;color:#c2705b;font-size:9px;text-align:right;padding:12px 0 0}.delete-slide:disabled{opacity:.4;cursor:default}footer{max-width:1186px;margin:auto;padding:26px 0;display:flex;align-items:center;justify-content:space-between;color:#8b968e;font-size:9px}.footer-brand{transform:scale(.9);transform-origin:right center}.footer-brand strong{color:var(--ink)}.toast{position:fixed;z-index:50;bottom:23px;left:50%;transform:translate(-50%,20px);background:#23382d;color:#fff;padding:11px 17px;border-radius:9px;font-size:12px;opacity:0;pointer-events:none;transition:all .22s;box-shadow:0 9px 27px #13271d36}.toast.show{opacity:1;transform:translate(-50%,0)}.modal-backdrop{position:fixed;inset:0;background:#15251dc7;z-index:40;display:grid;place-items:center;padding:20px}.modal-backdrop[hidden]{display:none}.download-card{position:relative;background:white;border-radius:18px;padding:34px;width:min(100%,390px);text-align:center;box-shadow:0 20px 70px #1114}.close-modal{position:absolute;top:12px;left:13px;border:0;background:#f2f4f0;border-radius:50%;width:29px;height:29px;font-size:20px;color:#758078}.download-check{width:46px;height:46px;margin:0 auto 17px;background:#eaf5ed;border-radius:50%;display:grid;place-items:center;color:var(--green);font-size:22px}.download-card>.section-label{justify-content:center}.download-card h2{font-size:21px;margin:9px 0}.download-card p{font-size:12px;line-height:1.8;color:#768279}.download-links{display:flex;flex-direction:column;gap:8px;margin-top:22px}.download-link{background:#f3f6f1;border:1px solid #e2e9e0;padding:12px;border-radius:9px;font-size:11px;font-weight:600;display:flex;justify-content:space-between;color:#375944}.download-link span:last-child{color:var(--green)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:920px){.create-layout{grid-template-columns:minmax(0,1fr) 240px;gap:24px;padding:0 25px}.welcome-band{padding-inline:25px}.editor-shell{grid-template-columns:165px minmax(0,1fr)}.inspector{grid-column:1/-1;border-right:0;border-top:1px solid #ebece7}.inspector-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.delete-slide{margin-top:10px}.workspace-section{padding-inline:25px}footer{padding-inline:25px}.slide-list-meta strong{max-width:68px}}
+@media(max-width:680px){.topbar{height:62px;padding:0 17px}.topnav,.save-indicator{display:none}.top-actions{gap:0}.top-actions .button{padding:9px 12px;font-size:10px}.brand-symbol{width:31px;height:31px}.welcome-band{padding:42px 22px 38px;min-height:auto}.welcome-copy h1{font-size:39px}.welcome-copy p{font-size:12px;max-width:330px}.welcome-art{position:absolute;width:190px;height:170px;left:-53px;top:97px;opacity:.55;transform:scale(.75);transform-origin:top left}.art-orbit{display:none}.mini-back{right:18px}.mini-front{right:71px}.welcome-copy{max-width:390px}.create-layout{padding:0 14px;margin-bottom:60px;display:flex;flex-direction:column;gap:17px}.composer{padding:22px 17px 18px;width:100%}.process-aside{padding:0;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}.aside-card{padding:14px}.aside-list{margin:10px 0}.aside-list>div{padding:10px 0}.aside-quote{margin:0;padding:18px 14px}.aside-quote p{font-size:11px}.template-options{gap:7px}.template-card{padding:6px}.theme-preview{height:45px}.template-card small{font-size:8px}.workspace-section{padding:40px 13px 45px}.workspace-heading{padding:0 5px;align-items:start}.workspace-heading h2{font-size:18px}.workspace-actions{gap:5px}.workspace-actions .button{font-size:9px;padding:8px}.editor-shell{grid-template-columns:1fr;min-height:auto}.slide-rail{min-height:0;order:2;border-left:0;border-top:1px solid #ebece7}.slides-list{max-height:140px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.slide-list-item{gap:5px}.thumb{width:65px}.slide-list-meta strong{max-width:67px}.rail-foot{margin-top:10px}.canvas-column{order:1}.canvas-stage{min-height:240px;padding:15px}.canvas-toolbar{padding:0 11px}.canvas-bottom{padding:0 11px}.inspector{order:3}.inspector-form{grid-template-columns:1fr}.inspector-title{margin-bottom:10px}.delete-slide{margin-top:12px}.slide-preview h2{font-size:clamp(14px,4vw,23px)}.preview-content{margin-top:8px}.preview-bullet{font-size:clamp(6px,1.9vw,10px);margin:4px 0}.preview-visual{height:40%;top:35%}.preview-visual .visual-symbol{font-size:30px}footer{padding:20px 14px;gap:8px;flex-wrap:wrap}footer>span:nth-child(2){display:none}.footer-brand{margin-left:auto}.create-layout{scroll-margin-top:70px}.workspace-section{scroll-margin-top:65px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* اختيار عدد الشرائح ومعرض القوالب الموسّع */
+.slide-target-control{margin-top:18px;padding:12px 14px;border:1px solid #e8ece6;border-radius:10px;background:#fbfcf9;display:flex;align-items:center;justify-content:space-between;gap:12px}.slide-target-control label strong,.slide-target-control label small{display:block}.slide-target-control label strong{font-size:11px}.slide-target-control label small{font-size:9px;color:#89948d;margin-top:3px}.slide-target-control select{min-width:120px;border:1px solid #dfe6dd;border-radius:8px;background:#fff;padding:8px 10px;color:#375944;font-size:11px;outline:none}.slide-target-control select:focus{border-color:#62a07b;box-shadow:0 0 0 2px #18734c19}.official-template-link{font-size:10px;color:#18734c;white-space:nowrap}.official-template-link span{font:12px Inter,sans-serif;margin-right:3px}.template-card{min-height:102px}.template-card small{min-height:23px;line-height:1.45}.theme-preview{background:var(--preview-bg)!important}.theme-preview i,.theme-preview em{background:var(--preview-accent)!important}.theme-preview b{background:var(--preview-soft)!important}.template-import{margin-top:13px;padding:13px 12px;border:1px dashed #d8e2d7;border-radius:10px;background:#fbfcf9;display:flex;align-items:center;justify-content:space-between;gap:12px}.template-import>div:first-child strong,.template-import>div:first-child small{display:block}.template-import>div:first-child strong{font-size:10px}.template-import>div:first-child small{font-size:9px;color:#89948d;line-height:1.65;margin-top:3px}.template-import-actions{display:flex;align-items:center;gap:7px;flex-shrink:0}.template-upload{border:1px solid #dce7dc;border-radius:8px;background:#fff;padding:8px 10px;color:#18734c;font-size:10px;white-space:nowrap;cursor:pointer}.template-upload input{display:none}.template-upload:hover{border-color:#68a27e;background:#f7fbf6}.remove-template{border:0;background:transparent;color:#9a6554;font-size:9px;padding:6px;cursor:pointer}.remove-template[hidden],.template-card[hidden]{display:none}.custom-theme-summary{margin-top:8px;padding:9px 11px;border-radius:8px;background:#f0f5f0;color:#52645a;font-size:9px;line-height:1.7}.custom-theme-summary[hidden]{display:none}.template-limit-note{margin:7px 2px 0;color:#909b92;font-size:8px;line-height:1.6}.template-card[data-template="custom"]{border-style:dashed}.template-card[data-template="custom"].selected{border-style:solid}
+@media(max-width:680px){.slide-target-control{margin-top:14px}.official-template-link{font-size:8px;white-space:normal;text-align:left;max-width:145px}.template-import{align-items:flex-start;flex-direction:column}.template-import-actions{width:100%;justify-content:flex-start}.template-card{min-height:94px}.template-card small{font-size:7px;min-height:20px}}
+
+.theme-swatches{display:inline-flex;vertical-align:middle;gap:4px;margin-inline-start:8px}.theme-swatches i{display:inline-block;width:12px;height:12px;border:1px solid #0001;border-radius:50%}
+
+.upload-file-status{display:block;max-width:100%;overflow-wrap:anywhere;color:#18734c!important;font-weight:600}
+.pdf-upload-wrap{display:flex;flex-direction:column;align-items:center;gap:5px}
+.pdf-upload-wrap .upload-zone{width:100%}
+.pdf-upload-wrap .remove-template{align-self:flex-end}
+.canva-import{margin-top:11px;padding:14px;border:1px solid #e6e8f5;border-radius:11px;background:linear-gradient(120deg,#faf9ff,#fbfcf9)}
+.canva-import-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.canva-wordmark{font:700 17px/1 Inter,Arial,sans-serif;letter-spacing:-.07em;background:linear-gradient(90deg,#7d2ae8,#00c4cc 55%,#7d2ae8);color:transparent;background-clip:text;-webkit-background-clip:text}
+.canva-import-tag{font-size:9px;color:#77718a;background:#f0eefb;border-radius:20px;padding:5px 8px}
+.canva-import p{margin:10px 0 11px;font-size:10px;line-height:1.8;color:#667168}
+.canva-import-actions{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.canva-browse,.canva-choose{border-radius:8px;padding:8px 10px;font-size:10px;font-weight:600}
+.canva-browse{background:#fff;border:1px solid #ded9f1;color:#6d38a8}
+.canva-browse span{margin-right:4px}
+.canva-choose{border:0;background:#20372c;color:#fff}
+.canva-limit-note{display:block;margin-top:9px;color:#8b938d;font-size:8px;line-height:1.7}
+@media(max-width:680px){.canva-import{padding:12px}.canva-import-actions{align-items:stretch}.canva-browse,.canva-choose{flex:1;text-align:center}.pdf-upload-wrap .remove-template{align-self:center}}
+.canva-library{margin-top:12px;padding:14px;border:1px solid #e5e0f2;border-radius:11px;background:#fbfaff}.canva-library-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.canva-library-head strong,.canva-library-head small{display:block}.canva-library-head strong{font-size:11px}.canva-library-head small{font-size:9px;color:#80798b;margin-top:4px}.canva-library-head button,.canva-search button,.canva-more{border:1px solid #ddd6ef;background:white;color:#624196;border-radius:7px;padding:7px 9px;font-size:9px}.canva-search{display:flex;gap:6px;margin:10px 0}.canva-search input{min-width:0;flex:1;border:1px solid #e5e2ed;border-radius:7px;padding:7px;font-size:10px}.canva-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.canva-template-card{border:1px solid #e7e4ed;background:white;border-radius:8px;padding:5px;text-align:right;min-width:0}.canva-template-card img,.canva-thumb-placeholder{width:100%;height:58px;object-fit:cover;border-radius:5px;background:#f0eef7;display:grid;place-items:center;color:#7251a6;font:600 11px Inter}.canva-template-card strong,.canva-template-card small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.canva-template-card strong{font-size:9px;margin-top:5px}.canva-template-card small{font-size:8px;color:#777;margin-top:2px}.canva-empty{font-size:9px;color:#838b84;line-height:1.7}.canva-selected{margin-top:8px;padding:8px;background:white;border-radius:8px;display:flex;align-items:center;gap:8px;font-size:9px}.canva-selected[hidden]{display:none}.canva-selected img{width:58px;height:38px;object-fit:cover;border-radius:4px}.canva-selected span{margin-right:auto;color:#68746b}.button-canva{background:#6e3eb1;color:white}.canva-map-card{max-height:85vh;overflow:auto;text-align:right}.canva-map-card .section-label{justify-content:flex-start}.canva-map-card p{line-height:1.8}.canva-field-controls{display:grid;gap:8px;max-height:42vh;overflow:auto;margin:12px 0}.canva-field-controls label{font-size:10px;color:#56645a}.canva-field-controls textarea{display:block;width:100%;min-height:72px;border:1px solid #e4e7e1;border-radius:7px;padding:8px;margin-top:4px;font-size:10px;line-height:1.7}.canva-result{display:grid;gap:8px;margin-top:12px}.canva-result-preview{width:100%;border-radius:8px}.canva-more{grid-column:1/-1}.button-canva[hidden]{display:none}@media(max-width:680px){.canva-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.canva-selected{flex-wrap:wrap}.workspace-actions{flex-wrap:wrap}}
