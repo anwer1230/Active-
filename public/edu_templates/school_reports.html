@@ -39,7 +39,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-    html, body { -webkit-text-size-adjust: 100% !important; text-size-adjust: 100% !important; }
+    html, body { -webkit-text-size-adjust: 100% !important; text-size-adjust: 100% !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; color-adjust: exact !important; }
 
     body {
         font-family: 'Cairo', 'Tajawal', 'Segoe UI', 'Tahoma', 'Arial', sans-serif;
@@ -524,6 +524,51 @@
     .evidence-box .qr-url-link {
         display: none !important;
     }
+    .evidence-photo-caption {
+        font-size: 0.78em;
+        line-height: 1.45;
+        color: #1e293b;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        padding: 5px 8px;
+        text-align: right;
+        width: 100%;
+        font-weight: 600;
+    }
+    .sr-qr-video-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        padding: 2px 8px;
+        border-radius: 5px;
+        background: #fff7ed;
+        border: 1px solid #fb923c;
+        color: #9a3412;
+        font-size: 10px;
+        font-weight: 800;
+        line-height: 1.35;
+        text-decoration: none;
+        white-space: nowrap;
+        margin-top: 2px;
+    }
+    .sr-qr-video-badge:hover {
+        background: #ffedd5;
+        text-decoration: none;
+    }
+    .sr-qr-video-badge svg {
+        flex-shrink: 0;
+        display: block;
+    }
+    .sr-qr-caption {
+        font-size: 0.78em;
+        font-weight: 700;
+        color: #0f172a;
+        text-align: center;
+        line-height: 1.35;
+        margin-top: 2px;
+    }
     .evidence-box.evidence-placeholder {
         cursor: pointer;
         border-color: #94a3b8;
@@ -780,7 +825,7 @@
             letter-spacing: 0 !important;
             -webkit-text-size-adjust: 100% !important; text-size-adjust: 100% !important;
         }
-        * { letter-spacing: 0 !important; animation: none !important; transition: none !important; backdrop-filter: none !important; }
+        * { letter-spacing: 0 !important; animation: none !important; transition: none !important; backdrop-filter: none !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; color-adjust: exact !important; forced-color-adjust: none !important; }
         .container { box-shadow: none !important; width: 210mm !important; min-width: 210mm !important; max-width: 210mm !important; margin: 0 !important; padding: 0 !important; transform: none !important; }
         .toolbar, .preview-bar, .fmt-bar, .modal-overlay, .witness-actions, .witness-box-tools, .page-ctrl-bar, .witness-del-btn, .print-btn-container, .no-print, .edit-only, .pdf-overlay, .pdf-ready-banner, .img-lightbox, .evidence-box.evidence-placeholder, .evidence-box.no-actual-image, .evidence-grid.evidence-grid-empty, .evidence-grid:empty, .sub-heading.witness-heading-empty { display: none !important; }
         .cover { width: 100% !important; height: 296mm !important; min-height: 296mm !important; max-height: 296mm !important; overflow: hidden !important; margin: 0; border-radius: 0; page-break-after: always; }
@@ -1155,7 +1200,7 @@
 
     <!-- ==================== الفهرس ==================== -->
     <div class="index-section">
-        <h2 class="editable-area" contenteditable="true">📋 الفهرس (جدول المحتويات — 27 تقريراً)</h2>
+        <h2 class="editable-area" contenteditable="true">📋 الفهرس (جدول المحتويات — 31 تقريراً)</h2>
         <div class="framing-index-note editable-area" contenteditable="true">
             📌 الإطار التأطيري العام للملف: البيانات العامة للمعلمة (أ/ أسماء ياسين الخيري) • المقدمة المهنية • الرؤية والرسالة • سياسة التعليم في المملكة العربية السعودية • ميثاق أخلاقيات مهنة التعليم (الصفحات التمهيدية أ – ج قبل التقارير).
         </div>
@@ -1187,6 +1232,10 @@
             <div class="index-item"><div class="index-number">25</div><div class="index-text editable-area" contenteditable="true">تقرير تفعيل السلوك الإيجابي</div></div>
             <div class="index-item"><div class="index-number">26</div><div class="index-text editable-area" contenteditable="true">تقرير تصنيف الطلاب وفق أنماط التعلم</div></div>
             <div class="index-item"><div class="index-number">27</div><div class="index-text editable-area" contenteditable="true">تقرير تنفيذ ورشة عمل</div></div>
+            <div class="index-item"><div class="index-number">28</div><div class="index-text editable-area" contenteditable="true">تقرير تفعيل اليوم العالمي للأشخاص ذوي الإعاقة</div></div>
+            <div class="index-item"><div class="index-number">29</div><div class="index-text editable-area" contenteditable="true">تقرير تفعيل استراتيجيتَي التعلم بالرسم والتعلم القائم على المشاريع</div></div>
+            <div class="index-item"><div class="index-number">30</div><div class="index-text editable-area" contenteditable="true">تقرير تحليل نتائج اختبار التحضيري (مادة الاجتماعيات — الفترة الثانية 1448هـ)</div></div>
+            <div class="index-item"><div class="index-number">31</div><div class="index-text editable-area" contenteditable="true">تقرير التواصل والشراكة مع الأسرة وأولياء الأمور (مبادرة الانضباط ووعي رقمي)</div></div>
         </div>
     </div>
 
@@ -1236,9 +1285,9 @@
             <li class="editable-area editable-block" contenteditable="true">توفير نشرات إرشادية لأولياء الأمور لدعم أبنائهم في هذه المرحلة.</li>
         </ul>
         <div class="sub-heading teal editable-area" contenteditable="true">📸 الشواهد وباركود التوثيق</div>
-        <div class="evidence-grid" data-cols="3" data-keep-placeholders="1" data-links='[{"url":"https://drive.google.com/file/d/1H8UO-gKcEuyAtYroOwqJUFlRAHoXMGAm/view?usp=drivesdk","title":"شواهد تهيئة البيئة التعليمية"}]'>
-            <div class="evidence-box evidence-placeholder" onclick="openWitnessModal(this)"><div class="icon">📷</div><div class="label editable-area" contenteditable="true">صورة شاهد 1 (اضغط لإضافة صورة)</div></div>
-            <div class="evidence-box evidence-placeholder" onclick="openWitnessModal(this)"><div class="icon">📷</div><div class="label editable-area" contenteditable="true">صورة شاهد 2 (اضغط لإضافة صورة)</div></div>
+        <div class="evidence-grid" data-cols="4" data-images='["/assets/aistudio/IMG-20261102-WA0052_57c3fd3d.jpg","/assets/aistudio/IMG-20261102-WA0044_077ae798.jpg","/assets/aistudio/IMG-20261102-WA0050_9f4b5200.jpg","/assets/aistudio/IMG-20261102-WA0034_1141e692.jpg","/assets/aistudio/IMG-20261102-WA0041_e7a0bd75.jpg","/assets/aistudio/IMG-20261102-WA0053_74947852.jpg","/assets/aistudio/IMG-20261102-WA0035_acde4d3f.jpg","/assets/aistudio/IMG-20261102-WA0017_9b9c11be.jpg","/assets/aistudio/IMG-20261102-WA0014_511aadfd.jpg","/assets/aistudio/IMG-20261102-WA0026_5bf140cf.jpg","/assets/aistudio/IMG-20261102-WA0012_c013b1e2.jpg","/assets/aistudio/IMG-20261102-WA0020_e95382bb.jpg"]' data-links='[{"url":"https://drive.google.com/file/d/1H8UO-gKcEuyAtYroOwqJUFlRAHoXMGAm/view?usp=drivesdk","title":"شواهد تهيئة البيئة التعليمية"},{"url":"https://drive.google.com/file/d/1hCzZZnEJ56Tlal1u21EVU1KgSlWkDRCx/view?usp=drivesdk","title":"شاهد الأسبوع التمهيدي"}]'>
+            
+            
         </div>
         <div class="witness-actions edit-only"><button type="button" onclick="openWitnessModal(this)" title="إضافة صور/روابط">📎 إضافة صور / روابط باركود</button></div>
         <div class="signatures">
@@ -1292,7 +1341,7 @@
             <li class="editable-area editable-block" contenteditable="true">الاستفادة من التقنية بشكل أوسع (تصميم فيديوهات – مسابقات رقمية)</li>
         </ul>
         <div class="sub-heading teal editable-area" contenteditable="true">📸 الشواهد</div>
-        <div class="evidence-grid" data-cols="3" data-images='["https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0010.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0016.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0018.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0026.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0027.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0032.jpg"]'></div>
+        <div class="evidence-grid" data-cols="4" data-images='["https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0010.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0016.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0018.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0026.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0027.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0032.jpg","/assets/aistudio/IMG-20261102-WA0032_73e8cb1e.jpg","/assets/aistudio/IMG-20261102-WA0037_0a5d93ab.jpg","/assets/aistudio/IMG-20261102-WA0045_c509e36a.jpg","/assets/aistudio/IMG-20261102-WA0031_07f2e4a1.jpg","/assets/aistudio/IMG-20261102-WA0013_3539e16a.jpg","/assets/aistudio/IMG-20261102-WA0040_3fb0b0dd.jpg","/assets/aistudio/IMG-20261102-WA0028_eb4e5c02.jpg","/assets/aistudio/IMG-20261102-WA0018_ce43b9e9.jpg","/assets/aistudio/IMG-20261102-WA0025_fac8bd66.jpg","/assets/aistudio/IMG-20261102-WA0022_c5280432.jpg","/assets/aistudio/IMG-20261102-WA0011_65319a61.jpg","/assets/aistudio/IMG-20261102-WA0006_3f0c49da.jpg","/assets/aistudio/IMG-20261102-WA0010_ee6f90ce.jpg","/assets/aistudio/IMG-20261102-WA0046_500ee5a0.jpg"]'></div>
         <div class="witness-actions edit-only"><button type="button" onclick="openWitnessModal(this)" title="إضافة صور/روابط">📎 إضافة صور / روابط باركود</button></div>
         <div class="signatures">
             <div class="signature-box"><div class="label">معلم/ة المادة</div><div class="name editable-area" contenteditable="true">أ/ أسماء ياسين الخيري</div><div class="line">التوقيع</div></div>
@@ -1339,9 +1388,9 @@
             <li class="editable-area editable-block" contenteditable="true">توثيق رسائل الشكر والأعمال الطلابية في ملفات الإنجاز</li>
         </ul>
         <div class="sub-heading teal editable-area" contenteditable="true">📸 الشواهد ورسالة الشكر</div>
-        <div class="evidence-grid" data-cols="3" data-keep-placeholders="1">
-            <div class="evidence-box evidence-placeholder" onclick="openWitnessModal(this)"><div class="icon">📷</div><div class="label editable-area" contenteditable="true">صورة شاهد 1 (اضغط لإضافة صورة)</div></div>
-            <div class="evidence-box evidence-placeholder" onclick="openWitnessModal(this)"><div class="icon">📷</div><div class="label editable-area" contenteditable="true">صورة شاهد 2 (اضغط لإضافة صورة)</div></div>
+        <div class="evidence-grid" data-cols="3" data-links='[{"url":"https://drive.google.com/file/d/1FOQSZTERnYH_YdJv2TkNmfIzOSaoL-2T/view?usp=drivesdk","hideLabel":true,"mediaType":"video"},{"url":"https://drive.google.com/file/d/1Jt83EhhQo1walbLzfTv6L8X3ENBoRkWl/view?usp=drivesdk","hideLabel":true,"mediaType":"video"}]'>
+            
+            
             <div class="evidence-box evidence-static-card">
                 <div class="icon">💌</div>
                 <div class="card-title editable-area" contenteditable="true">رسالة شكر</div>
@@ -1442,7 +1491,7 @@
             <li class="editable-area editable-block" contenteditable="true">توظيف الألوان المتناسقة في الخرائط الذهنية وأوراق العمل الإثرائية</li>
         </ul>
         <div class="sub-heading editable-area" contenteditable="true">📸 الشواهد وباركود التوثيق وشهادة الشكر</div>
-        <div class="evidence-grid" data-cols="3" data-keep-placeholders="1" data-images='["https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261112-WA0001.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261112-WA0002.jpg"]' data-links='[{"url":"https://drive.google.com/file/d/1XMJzbdVL71c4CzqX0PtuUrkPsSatdjUz/view?usp=drivesdk","title":"شواهد استراتيجيات التعلم النشط والتقويم البديل"}]'>
+        <div class="evidence-grid" data-cols="2" data-images='["https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261112-WA0001.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261112-WA0002.jpg"]' data-links='[{"url":"https://drive.google.com/file/d/1XMJzbdVL71c4CzqX0PtuUrkPsSatdjUz/view?usp=drivesdk","title":"شواهد استراتيجيات التعلم النشط والتقويم البديل"},{"url":"https://drive.google.com/file/d/1SnmRY2prgcdL-JP0PgpM824N57AqBrZF/view?usp=drivesdk","hideLabel":true,"mediaType":"video"}]'>
             <div class="evidence-box evidence-static-card">
                 <div class="icon">🏅</div>
                 <div class="card-title editable-area" contenteditable="true">شهادة شكر وتقدير حول تفعيل الاستراتيجية</div>
@@ -1718,7 +1767,7 @@
             <li class="editable-area editable-block" contenteditable="true">توثيق أعمال الطالبات الإبداعية في أركان المدرسة وملفات الشواهد</li>
         </ul>
         <div class="sub-heading pink editable-area" contenteditable="true">📸 الشواهد</div>
-        <div class="evidence-grid" data-cols="2" data-images='["https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261123-WA0005.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261123-WA0001.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261123-WA0002.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261123-WA0000.jpg"]'></div>
+        <div class="evidence-grid" data-cols="2" data-images='["https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261123-WA0005.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261123-WA0001.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261123-WA0002.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261123-WA0000.jpg"]' data-links='[{"url":"https://drive.google.com/file/d/1Sp-62re-cx8NI7y3dhUW4fs923baGDDZ/view?usp=drivesdk","hideLabel":true,"mediaType":"video"}]'></div>
         <div class="witness-actions edit-only"><button type="button" onclick="openWitnessModal(this)" title="إضافة صور/روابط">📎 إضافة صور / روابط باركود</button></div>
         <div class="signatures">
             <div class="signature-box"><div class="label">معلم/ة المادة</div><div class="name editable-area" contenteditable="true">أ/ أسماء ياسين الخيري</div><div class="line">التوقيع</div></div>
@@ -2091,8 +2140,8 @@
         </ul>
 
         <div class="sub-heading purple editable-area" contenteditable="true">📸 الشواهد (باركود الرابط)</div>
-        <div class="evidence-grid" data-cols="3" data-keep-placeholders="1">
-            <div class="evidence-box evidence-placeholder" onclick="openWitnessModal(this)"><div class="icon">📱</div><div class="label editable-area" contenteditable="true">باركود شواهد الخطة الأسبوعية — اضغط لإضافة رابط Google Drive أو صورة</div></div>
+        <div class="evidence-grid" data-cols="3" data-images='["/assets/aistudio/IMG-20261206-WA0011_1d2f76eb.jpg","/assets/aistudio/IMG-20261206-WA0010_cb96b365.jpg"]' data-captions='["شاهد رقم (6): مشاركة الخطة الأسبوعية لمراجعة الوحدة الثانية (من ص 64 إلى ص 94) وإرسال رابط الاختبار التحضيري الإلكتروني عبر الواتساب.","شاهد رقم (7): متابعة تنفيذ الخطة الأسبوعية للمراجعة وإرسال الروابط الإلكترونية للاختبارات وإشراك أولياء الأمور."]' data-links='[{"url":"https://drive.google.com/file/d/1VS9RIaNK3aDpa9OSm4ujK5Ucg_xrLMb5/view?usp=drivesdk","hideLabel":true,"mediaType":"video"},{"url":"https://docs.google.com/presentation/d/1J6RL6EC7cL3nd6XkrhZcmE_-5r0mvWck/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"تحضير درس إلكتروني - مدرستي (1)"},{"url":"https://docs.google.com/presentation/d/1IHOfEw-GmV5fszZ4C9UdcyGMaiOhwxPG/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"تحضير درس إلكتروني - مدرستي (2)"},{"url":"https://docs.google.com/presentation/d/1aZFYA91iR0NtLagjrH6Bbvh-A8SW1qRT/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"تحضير درس إلكتروني - مدرستي (3)"},{"url":"https://docs.google.com/presentation/d/1wXcEF1c-yc7R0mqLQsrZ2hSkvSjhwpBe/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"تحضير درس إلكتروني - مدرستي (4)"},{"url":"https://docs.google.com/presentation/d/1B3qsK4laaEgFJgLzRtNnJBpMBLbEF9En/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"تحضير درس إلكتروني - مدرستي (5)"},{"url":"https://docs.google.com/presentation/d/1l6FNnO0XLG1gSBtiu4BFAjI1nidsZv2m/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"تحضير درس إلكتروني - مدرستي (6)"}]'>
+            
         </div>
         <div class="witness-actions edit-only"><button type="button" onclick="openWitnessModal(this)" title="إضافة صور/روابط">📎 إضافة صور / روابط باركود</button></div>
 
@@ -2153,8 +2202,8 @@
             <li class="editable-area editable-block" contenteditable="true">التأكد من توافق المحتوى المولد مع القيم الإسلامية والمناهج الرسمية</li>
         </ul>
         <div class="sub-heading pink editable-area" contenteditable="true">📸 الشواهد</div>
-        <div class="evidence-grid" data-cols="3" data-keep-placeholders="1" data-images='["https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0007.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0019.jpg"]'>
-            <div class="evidence-box evidence-placeholder" onclick="openWitnessModal(this)"><div class="icon">📷</div><div class="label editable-area" contenteditable="true">إضافة شاهد إضافي (اضغط لرفع الصورة)</div></div>
+        <div class="evidence-grid" data-cols="3" data-images='["https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0007.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0019.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261111-WA0024.jpg"]' data-links='[{"url":"https://drive.google.com/file/d/1XbGar4YZRKVWzVZLJyoqa6o9jYSjN1Yo/view?usp=drivesdk","hideLabel":true,"mediaType":"video"}]'>
+            
         </div>
         <div class="witness-actions edit-only"><button type="button" onclick="openWitnessModal(this)" title="إضافة صور/روابط">📎 إضافة صور / روابط باركود</button></div>
         <div class="signatures">
@@ -2230,7 +2279,7 @@
             <li class="editable-area editable-block" contenteditable="true">مواصلة التوثيق الورقي والرقمي المنتظم لسجلات تسديد حصص الانتظار وإرفاق شواهدها أولاً بأول</li>
         </ul>
         <div class="sub-heading orange editable-area" contenteditable="true">📸 الشواهد (سجلات تسديد حصص الانتظار المعتمدة)</div>
-        <div class="evidence-grid" data-cols="2" data-images='["/assets/aistudio/IMG-20261102-WA0038_d979d12d.jpg","/assets/aistudio/IMG-20261102-WA0030_654f2211.jpg","/assets/aistudio/IMG-20261102-WA0029_2515ae45.jpg","/assets/aistudio/IMG-20261102-WA0024_5f1f3720.jpg"]'></div>
+        <div class="evidence-grid" data-cols="3" data-images='["/assets/aistudio/IMG-20261102-WA0038_d979d12d.jpg","/assets/aistudio/IMG-20261102-WA0030_654f2211.jpg","/assets/aistudio/IMG-20261102-WA0029_2515ae45.jpg","/assets/aistudio/IMG-20261102-WA0024_5f1f3720.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0010.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0016.jpg"]'></div>
         <div class="witness-actions edit-only"><button type="button" onclick="openWitnessModal(this)" title="إضافة صور/روابط">📎 إضافة صور / روابط باركود</button></div>
         <div class="signatures">
             <div class="signature-box"><div class="label">معلم/ة المادة</div><div class="name editable-area" contenteditable="true">أ/ أسماء ياسين الخيري</div><div class="line">التوقيع</div></div>
@@ -2359,7 +2408,7 @@
             <li class="editable-area editable-block" contenteditable="true">التأكد من توافق المحتوى الرقمي مع القيم الإسلامية والمناهج الرسمية</li>
         </ul>
         <div class="sub-heading orange editable-area" contenteditable="true">📸 الشواهد (البيئة الفصلية وتوظيف التقنية)</div>
-        <div class="evidence-grid" data-cols="3" data-images='["https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0047.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0049.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0055.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0060.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261108-WA0006.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261108-WA0011.jpg"]'></div>
+        <div class="evidence-grid" data-cols="3" data-images='["https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0047.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0049.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0055.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0060.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261108-WA0006.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261108-WA0011.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0007.jpg","/assets/aistudio/IMG-20261206-WA0011_1d2f76eb.jpg","/assets/aistudio/IMG-20261206-WA0010_cb96b365.jpg"]' data-captions='["","","","","","","","شاهد رقم (6): توثيق التواصل مع أولياء الأمور وإرسال رابط الاختبار التحضيري الإلكتروني (فورمز).","شاهد رقم (7): توثيق استخدام التقنية في إرسال الروابط الإلكترونية للاختبارات عبر الواتساب."]' data-links='[{"url":"https://drive.google.com/file/d/1XbGar4YZRKVWzVZLJyoqa6o9jYSjN1Yo/view?usp=drivesdk","hideLabel":true,"mediaType":"video"},{"url":"https://k.tahdiri.com/forms/exam?c=XPSG8C75G5ZM","title":"نموذج اختبار تحضيري فورمز (1)"},{"url":"https://k.tahdiri.com/forms/exam?c=Q3U78X7DKUHR","title":"نموذج اختبار تحضيري فورمز (2)"},{"url":"https://docs.google.com/presentation/d/1VSU1NNNZhi-RZ3wC5pEBfSABHFFPKQ6l/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"عرض درس تفاعلي (1)"},{"url":"https://docs.google.com/presentation/d/1Q9-AoCIragV-UwhVR1Yw-kMohA767d2e/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"عرض درس تفاعلي (2)"},{"url":"https://docs.google.com/presentation/d/1nt09_P4Ny9VP0yC2dsPeQrCo40Y7MAGw/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"عرض درس تفاعلي (3)"},{"url":"https://docs.google.com/presentation/d/1AuSZvLgK6rzmyIiz1MhRakSTJLUsyrKg/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"عرض درس تفاعلي (4)"},{"url":"https://docs.google.com/presentation/d/1fUnpuCSbtwSnmDZKncSFssmhCh0AHxqx/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"عرض درس تفاعلي (5)"},{"url":"https://docs.google.com/presentation/d/1cljTfRLDamYr8ZD-XLMaiyNli0Y3ev6e/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"عرض درس تفاعلي (6)"}]'></div>
         <div class="witness-actions edit-only"><button type="button" onclick="openWitnessModal(this)" title="إضافة صور/روابط">📎 إضافة صور / روابط باركود</button></div>
         <div class="signatures">
             <div class="signature-box"><div class="label">معلم/ة المادة</div><div class="name editable-area" contenteditable="true">أ/ أسماء ياسين الخيري</div><div class="line">التوقيع</div></div>
@@ -2420,6 +2469,9 @@
             <li class="editable-area editable-block" contenteditable="true">تنفيذ حملات تحفيزية دورية لتكريم الطلاب الملتزمين</li>
             <li class="editable-area editable-block" contenteditable="true">تعزيز دور المجالس الطلابية في نشر الوعي السلوكي بشكل مستمر</li>
         </ul>
+        <div class="sub-heading orange editable-area" contenteditable="true">📸 الشواهد التوثيقية</div>
+        <div class="evidence-grid" data-cols="2" data-images='["/assets/aistudio/IMG-20261206-WA0007_338d1036.jpg","/assets/aistudio/IMG-20261206-WA0009_c8929b21.jpg"]' data-captions='["شاهد: متابعة غياب الطالبات وتقديم الأعذار وحث الأسر على الالتزام بحضور الاختبارات عبر الواتساب.","شاهد رقم (9): تعزيز السلوك الإيجابي (الحضور والالتزام) ومتابعة الواجبات ومسابقة سافي."]'></div>
+        <div class="witness-actions edit-only"><button type="button" onclick="openWitnessModal(this)" title="إضافة صور/روابط">📎 إضافة صور / روابط باركود</button></div>
         <div class="signatures">
             <div class="signature-box"><div class="label">معلم/ة المادة</div><div class="name editable-area" contenteditable="true">أ/ أسماء ياسين الخيري</div><div class="line">التوقيع</div></div>
             <div class="signature-box"><div class="label">مدير/ة المدرسة</div><div class="name editable-area" contenteditable="true">أ. البتول ال دويس</div><div class="line">التوقيع</div></div>
@@ -2436,45 +2488,48 @@
             <div class="editable-area" contenteditable="true">تقرير تبادل الزيارات</div>
         </div>
         <table class="info-table">
-            <tr><th>اسم المعلم الزائر</th><td class="editable-area" contenteditable="true"></td></tr>
-            <tr><th>اسم المعلم المزار</th><td class="editable-area" contenteditable="true"></td></tr>
-            <tr><th>اليوم والتاريخ</th><td class="editable-area" contenteditable="true"></td></tr>
-            <tr><th>الصف والفصل</th><td class="editable-area" contenteditable="true"></td></tr>
-            <tr><th>الفصل الدراسي</th><td class="editable-area" contenteditable="true"></td></tr>
-            <tr><th>المادة</th><td class="editable-area" contenteditable="true"></td></tr>
-            <tr><th>عنوان الدرس</th><td class="editable-area" contenteditable="true"></td></tr>
+            <tr><th>اسم المعلم الزائر</th><td class="editable-area" contenteditable="true">أ/ أسماء ياسين الخيري</td></tr>
+            <tr><th>اسم المعلم المزار</th><td class="editable-area" contenteditable="true">زميلة التخصص (درس تطبيقي — مدرسة آمنة بنت عفان)</td></tr>
+            <tr><th>اليوم والتاريخ</th><td class="editable-area" contenteditable="true">الخميس ١ / ٧ / ١٤٤٨هـ (أسبوع تبادل الزيارات الصفية)</td></tr>
+            <tr><th>الصف والفصل</th><td class="editable-area" contenteditable="true">الصف السادس الابتدائي</td></tr>
+            <tr><th>الفصل الدراسي</th><td class="editable-area" contenteditable="true">الفصل الدراسي الثاني ١٤٤٨هـ</td></tr>
+            <tr><th>المادة</th><td class="editable-area" contenteditable="true">الدراسات الإسلامية (الحديث والسيرة)</td></tr>
+            <tr><th>عنوان الدرس</th><td class="editable-area" contenteditable="true">إحسان النبي ﷺ إلى الحيوان (عبر منصة Microsoft Teams)</td></tr>
         </table>
         <div class="sub-heading purple editable-area" contenteditable="true">📋 عناصر التقييم</div>
         <table class="eval-table">
             <thead><tr><th>عنصر التقييم</th><th>متحقق</th><th>متحقق جزئياً</th><th>غير متحقق</th></tr></thead>
             <tbody>
-                <tr><td class="editable-area" contenteditable="true">الأهداف واضحة ومحددة ومعلنة</td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td></tr>
-                <tr><td class="editable-area" contenteditable="true">المحتوى مناسب للمرحلة ومرتبط بخبرات الطلاب</td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td></tr>
-                <tr><td class="editable-area" contenteditable="true">تنوع الاستراتيجيات المستخدمة</td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td></tr>
-                <tr><td class="editable-area" contenteditable="true">إشراك جميع الطلاب وتوزيع الفرص</td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td></tr>
-                <tr><td class="editable-area" contenteditable="true">الانضباط الصفي والتحفيز الإيجابي</td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td></tr>
-                <tr><td class="editable-area" contenteditable="true">استخدام الوسائل التعليمية بفعالية</td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td></tr>
-                <tr><td class="editable-area" contenteditable="true">وجود تقويم قبلي / بنائي / ختامي</td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td></tr>
-                <tr><td class="editable-area" contenteditable="true">توظيف نتائج التقويم الفوري خلال الدرس</td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td></tr>
-                <tr><td class="editable-area" contenteditable="true">تقبل المعلم لمشاركات الطلاب</td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td></tr>
-                <tr><td class="editable-area" contenteditable="true">وضوح أثر التعلم على الطلاب</td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td></tr>
+                <tr><td class="editable-area" contenteditable="true">الأهداف واضحة ومحددة ومعلنة</td><td class="check-cell"><input type="checkbox" checked="checked"></td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td></tr>
+                <tr><td class="editable-area" contenteditable="true">المحتوى مناسب للمرحلة ومرتبط بخبرات الطلاب</td><td class="check-cell"><input type="checkbox" checked="checked"></td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td></tr>
+                <tr><td class="editable-area" contenteditable="true">تنوع الاستراتيجيات المستخدمة</td><td class="check-cell"><input type="checkbox" checked="checked"></td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td></tr>
+                <tr><td class="editable-area" contenteditable="true">إشراك جميع الطلاب وتوزيع الفرص</td><td class="check-cell"><input type="checkbox" checked="checked"></td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td></tr>
+                <tr><td class="editable-area" contenteditable="true">الانضباط الصفي والتحفيز الإيجابي</td><td class="check-cell"><input type="checkbox" checked="checked"></td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td></tr>
+                <tr><td class="editable-area" contenteditable="true">استخدام الوسائل التعليمية بفعالية</td><td class="check-cell"><input type="checkbox" checked="checked"></td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td></tr>
+                <tr><td class="editable-area" contenteditable="true">وجود تقويم قبلي / بنائي / ختامي</td><td class="check-cell"><input type="checkbox" checked="checked"></td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td></tr>
+                <tr><td class="editable-area" contenteditable="true">توظيف نتائج التقويم الفوري خلال الدرس</td><td class="check-cell"><input type="checkbox" checked="checked"></td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td></tr>
+                <tr><td class="editable-area" contenteditable="true">تقبل المعلم لمشاركات الطلاب</td><td class="check-cell"><input type="checkbox" checked="checked"></td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td></tr>
+                <tr><td class="editable-area" contenteditable="true">وضوح أثر التعلم على الطلاب</td><td class="check-cell"><input type="checkbox" checked="checked"></td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td></tr>
             </tbody>
         </table>
         <div class="sub-heading green editable-area" contenteditable="true">🌟 نقاط تميز أداء المعلم</div>
         <ul class="pros-list">
-            <li class="editable-area editable-block" contenteditable="true"></li>
-            <li class="editable-area editable-block" contenteditable="true"></li>
-            <li class="editable-area editable-block" contenteditable="true"></li>
+            <li class="editable-area editable-block" contenteditable="true">تنوع استراتيجيات التعلم النشط أثناء الحصة (فكري • زاوجي • شاركي، أعواد المثلجات، إشارات المرور)</li>
+            <li class="editable-area editable-block" contenteditable="true">تفاعل الطالبات الملحوظ عبر منصة Microsoft Teams برفع الأيدي والمشاركة الصوتية</li>
+            <li class="editable-area editable-block" contenteditable="true">جودة العرض التفاعلي والتمهيد الجذاب لقصة الدرس وربط القيم الإسلامية بالسلوك</li>
         </ul>
         <div class="sub-heading orange editable-area" contenteditable="true">💡 التوصيات</div>
         <ul class="cons-list">
-            <li class="editable-area editable-block" contenteditable="true"></li>
-            <li class="editable-area editable-block" contenteditable="true"></li>
-            <li class="editable-area editable-block" contenteditable="true"></li>
+            <li class="editable-area editable-block" contenteditable="true">الاستمرار في توظيف العروض التفاعلية واستراتيجيات الحوار في الدروس الافتراضية والحضورية</li>
+            <li class="editable-area editable-block" contenteditable="true">نقل ونشر هذه الاستراتيجيات التطبيقية المميزة وتبادلها بين معلمات التخصص</li>
+            <li class="editable-area editable-block" contenteditable="true">مواصلة تعزيز مشاركة الطالبات باستخدام أدوات التقويم الفوري داخل المنصة</li>
         </ul>
+        <div class="sub-heading purple editable-area" contenteditable="true">📸 الشواهد التوثيقية (لقطات الدرس التطبيقي عبر منصة تيمز)</div>
+        <div class="evidence-grid" data-cols="3" data-images='["/assets/aistudio/screen_crop_4.jpg","/assets/aistudio/screen_crop_6.jpg","/assets/aistudio/screen_crop_5.jpg","/assets/aistudio/screen_crop_1.jpg","/assets/aistudio/screen_crop_2.jpg","/assets/aistudio/screen_crop_3.jpg"]' data-captions='["شاهد توثيقي: حضوري لدرس تطبيقي لزميلة (درس الحديث والسيرة: إحسان النبي ﷺ إلى الحيوان) عبر منصة تيمز، ضمن أسبوع تبادل الزيارات الصفية، وتوثيق تفاعل الطالبات.","تطبيق استراتيجية (فكري • زاوجي • شاركي) في عرض الدرس التطبيقي «حكاية مريم والقطة».","تطبيق استراتيجية (أعواد المثلجات) في عرض معاني المفردات والتفاعل مع الطالبات.","تطبيق استراتيجية (إشارات المرور — صح أم خطأ) وتوثيق مشاركة الطالبات عبر منصة تيمز.","شاهد توثيقي: متابعة تفاعل الطالبات ورفع الأيدي للمشاركة في الدرس التطبيقي عبر منصة تيمز.","شاهد توثيقي: التمهيد التفاعلي وإثارة دافعية الطالبات في مقدمة الدرس عبر منصة تيمز."]'></div>
+        <div class="witness-actions edit-only"><button type="button" onclick="openWitnessModal(this)" title="إضافة صور/روابط">📎 إضافة صور / روابط باركود</button></div>
         <div class="signatures three">
             <div class="signature-box"><div class="label">اسم المعلم/ة المزار</div><div class="name editable-area" contenteditable="true">أ/ أسماء ياسين الخيري</div><div class="line">التوقيع</div></div>
-            <div class="signature-box"><div class="label">اسم المعلم/ة الزائر</div><div class="name editable-area" contenteditable="true"></div><div class="line">التوقيع</div></div>
+            <div class="signature-box"><div class="label">اسم المعلم/ة الزائر</div><div class="name editable-area" contenteditable="true">أ/ أسماء ياسين الخيري</div><div class="line">التوقيع</div></div>
             <div class="signature-box"><div class="label">مدير/ة المدرسة</div><div class="name editable-area" contenteditable="true">أ. البتول ال دويس</div><div class="line">التوقيع</div></div>
         </div>
     </div>
@@ -2517,10 +2572,10 @@
             <li class="editable-area editable-block" contenteditable="true">توثيق نتائج المتابعة وقياس مدى التحسن بشكل دوري</li>
         </ul>
         <div class="sub-heading purple editable-area" contenteditable="true">📸 الشواهد وسجلات التقويم العلاجي</div>
-        <div class="evidence-grid" data-cols="3" data-keep-placeholders="1">
-            <div class="evidence-box evidence-placeholder" onclick="openWitnessModal(this)"><div class="icon">📷</div><div class="label editable-area" contenteditable="true">صورة شاهد 1 (اضغط لإضافة صورة)</div></div>
-            <div class="evidence-box evidence-placeholder" onclick="openWitnessModal(this)"><div class="icon">📷</div><div class="label editable-area" contenteditable="true">صورة شاهد 2 (اضغط لإضافة صورة)</div></div>
-            <div class="evidence-box evidence-placeholder" onclick="openWitnessModal(this)"><div class="icon">📷</div><div class="label editable-area" contenteditable="true">صورة شاهد 3 (اضغط لإضافة صورة)</div></div>
+        <div class="evidence-grid" data-cols="3" data-images='["/assets/aistudio/IMG-20261206-WA0008_8c5475fe.jpg","/assets/aistudio/IMG-20261206-WA0011_1d2f76eb.jpg","/assets/aistudio/IMG-20261206-WA0010_cb96b365.jpg"]' data-captions='["شاهد رقم (4): توثيق متابعة البرامج العلاجية والخطة العلاجية، والتواصل الفردي مع أولياء أمور الطالبات، وتوجيههن للاستعداد للاختبارات.","شاهد رقم (6): توثيق معالجة الاختبار التحضيري الإلكتروني وإرساله لأولياء الأمور ضمن خطة مراجعة الوحدة الثانية.","شاهد رقم (7): متابعة إرسال الروابط الإلكترونية وخطة المراجعة الأسبوعية لتعزيز المهارات المفقودة."]'>
+            
+            
+            
             <div class="evidence-box evidence-static-card purple-card">
                 <div class="icon">📝</div>
                 <div class="card-title editable-area" contenteditable="true">اختبار قبلي واختبار بعدي</div>
@@ -2582,10 +2637,10 @@
             <li class="editable-area editable-block" contenteditable="true">توثيق المخرجات والإنجازات ضمن ملفات تميز الطالبات</li>
         </ul>
         <div class="sub-heading purple editable-area" contenteditable="true">📸 الشواهد ومخرجات الإثراء</div>
-        <div class="evidence-grid" data-cols="3" data-keep-placeholders="1">
-            <div class="evidence-box evidence-placeholder" onclick="openWitnessModal(this)"><div class="icon">📷</div><div class="label editable-area" contenteditable="true">صورة شاهد 1 (اضغط لإضافة صورة)</div></div>
-            <div class="evidence-box evidence-placeholder" onclick="openWitnessModal(this)"><div class="icon">📷</div><div class="label editable-area" contenteditable="true">صورة شاهد 2 (اضغط لإضافة صورة)</div></div>
-            <div class="evidence-box evidence-placeholder" onclick="openWitnessModal(this)"><div class="icon">📷</div><div class="label editable-area" contenteditable="true">صورة شاهد 3 (اضغط لإضافة صورة)</div></div>
+        <div class="evidence-grid" data-cols="3" data-images='["/assets/aistudio/IMG-20261206-WA0006_5ff6c371.jpg","/assets/aistudio/IMG-20261206-WA0013_d1207550.jpg","/assets/aistudio/IMG-20261206-WA0012_85fa4178.jpg"]' data-captions='["شاهد رقم (8): توثيق الخطة والأنشطة الإثرائية للمتفوقات، وتكريم الطالبة المتميزة (ملك علي)، وإعلان مسابقة بيبراس موهبة 2026م / 1448هـ.","شاهد رقم (2): توثيق تكريم الطالبات المتفوقات في الرياضيات والعلوم (الصف الخامس) ودعوة أولياء الأمور لحضور التكريم.","شاهد رقم (5): توثيق تكريم الطالبات المتميزات في مادة الدراسات الاجتماعية (وئام وربي) بالمركز الأول والمشاركة الفاعلة."]'>
+            
+            
+            
             <div class="evidence-box evidence-static-card purple-card">
                 <div class="icon">🧩</div>
                 <div class="card-title editable-area" contenteditable="true">المهام الأدائية والمشاريع</div>
@@ -2658,10 +2713,10 @@
             </tbody>
         </table>
         <div class="sub-heading purple editable-area" contenteditable="true">📸 الشواهد والوثائق الداعمة</div>
-        <div class="evidence-grid" data-cols="3" data-keep-placeholders="1">
-            <div class="evidence-box evidence-placeholder" onclick="openWitnessModal(this)"><div class="icon">📷</div><div class="label editable-area" contenteditable="true">صورة شاهد 1 (اضغط لإضافة صورة)</div></div>
-            <div class="evidence-box evidence-placeholder" onclick="openWitnessModal(this)"><div class="icon">📷</div><div class="label editable-area" contenteditable="true">صورة شاهد 2 (اضغط لإضافة صورة)</div></div>
-            <div class="evidence-box evidence-placeholder" onclick="openWitnessModal(this)"><div class="icon">📷</div><div class="label editable-area" contenteditable="true">صورة شاهد 3 (اضغط لإضافة صورة)</div></div>
+        <div class="evidence-grid" data-cols="2" data-images='["/assets/aistudio/Screenshot_20261208-145010-204_2e9b4dd8.png","/assets/aistudio/Screenshot_20261208-144941-315_5fe115a3.png","/assets/aistudio/Screenshot_20261208-144956-931_b3bfbbb2.png","/assets/aistudio/IMG-20261206-WA0012_85fa4178.jpg"]' data-captions='["تحليل نتائج اختبار التحضيري (الاجتماعيات — الصف الرابع، الفترة الثانية 1448هـ): عدد الطالبات (40)، نسبة النجاح (92.50%)، ومستوى ممتاز (32 طالبة بنسبة 80%).","تحليل نتائج اختبار التحضيري (الاجتماعيات — الصف الخامس، الفترة الثانية 1448هـ): عدد الطالبات (31)، نسبة النجاح (93.55%)، ومستوى ممتاز (17 طالبة بنسبة 55%).","تحليل نتائج اختبار التحضيري (الاجتماعيات — الصف السادس، الفترة الثانية 1448هـ): عدد الطالبات (37)، نسبة النجاح (100.00%)، ومستوى ممتاز (28 طالبة بنسبة 76%).","شاهد رقم (5): تكريم الطالبات المتميزات في الدراسات الاجتماعية (وئام وربي) ضمن برنامج تحسين نتائج المتعلمين."]'>
+            
+            
+            
             <div class="evidence-box evidence-static-card blue-card">
                 <div class="icon">📅</div>
                 <div class="card-title editable-area" contenteditable="true">خطة توزيع المنهج وإعداد الدروس اليومية</div>
@@ -2726,7 +2781,7 @@
             <li class="editable-area editable-block" contenteditable="true">ربط برامج التكريم بخطط تحسين نواتج التعلم لزيادة الأثر الإيجابي على التحصيل الدراسي والسلوك التعليمي</li>
         </ul>
         <div class="sub-heading purple editable-area" contenteditable="true">📸 الشواهد ورسالة الشكر وتحليل نتائج اختبار الفترة</div>
-        <div class="evidence-grid" data-cols="3" data-keep-placeholders="1" data-images='["https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0044.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0051.jpg"]'>
+        <div class="evidence-grid" data-cols="3" data-images='["https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0044.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0051.jpg","/assets/aistudio/IMG-20261206-WA0013_d1207550.jpg","/assets/aistudio/IMG-20261206-WA0007_338d1036.jpg","/assets/aistudio/IMG-20261206-WA0012_85fa4178.jpg"]' data-captions='["","","شاهد رقم (2): تكريم الطالبات المتفوقات في الرياضيات والعلوم (الصف الخامس) ودعوة أولياء الأمور.","شاهد: تواصل معلمة الصف السادس عبر الواتساب لتكريم الحاصلات على الدرجة الكاملة (20/20) وحث الأسر على متابعة الاختبار الثاني.","شاهد رقم (5): تكريم المتميزات في مادة الدراسات الاجتماعية (وئام وربي) بالمركز الأول."]'>
             <div class="evidence-box evidence-static-card">
                 <div class="icon">🏆</div>
                 <div class="card-title editable-area" contenteditable="true">رسالة شكر وتقدير</div>
@@ -2788,10 +2843,10 @@
             <li class="editable-area editable-block" contenteditable="true">عمل اختبارات وأوراق عمل بشكل مستمر لمتابعة مدى تقدم الطلاب</li>
         </ul>
         <div class="sub-heading purple editable-area" contenteditable="true">📸 الشواهد وسجلات المتابعة والقياس القبلي والبعدي</div>
-        <div class="evidence-grid" data-cols="3" data-keep-placeholders="1">
-            <div class="evidence-box evidence-placeholder" onclick="openWitnessModal(this)"><div class="icon">📷</div><div class="label editable-area" contenteditable="true">صورة شاهد 1 (اضغط لإضافة صورة)</div></div>
-            <div class="evidence-box evidence-placeholder" onclick="openWitnessModal(this)"><div class="icon">📷</div><div class="label editable-area" contenteditable="true">صورة شاهد 2 (اضغط لإضافة صورة)</div></div>
-            <div class="evidence-box evidence-placeholder" onclick="openWitnessModal(this)"><div class="icon">📷</div><div class="label editable-area" contenteditable="true">صورة شاهد 3 (اضغط لإضافة صورة)</div></div>
+        <div class="evidence-grid" data-cols="3" data-images='["/assets/aistudio/IMG-20261206-WA0008_8c5475fe.jpg","/assets/aistudio/Screenshot_20261208-145010-204_2e9b4dd8.png","/assets/aistudio/Screenshot_20261208-144941-315_5fe115a3.png"]' data-captions='["شاهد رقم (4): توثيق متابعة البرامج العلاجية والخطة العلاجية والتواصل الفردي مع أولياء الأمور.","تحليل نتائج التحضيري (الصف الرابع الابتدائي — نسبة النجاح 92.50%) لمتابعة أثر البرامج العلاجية.","تحليل نتائج التحضيري (الصف الخامس الابتدائي — نسبة النجاح 93.55%) لقياس التحسن المستمر."]' data-links='[{"url":"https://k.tahdiri.com/forms/exam?c=XPSG8C75G5ZM","title":"اختبار تحضيري إلكتروني (1)"},{"url":"https://k.tahdiri.com/forms/exam?c=Q3U78X7DKUHR","title":"اختبار تحضيري إلكتروني (2)"}]'>
+            
+            
+            
             <div class="evidence-box evidence-static-card purple-card">
                 <div class="icon">📈</div>
                 <div class="card-title editable-area" contenteditable="true">اختبار قبلي واختبار بعدي</div>
@@ -2867,7 +2922,7 @@
             <li class="editable-area editable-block" contenteditable="true">توثيق أعمال الطالبات الإبداعية في أركان المدرسة وملفات الشواهد</li>
         </ul>
         <div class="sub-heading pink editable-area" contenteditable="true">📸 الشواهد</div>
-        <div class="evidence-grid" data-cols="2" data-images='["https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261123-WA0005.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261123-WA0001.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261123-WA0002.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261123-WA0000.jpg"]'></div>
+        <div class="evidence-grid" data-cols="3" data-images='["https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261123-WA0005.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261123-WA0001.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261123-WA0002.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261123-WA0000.jpg","/assets/aistudio/IMG-20261206-WA0009_c8929b21.jpg"]' data-captions='["","","","","شاهد رقم (9): تعزيز السلوك الإيجابي (الحضور والالتزام) بالكلمات التشجيعية ومتابعة الواجبات وإعلان مسابقة سافي."]'></div>
         <div class="witness-actions edit-only"><button type="button" onclick="openWitnessModal(this)" title="إضافة صور/روابط">📎 إضافة صور / روابط باركود</button></div>
         <div class="signatures">
             <div class="signature-box"><div class="label">معلم/ة المادة</div><div class="name editable-area" contenteditable="true">أ/ أسماء ياسين الخيري</div><div class="line">التوقيع</div></div>
@@ -2965,11 +3020,127 @@
             <li class="editable-area editable-block" contenteditable="true">توثيق ونشر الممارسات التدريسية المتميزة بين منسوبات المدرسة</li>
         </ul>
         <div class="sub-heading orange editable-area" contenteditable="true">📸 الشواهد</div>
-        <div class="evidence-grid" data-cols="3">
-            <div class="evidence-box evidence-placeholder" onclick="openWitnessModal(this)"><div class="icon">📷</div><div class="label editable-area" contenteditable="true">صورة شاهد 1 (اضغط لإضافة صورة)</div></div>
-            <div class="evidence-box evidence-placeholder" onclick="openWitnessModal(this)"><div class="icon">📷</div><div class="label editable-area" contenteditable="true">صورة شاهد 2 (اضغط لإضافة صورة)</div></div>
-            <div class="evidence-box evidence-placeholder" onclick="openWitnessModal(this)"><div class="icon">📷</div><div class="label editable-area" contenteditable="true">صورة شاهد 3 (اضغط لإضافة صورة)</div></div>
+        <div class="evidence-grid" data-cols="1" data-images='["/assets/aistudio/IMG-20261206-WA0014_eb789969.jpg"]' data-captions='["شاهد رقم (1): توثيق التواصل مع أولياء الأمور لتسليم شهادات حضور الورشة والمشاركة في الأنشطة التوعوية."]'>
+            
+            
+            
         </div>
+        <div class="witness-actions edit-only"><button type="button" onclick="openWitnessModal(this)" title="إضافة صور/روابط">📎 إضافة صور / روابط باركود</button></div>
+        <div class="signatures">
+            <div class="signature-box"><div class="label">معلم/ة المادة</div><div class="name editable-area" contenteditable="true">أ/ أسماء ياسين الخيري</div><div class="line">التوقيع</div></div>
+            <div class="signature-box"><div class="label">مدير/ة المدرسة</div><div class="name editable-area" contenteditable="true">أ. البتول ال دويس</div><div class="line">التوقيع</div></div>
+        </div>
+    </div>
+
+    <!-- تقرير 28 -->
+    <div class="report fade-in">
+        <div class="report-title teal">
+            <div class="num">28</div>
+            <div class="editable-area" contenteditable="true">تقرير تفعيل اليوم العالمي للأشخاص ذوي الإعاقة</div>
+        </div>
+        <table class="info-table">
+            <tr><th>اسم البرنامج</th><td class="editable-area" contenteditable="true">تفعيل اليوم العالمي للأشخاص ذوي الإعاقة</td></tr>
+            <tr><th>الفئة المستهدفة</th><td class="editable-area" contenteditable="true">طالبات المدرسة وأولياء الأمور</td></tr>
+            <tr><th>مكان التنفيذ</th><td class="editable-area" contenteditable="true">البيئة المدرسية وقنوات التواصل المعتمدة</td></tr>
+            <tr><th>الهدف العام</th><td class="editable-area" contenteditable="true">تعزيز الوعي المجتمعي بحقوق الأشخاص ذوي الإعاقة وترسيخ قيم الدمج والاحترام والمشاركة التربوية</td></tr>
+            <tr><th>نسبة تحقق الهدف</th><td><span class="percentage-box">✅ <span class="value editable-area" contenteditable="true">100%</span></span></td></tr>
+        </table>
+        <div class="sub-heading teal editable-area" contenteditable="true">🎯 الأهـــــــــــداف</div>
+        <ul class="goals-list">
+            <li class="editable-area editable-block" contenteditable="true">نشر الثقافة التوعوية بقيمة الاحتواء والتمكين للأشخاص ذوي الإعاقة</li>
+            <li class="editable-area editable-block" contenteditable="true">إشراك الطالبات في أنشطة ومبادرات توعوية تعزز التعاطف والمسؤولية المجتمعية</li>
+            <li class="editable-area editable-block" contenteditable="true">إشراك أولياء الأمور في تسليم شهادات المشاركة والورش التوعوية</li>
+        </ul>
+        <div class="sub-heading teal editable-area" contenteditable="true">📝 ما تم تنفيذه</div>
+        <ul class="content-list">
+            <li class="editable-area editable-block" contenteditable="true">تنفيذ فقرات توعوية ومشاركات صفية للتعريف باليوم العالمي للأشخاص ذوي الإعاقة</li>
+            <li class="editable-area editable-block" contenteditable="true">توثيق مشاركة الطالبات وتسليم شهادات الورشة عبر قنوات التواصل مع الأسر</li>
+        </ul>
+        <div class="sub-heading teal editable-area" contenteditable="true">📸 الشواهد</div>
+        <div class="evidence-grid" data-cols="1" data-images='["/assets/aistudio/IMG-20261206-WA0014_eb789969.jpg"]' data-captions='["شاهد رقم (1): توثيق تفعيل اليوم العالمي للأشخاص ذوي الإعاقة، وإشراك الطالبات في الأنشطة التوعوية، والتواصل مع أولياء الأمور لتسليم شهادات الورشة."]'></div>
+        <div class="witness-actions edit-only"><button type="button" onclick="openWitnessModal(this)" title="إضافة صور/روابط">📎 إضافة صور / روابط باركود</button></div>
+        <div class="signatures">
+            <div class="signature-box"><div class="label">معلم/ة المادة</div><div class="name editable-area" contenteditable="true">أ/ أسماء ياسين الخيري</div><div class="line">التوقيع</div></div>
+            <div class="signature-box"><div class="label">مدير/ة المدرسة</div><div class="name editable-area" contenteditable="true">أ. البتول ال دويس</div><div class="line">التوقيع</div></div>
+        </div>
+    </div>
+
+    <!-- تقرير 29 -->
+    <div class="report fade-in">
+        <div class="report-title pink">
+            <div class="num">29</div>
+            <div class="editable-area" contenteditable="true">تقرير تفعيل استراتيجيتَي التعلم بالرسم والتعلم القائم على المشاريع</div>
+        </div>
+        <table class="info-table">
+            <tr><th>اسم الاستراتيجيات</th><td class="editable-area" contenteditable="true">التعلم بالرسم + التعلم القائم على المشاريع (Project-Based Learning)</td></tr>
+            <tr><th>المادة المستهدفة</th><td class="editable-area" contenteditable="true">الدراسات الاجتماعية والمواطنة</td></tr>
+            <tr><th>الفئة المستهدفة</th><td class="editable-area" contenteditable="true">طالبات المرحلة الابتدائية</td></tr>
+            <tr><th>الهدف العام</th><td class="editable-area" contenteditable="true">تنمية الإبداع البصري ومهارات البحث والتطبيق العملي لدى الطالبات عبر المشاريع والرسوم المفاهيمية</td></tr>
+            <tr><th>نسبة تحقق الهدف</th><td><span class="percentage-box">✅ <span class="value editable-area" contenteditable="true">100%</span></span></td></tr>
+        </table>
+        <div class="sub-heading pink editable-area" contenteditable="true">🎯 الأهـــــــــــداف</div>
+        <ul class="goals-list">
+            <li class="editable-area editable-block" contenteditable="true">تحويل المفاهيم المجردة إلى رسومات وخرائط بصرية ومشاريع تطبيقية ملموسة</li>
+            <li class="editable-area editable-block" contenteditable="true">تنمية مهارات العمل التعاوني والتفكير الإبداعي والعرض الشفهي أمام الزميلات</li>
+            <li class="editable-area editable-block" contenteditable="true">توثيق مخرجات التعلم القائم على المشاريع والتعلم بالرسم رقمياً عبر مقاطع الفيديو والروابط التفاعلية</li>
+        </ul>
+        <div class="sub-heading pink editable-area" contenteditable="true">📸 الشواهد وباركودات الفيديو</div>
+        <div class="evidence-grid" data-cols="2" data-links='[{"url":"https://drive.google.com/file/d/16MvKP6jaM-UuL4nlTbjJA2VeRrOpxxfV/view?usp=drivesdk","title":"شاهد التعلم القائم على المشاريع"},{"url":"https://drive.google.com/file/d/16MvKP6jaM-UuL4nlTbjJA2VeRrOpxxfV/view?usp=drivesdk","hideLabel":true,"mediaType":"video"}]'></div>
+        <div class="witness-actions edit-only"><button type="button" onclick="openWitnessModal(this)" title="إضافة صور/روابط">📎 إضافة صور / روابط باركود</button></div>
+        <div class="signatures">
+            <div class="signature-box"><div class="label">معلم/ة المادة</div><div class="name editable-area" contenteditable="true">أ/ أسماء ياسين الخيري</div><div class="line">التوقيع</div></div>
+            <div class="signature-box"><div class="label">مدير/ة المدرسة</div><div class="name editable-area" contenteditable="true">أ. البتول ال دويس</div><div class="line">التوقيع</div></div>
+        </div>
+    </div>
+
+    <!-- تقرير 30 -->
+    <div class="report fade-in">
+        <div class="report-title purple">
+            <div class="num">30</div>
+            <div class="editable-area" contenteditable="true">تقرير تحليل نتائج اختبار التحضيري (مادة الاجتماعيات — الفترة الثانية 1448هـ)</div>
+        </div>
+        <table class="info-table">
+            <tr><th>اسم التقرير</th><td class="editable-area" contenteditable="true">التقرير الإحصائي لتحليل نتائج اختبار التحضيري الإلكتروني (الفترة الثانية)</td></tr>
+            <tr><th>المادة الدراسية</th><td class="editable-area" contenteditable="true">الدراسات الاجتماعية</td></tr>
+            <tr><th>الصفوف المستهدفة</th><td class="editable-area" contenteditable="true">الصف الرابع (40 طالبة) • الصف الخامس (31 طالبة) • الصف السادس (37 طالبة)</td></tr>
+            <tr><th>ملخص نسب النجاح</th><td class="editable-area" contenteditable="true">الرابع: 92.50% (80% ممتاز) • الخامس: 93.55% (55% ممتاز) • السادس: 100.00% (76% ممتاز)</td></tr>
+            <tr><th>نسبة تحقق الهدف</th><td><span class="percentage-box">✅ <span class="value editable-area" contenteditable="true">100%</span></span></td></tr>
+        </table>
+        <div class="sub-heading purple editable-area" contenteditable="true">🎯 الأهـــــــــــداف</div>
+        <ul class="goals-list">
+            <li class="editable-area editable-block" contenteditable="true">تشخيص مستوى إتقان الطالبات للمهارات الأساسية في الدراسات الاجتماعية بدقة رقمية</li>
+            <li class="editable-area editable-block" contenteditable="true">تحديد الطالبات المتفوقات لتعزيزهن والطالبات المحتاجات للدعم لتوجيه الخطط العلاجية</li>
+            <li class="editable-area editable-block" contenteditable="true">استثمار الاختبارات الإلكترونية (التحضيري / فورمز) في استخراج التحليلات الفورية</li>
+        </ul>
+        <div class="sub-heading purple editable-area" contenteditable="true">📸 الشواهد الإحصائية وروابط الاختبارات</div>
+        <div class="evidence-grid" data-cols="3" data-images='["/assets/aistudio/Screenshot_20261208-145010-204_2e9b4dd8.png","/assets/aistudio/Screenshot_20261208-144941-315_5fe115a3.png","/assets/aistudio/Screenshot_20261208-144956-931_b3bfbbb2.png"]' data-captions='["تحليل نتائج اختبار التحضيري لمادة الاجتماعيات — الصف الرابع الابتدائي (الفترة الثانية 1448هـ): عدد الطالبات (40)، نسبة النجاح (92.50%)، ومستوى ممتاز (32 طالبة بنسبة 80%).","تحليل نتائج اختبار التحضيري لمادة الاجتماعيات — الصف الخامس الابتدائي (الفترة الثانية 1448هـ): عدد الطالبات (31)، نسبة النجاح (93.55%)، ومستوى ممتاز (17 طالبة بنسبة 55%).","تحليل نتائج اختبار التحضيري لمادة الاجتماعيات — الصف السادس الابتدائي (الفترة الثانية 1448هـ): عدد الطالبات (37)، نسبة النجاح (100.00%)، ومستوى ممتاز (28 طالبة بنسبة 76%)."]' data-links='[{"url":"https://k.tahdiri.com/forms/exam?c=XPSG8C75G5ZM","title":"نموذج اختبار تحضيري فورمز (1)"},{"url":"https://k.tahdiri.com/forms/exam?c=Q3U78X7DKUHR","title":"نموذج اختبار تحضيري فورمز (2)"}]'></div>
+        <div class="witness-actions edit-only"><button type="button" onclick="openWitnessModal(this)" title="إضافة صور/روابط">📎 إضافة صور / روابط باركود</button></div>
+        <div class="signatures">
+            <div class="signature-box"><div class="label">معلم/ة المادة</div><div class="name editable-area" contenteditable="true">أ/ أسماء ياسين الخيري</div><div class="line">التوقيع</div></div>
+            <div class="signature-box"><div class="label">مدير/ة المدرسة</div><div class="name editable-area" contenteditable="true">أ. البتول ال دويس</div><div class="line">التوقيع</div></div>
+        </div>
+    </div>
+
+    <!-- تقرير 31 -->
+    <div class="report fade-in">
+        <div class="report-title orange">
+            <div class="num">31</div>
+            <div class="editable-area" contenteditable="true">تقرير التواصل والشراكة مع الأسرة وأولياء الأمور (مبادرة الانضباط ووعي رقمي)</div>
+        </div>
+        <table class="info-table">
+            <tr><th>عنوان البرنامج</th><td class="editable-area" contenteditable="true">الشراكة الأسرية والتواصل التربوي عبر القنوات الرقمية</td></tr>
+            <tr><th>القنوات المستخدمة</th><td class="editable-area" contenteditable="true">منصة مدرستي • مجموعات والتواصل الفردي عبر الواتساب • شهادات التكريم الإلكترونية</td></tr>
+            <tr><th>أبرز المحاور</th><td class="editable-area" contenteditable="true">متابعة التحصيل الدراسي • الاستجابة الفورية لملاحظات الأسر • مشاركة خطط المراجعة • دعم الانضباط ووعي رقمي</td></tr>
+            <tr><th>نسبة تحقق الهدف</th><td><span class="percentage-box">✅ <span class="value editable-area" contenteditable="true">100%</span></span></td></tr>
+        </table>
+        <div class="sub-heading orange editable-area" contenteditable="true">🎯 الأهـــــــــــداف</div>
+        <ul class="goals-list">
+            <li class="editable-area editable-block" contenteditable="true">بناء جسر تواصل يومي فعّال بين المدرسة والأسرة لمتابعة أداء الطالبات وسلوكهن</li>
+            <li class="editable-area editable-block" contenteditable="true">الاستماع لملاحظات أولياء الأمور ومعالجتها الفورية (تحديث روابط الاختبارات وخطط المراجعة)</li>
+            <li class="editable-area editable-block" contenteditable="true">إشراك الأسر في الاحتفاء بتكريم المتفوقات وتعزيز الانضباط المدرسي والوعي الرقمي</li>
+        </ul>
+        <div class="sub-heading orange editable-area" contenteditable="true">📸 شواهد التواصل مع أولياء الأمور</div>
+        <div class="evidence-grid" data-cols="3" data-images='["/assets/aistudio/IMG-20261206-WA0014_eb789969.jpg","/assets/aistudio/IMG-20261206-WA0013_d1207550.jpg","/assets/aistudio/IMG-20261206-WA0007_338d1036.jpg","/assets/aistudio/IMG-20261206-WA0009_c8929b21.jpg","/assets/aistudio/IMG-20261206-WA0008_8c5475fe.jpg","/assets/aistudio/IMG-20261206-WA0011_1d2f76eb.jpg","/assets/aistudio/IMG-20261206-WA0010_cb96b365.jpg"]' data-captions='["شاهد رقم (1): التواصل مع أولياء الأمور لتسليم شهادات حضور الورشة والمشاركة في اليوم العالمي للأشخاص ذوي الإعاقة.","شاهد رقم (2): دعوة أولياء الأمور لحضور تكريم بناتهم المتفوقات في الرياضيات والعلوم (الصف الخامس) وتوثيق الشهادات.","شاهد رقم (3): تواصل معلمة الصف السادس مع أولياء الأمور عبر الواتساب لتكريم الحاصلات على الدرجة الكاملة (20/20)، وحث الأسر على متابعة الاختبارات وتقديم الأعذار.","شاهد رقم (9): متابعة أولياء الأمور لإرسال الواجبات، وإعلان مسابقة سافي والاختبار التحضيري، وتعزيز الالتزام.","شاهد رقم (4): التواصل الفردي مع أولياء أمور الطالبات اللاتي يحتجن متابعة عبر الواتساب وتوجيه الطالبات للاستعداد للاختبارات.","شاهد رقم (6): التفاعل الفوري مع ملاحظة ولي أمر الطالبة (رحمه) وتعديل رابط الاختبار التحضيري، وإشراك أولياء الأمور في خطة المراجعة (ص 64 – ص 94).","شاهد رقم (7): متابعة استفسارات أولياء الأمور حول رابط الاختبار الإلكتروني التحضيري وإرسال خطة مراجعة الوحدة الثانية."]'></div>
         <div class="witness-actions edit-only"><button type="button" onclick="openWitnessModal(this)" title="إضافة صور/روابط">📎 إضافة صور / روابط باركود</button></div>
         <div class="signatures">
             <div class="signature-box"><div class="label">معلم/ة المادة</div><div class="name editable-area" contenteditable="true">أ/ أسماء ياسين الخيري</div><div class="line">التوقيع</div></div>
@@ -2979,7 +3150,7 @@
 
     <!-- ==================== الاعتماد النهائي وقائمة التحقق ==================== -->
     <div class="footer-section">
-        <h2 class="editable-area" contenteditable="true">✅ قائمة التحقق والاعتماد النهائي (27 تقريراً)</h2>
+        <h2 class="editable-area" contenteditable="true">✅ قائمة التحقق والاعتماد النهائي (31 تقريراً)</h2>
         <p class="editable-area editable-block" contenteditable="true" style="background: #ffffff; padding: 18px 22px; border-radius: 10px; border-right: 5px solid var(--primary); margin-bottom: 22px; font-size: 1.05em; line-height: 1.85; box-shadow: 0 3px 10px rgba(0,0,0,0.05);">
             تم استيفاء ومراجعة كافة تقارير البرامج التربوية والأنشطة المدرسية والمبادرات والشواهد التوثيقية للعام الدراسي 1448هـ وفق الضوابط التنظيمية المعتمدة، والتأكد من اكتمال النماذج وتوثيقها وإرفاق شواهدها.
         </p>
@@ -3019,6 +3190,10 @@
                 <tr><td>25</td><td class="editable-area" contenteditable="true">تقرير تفعيل السلوك الإيجابي</td><td><input type="checkbox" checked="checked"></td></tr>
                 <tr><td>26</td><td class="editable-area" contenteditable="true">تقرير تصنيف الطلاب وفق أنماط التعلم</td><td><input type="checkbox" checked="checked"></td></tr>
                 <tr><td>27</td><td class="editable-area" contenteditable="true">تقرير تنفيذ ورشة عمل</td><td><input type="checkbox" checked="checked"></td></tr>
+                <tr><td>28</td><td class="editable-area" contenteditable="true">تقرير تفعيل اليوم العالمي للأشخاص ذوي الإعاقة</td><td><input type="checkbox" checked="checked"></td></tr>
+                <tr><td>29</td><td class="editable-area" contenteditable="true">تقرير تفعيل استراتيجيتَي التعلم بالرسم والتعلم القائم على المشاريع</td><td><input type="checkbox" checked="checked"></td></tr>
+                <tr><td>30</td><td class="editable-area" contenteditable="true">تقرير تحليل نتائج اختبار التحضيري (مادة الاجتماعيات — الفترة الثانية 1448هـ)</td><td><input type="checkbox" checked="checked"></td></tr>
+                <tr><td>31</td><td class="editable-area" contenteditable="true">تقرير التواصل والشراكة مع الأسرة وأولياء الأمور (مبادرة الانضباط ووعي رقمي)</td><td><input type="checkbox" checked="checked"></td></tr>
             </tbody>
         </table>
         <div class="signatures">
@@ -3075,7 +3250,7 @@
 
     <!-- ==================== الفهرس ==================== -->
     <div class="index-section">
-        <h2 class="editable-area" contenteditable="true">📋 الفهرس (جدول المحتويات — 27 تقريراً)</h2>
+        <h2 class="editable-area" contenteditable="true">📋 الفهرس (جدول المحتويات — 31 تقريراً)</h2>
         <div class="index-grid">
             <div class="index-item"><div class="index-number">1</div><div class="index-text editable-area" contenteditable="true">تقرير تنفيذ برنامج الأسبوع التمهيدي</div></div>
             <div class="index-item"><div class="index-number">2</div><div class="index-text editable-area" contenteditable="true">تقرير تنفيذ برنامج اليوم الوطني 95</div></div>
@@ -3104,6 +3279,10 @@
             <div class="index-item"><div class="index-number">25</div><div class="index-text editable-area" contenteditable="true">تقرير تفعيل السلوك الإيجابي</div></div>
             <div class="index-item"><div class="index-number">26</div><div class="index-text editable-area" contenteditable="true">تقرير تصنيف الطلاب وفق أنماط التعلم</div></div>
             <div class="index-item"><div class="index-number">27</div><div class="index-text editable-area" contenteditable="true">تقرير تنفيذ ورشة عمل</div></div>
+            <div class="index-item"><div class="index-number">28</div><div class="index-text editable-area" contenteditable="true">تقرير تفعيل اليوم العالمي للأشخاص ذوي الإعاقة</div></div>
+            <div class="index-item"><div class="index-number">29</div><div class="index-text editable-area" contenteditable="true">تقرير تفعيل استراتيجيتَي التعلم بالرسم والتعلم القائم على المشاريع</div></div>
+            <div class="index-item"><div class="index-number">30</div><div class="index-text editable-area" contenteditable="true">تقرير تحليل نتائج اختبار التحضيري (مادة الاجتماعيات — الفترة الثانية 1448هـ)</div></div>
+            <div class="index-item"><div class="index-number">31</div><div class="index-text editable-area" contenteditable="true">تقرير التواصل والشراكة مع الأسرة وأولياء الأمور (مبادرة الانضباط ووعي رقمي)</div></div>
         </div>
     </div>
 
@@ -3153,9 +3332,9 @@
             <li class="editable-area editable-block" contenteditable="true">توفير نشرات إرشادية لأولياء الأمور لدعم أبنائهم في هذه المرحلة.</li>
         </ul>
         <div class="sub-heading teal editable-area" contenteditable="true">📸 الشواهد وباركود التوثيق</div>
-        <div class="evidence-grid" data-cols="3" data-keep-placeholders="1" data-links='[{"url":"https://drive.google.com/file/d/1H8UO-gKcEuyAtYroOwqJUFlRAHoXMGAm/view?usp=drivesdk","title":"شواهد تهيئة البيئة التعليمية"}]'>
-            <div class="evidence-box evidence-placeholder" onclick="openWitnessModal(this)"><div class="icon">📷</div><div class="label editable-area" contenteditable="true">صورة شاهد 1 (اضغط لإضافة صورة)</div></div>
-            <div class="evidence-box evidence-placeholder" onclick="openWitnessModal(this)"><div class="icon">📷</div><div class="label editable-area" contenteditable="true">صورة شاهد 2 (اضغط لإضافة صورة)</div></div>
+        <div class="evidence-grid" data-cols="4" data-images='["/assets/aistudio/IMG-20261102-WA0052_57c3fd3d.jpg","/assets/aistudio/IMG-20261102-WA0044_077ae798.jpg","/assets/aistudio/IMG-20261102-WA0050_9f4b5200.jpg","/assets/aistudio/IMG-20261102-WA0034_1141e692.jpg","/assets/aistudio/IMG-20261102-WA0041_e7a0bd75.jpg","/assets/aistudio/IMG-20261102-WA0053_74947852.jpg","/assets/aistudio/IMG-20261102-WA0035_acde4d3f.jpg","/assets/aistudio/IMG-20261102-WA0017_9b9c11be.jpg","/assets/aistudio/IMG-20261102-WA0014_511aadfd.jpg","/assets/aistudio/IMG-20261102-WA0026_5bf140cf.jpg","/assets/aistudio/IMG-20261102-WA0012_c013b1e2.jpg","/assets/aistudio/IMG-20261102-WA0020_e95382bb.jpg"]' data-links='[{"url":"https://drive.google.com/file/d/1H8UO-gKcEuyAtYroOwqJUFlRAHoXMGAm/view?usp=drivesdk","title":"شواهد تهيئة البيئة التعليمية"},{"url":"https://drive.google.com/file/d/1hCzZZnEJ56Tlal1u21EVU1KgSlWkDRCx/view?usp=drivesdk","title":"شاهد الأسبوع التمهيدي"}]'>
+            
+            
         </div>
         <div class="witness-actions edit-only"><button type="button" onclick="openWitnessModal(this)" title="إضافة صور/روابط">📎 إضافة صور / روابط باركود</button></div>
         <div class="signatures">
@@ -3209,7 +3388,7 @@
             <li class="editable-area editable-block" contenteditable="true">الاستفادة من التقنية بشكل أوسع (تصميم فيديوهات – مسابقات رقمية)</li>
         </ul>
         <div class="sub-heading teal editable-area" contenteditable="true">📸 الشواهد</div>
-        <div class="evidence-grid" data-cols="3" data-images='["https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0010.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0016.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0018.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0026.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0027.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0032.jpg"]'></div>
+        <div class="evidence-grid" data-cols="4" data-images='["https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0010.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0016.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0018.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0026.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0027.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0032.jpg","/assets/aistudio/IMG-20261102-WA0032_73e8cb1e.jpg","/assets/aistudio/IMG-20261102-WA0037_0a5d93ab.jpg","/assets/aistudio/IMG-20261102-WA0045_c509e36a.jpg","/assets/aistudio/IMG-20261102-WA0031_07f2e4a1.jpg","/assets/aistudio/IMG-20261102-WA0013_3539e16a.jpg","/assets/aistudio/IMG-20261102-WA0040_3fb0b0dd.jpg","/assets/aistudio/IMG-20261102-WA0028_eb4e5c02.jpg","/assets/aistudio/IMG-20261102-WA0018_ce43b9e9.jpg","/assets/aistudio/IMG-20261102-WA0025_fac8bd66.jpg","/assets/aistudio/IMG-20261102-WA0022_c5280432.jpg","/assets/aistudio/IMG-20261102-WA0011_65319a61.jpg","/assets/aistudio/IMG-20261102-WA0006_3f0c49da.jpg","/assets/aistudio/IMG-20261102-WA0010_ee6f90ce.jpg","/assets/aistudio/IMG-20261102-WA0046_500ee5a0.jpg"]'></div>
         <div class="witness-actions edit-only"><button type="button" onclick="openWitnessModal(this)" title="إضافة صور/روابط">📎 إضافة صور / روابط باركود</button></div>
         <div class="signatures">
             <div class="signature-box"><div class="label">معلم/ة المادة</div><div class="name editable-area" contenteditable="true">أ/ أسماء ياسين الخيري</div><div class="line">التوقيع</div></div>
@@ -3256,9 +3435,9 @@
             <li class="editable-area editable-block" contenteditable="true">توثيق رسائل الشكر والأعمال الطلابية في ملفات الإنجاز</li>
         </ul>
         <div class="sub-heading teal editable-area" contenteditable="true">📸 الشواهد ورسالة الشكر</div>
-        <div class="evidence-grid" data-cols="3" data-keep-placeholders="1">
-            <div class="evidence-box evidence-placeholder" onclick="openWitnessModal(this)"><div class="icon">📷</div><div class="label editable-area" contenteditable="true">صورة شاهد 1 (اضغط لإضافة صورة)</div></div>
-            <div class="evidence-box evidence-placeholder" onclick="openWitnessModal(this)"><div class="icon">📷</div><div class="label editable-area" contenteditable="true">صورة شاهد 2 (اضغط لإضافة صورة)</div></div>
+        <div class="evidence-grid" data-cols="3" data-links='[{"url":"https://drive.google.com/file/d/1FOQSZTERnYH_YdJv2TkNmfIzOSaoL-2T/view?usp=drivesdk","hideLabel":true,"mediaType":"video"},{"url":"https://drive.google.com/file/d/1Jt83EhhQo1walbLzfTv6L8X3ENBoRkWl/view?usp=drivesdk","hideLabel":true,"mediaType":"video"}]'>
+            
+            
             <div class="evidence-box evidence-static-card">
                 <div class="icon">💌</div>
                 <div class="card-title editable-area" contenteditable="true">رسالة شكر</div>
@@ -3359,7 +3538,7 @@
             <li class="editable-area editable-block" contenteditable="true">توظيف الألوان المتناسقة في الخرائط الذهنية وأوراق العمل الإثرائية</li>
         </ul>
         <div class="sub-heading editable-area" contenteditable="true">📸 الشواهد وباركود التوثيق</div>
-        <div class="evidence-grid" data-cols="3" data-images='["https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261112-WA0001.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261112-WA0002.jpg"]' data-links='[{"url":"https://drive.google.com/file/d/1XMJzbdVL71c4CzqX0PtuUrkPsSatdjUz/view?usp=drivesdk","title":"شواهد استراتيجيات التعلم النشط والتقويم البديل"}]'></div>
+        <div class="evidence-grid" data-cols="2" data-images='["https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261112-WA0001.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261112-WA0002.jpg"]' data-links='[{"url":"https://drive.google.com/file/d/1XMJzbdVL71c4CzqX0PtuUrkPsSatdjUz/view?usp=drivesdk","title":"شواهد استراتيجيات التعلم النشط والتقويم البديل"},{"url":"https://drive.google.com/file/d/1SnmRY2prgcdL-JP0PgpM824N57AqBrZF/view?usp=drivesdk","hideLabel":true,"mediaType":"video"}]'></div>
         <div class="witness-actions edit-only"><button type="button" onclick="openWitnessModal(this)" title="إضافة صور/روابط">📎 إضافة صور / روابط باركود</button></div>
         <div class="signatures">
             <div class="signature-box"><div class="label">معلم/ة المادة</div><div class="name editable-area" contenteditable="true">أ/ أسماء ياسين الخيري</div><div class="line">التوقيع</div></div>
@@ -3630,7 +3809,7 @@
             <li class="editable-area editable-block" contenteditable="true">توثيق أعمال الطالبات الإبداعية في أركان المدرسة وملفات الشواهد</li>
         </ul>
         <div class="sub-heading pink editable-area" contenteditable="true">📸 الشواهد</div>
-        <div class="evidence-grid" data-cols="2" data-images='["https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261123-WA0005.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261123-WA0001.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261123-WA0002.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261123-WA0000.jpg"]'></div>
+        <div class="evidence-grid" data-cols="2" data-images='["https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261123-WA0005.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261123-WA0001.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261123-WA0002.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261123-WA0000.jpg"]' data-links='[{"url":"https://drive.google.com/file/d/1Sp-62re-cx8NI7y3dhUW4fs923baGDDZ/view?usp=drivesdk","hideLabel":true,"mediaType":"video"}]'></div>
         <div class="witness-actions edit-only"><button type="button" onclick="openWitnessModal(this)" title="إضافة صور/روابط">📎 إضافة صور / روابط باركود</button></div>
         <div class="signatures">
             <div class="signature-box"><div class="label">معلم/ة المادة</div><div class="name editable-area" contenteditable="true">أ/ أسماء ياسين الخيري</div><div class="line">التوقيع</div></div>
@@ -3987,8 +4166,8 @@
         </ul>
 
         <div class="sub-heading purple editable-area" contenteditable="true">📸 الشواهد (باركود الرابط)</div>
-        <div class="evidence-grid" data-cols="3" data-keep-placeholders="1">
-            <div class="evidence-box evidence-placeholder" onclick="openWitnessModal(this)"><div class="icon">📱</div><div class="label editable-area" contenteditable="true">باركود شواهد الخطة الأسبوعية — اضغط لإضافة رابط Google Drive أو صورة</div></div>
+        <div class="evidence-grid" data-cols="3" data-images='["/assets/aistudio/IMG-20261206-WA0011_1d2f76eb.jpg","/assets/aistudio/IMG-20261206-WA0010_cb96b365.jpg"]' data-captions='["شاهد رقم (6): مشاركة الخطة الأسبوعية لمراجعة الوحدة الثانية (من ص 64 إلى ص 94) وإرسال رابط الاختبار التحضيري الإلكتروني عبر الواتساب.","شاهد رقم (7): متابعة تنفيذ الخطة الأسبوعية للمراجعة وإرسال الروابط الإلكترونية للاختبارات وإشراك أولياء الأمور."]' data-links='[{"url":"https://drive.google.com/file/d/1VS9RIaNK3aDpa9OSm4ujK5Ucg_xrLMb5/view?usp=drivesdk","hideLabel":true,"mediaType":"video"},{"url":"https://docs.google.com/presentation/d/1J6RL6EC7cL3nd6XkrhZcmE_-5r0mvWck/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"تحضير درس إلكتروني - مدرستي (1)"},{"url":"https://docs.google.com/presentation/d/1IHOfEw-GmV5fszZ4C9UdcyGMaiOhwxPG/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"تحضير درس إلكتروني - مدرستي (2)"},{"url":"https://docs.google.com/presentation/d/1aZFYA91iR0NtLagjrH6Bbvh-A8SW1qRT/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"تحضير درس إلكتروني - مدرستي (3)"},{"url":"https://docs.google.com/presentation/d/1wXcEF1c-yc7R0mqLQsrZ2hSkvSjhwpBe/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"تحضير درس إلكتروني - مدرستي (4)"},{"url":"https://docs.google.com/presentation/d/1B3qsK4laaEgFJgLzRtNnJBpMBLbEF9En/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"تحضير درس إلكتروني - مدرستي (5)"},{"url":"https://docs.google.com/presentation/d/1l6FNnO0XLG1gSBtiu4BFAjI1nidsZv2m/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"تحضير درس إلكتروني - مدرستي (6)"}]'>
+            
         </div>
         <div class="witness-actions edit-only"><button type="button" onclick="openWitnessModal(this)" title="إضافة صور/روابط">📎 إضافة صور / روابط باركود</button></div>
 
@@ -4049,8 +4228,8 @@
             <li class="editable-area editable-block" contenteditable="true">التأكد من توافق المحتوى المولد مع القيم الإسلامية والمناهج الرسمية</li>
         </ul>
         <div class="sub-heading pink editable-area" contenteditable="true">📸 الشواهد</div>
-        <div class="evidence-grid" data-cols="3" data-keep-placeholders="1" data-images='["https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0007.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0019.jpg"]'>
-            <div class="evidence-box evidence-placeholder" onclick="openWitnessModal(this)"><div class="icon">📷</div><div class="label editable-area" contenteditable="true">إضافة شاهد إضافي (اضغط لرفع الصورة)</div></div>
+        <div class="evidence-grid" data-cols="3" data-images='["https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0007.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0019.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261111-WA0024.jpg"]' data-links='[{"url":"https://drive.google.com/file/d/1XbGar4YZRKVWzVZLJyoqa6o9jYSjN1Yo/view?usp=drivesdk","hideLabel":true,"mediaType":"video"}]'>
+            
         </div>
         <div class="witness-actions edit-only"><button type="button" onclick="openWitnessModal(this)" title="إضافة صور/روابط">📎 إضافة صور / روابط باركود</button></div>
         <div class="signatures">
@@ -4126,7 +4305,7 @@
             <li class="editable-area editable-block" contenteditable="true">مواصلة التوثيق الورقي والرقمي المنتظم لسجلات تسديد حصص الانتظار وإرفاق شواهدها أولاً بأول</li>
         </ul>
         <div class="sub-heading orange editable-area" contenteditable="true">📸 الشواهد (سجلات تسديد حصص الانتظار المعتمدة)</div>
-        <div class="evidence-grid" data-cols="2" data-images='["/assets/aistudio/IMG-20261102-WA0038_d979d12d.jpg","/assets/aistudio/IMG-20261102-WA0030_654f2211.jpg","/assets/aistudio/IMG-20261102-WA0029_2515ae45.jpg","/assets/aistudio/IMG-20261102-WA0024_5f1f3720.jpg"]'></div>
+        <div class="evidence-grid" data-cols="3" data-images='["/assets/aistudio/IMG-20261102-WA0038_d979d12d.jpg","/assets/aistudio/IMG-20261102-WA0030_654f2211.jpg","/assets/aistudio/IMG-20261102-WA0029_2515ae45.jpg","/assets/aistudio/IMG-20261102-WA0024_5f1f3720.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0010.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0016.jpg"]'></div>
         <div class="witness-actions edit-only"><button type="button" onclick="openWitnessModal(this)" title="إضافة صور/روابط">📎 إضافة صور / روابط باركود</button></div>
         <div class="signatures">
             <div class="signature-box"><div class="label">معلم/ة المادة</div><div class="name editable-area" contenteditable="true">أ/ أسماء ياسين الخيري</div><div class="line">التوقيع</div></div>
@@ -4230,7 +4409,7 @@
             <li class="editable-area editable-block" contenteditable="true">التأكد من توافق المحتوى الرقمي مع القيم الإسلامية والمناهج الرسمية</li>
         </ul>
         <div class="sub-heading orange editable-area" contenteditable="true">📸 الشواهد (البيئة الفصلية وتوظيف التقنية)</div>
-        <div class="evidence-grid" data-cols="3" data-images='["https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0047.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0049.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0055.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0060.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261108-WA0006.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261108-WA0011.jpg"]'></div>
+        <div class="evidence-grid" data-cols="3" data-images='["https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0047.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0049.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0055.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0060.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261108-WA0006.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261108-WA0011.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0007.jpg","/assets/aistudio/IMG-20261206-WA0011_1d2f76eb.jpg","/assets/aistudio/IMG-20261206-WA0010_cb96b365.jpg"]' data-captions='["","","","","","","","شاهد رقم (6): توثيق التواصل مع أولياء الأمور وإرسال رابط الاختبار التحضيري الإلكتروني (فورمز).","شاهد رقم (7): توثيق استخدام التقنية في إرسال الروابط الإلكترونية للاختبارات عبر الواتساب."]' data-links='[{"url":"https://drive.google.com/file/d/1XbGar4YZRKVWzVZLJyoqa6o9jYSjN1Yo/view?usp=drivesdk","hideLabel":true,"mediaType":"video"},{"url":"https://k.tahdiri.com/forms/exam?c=XPSG8C75G5ZM","title":"نموذج اختبار تحضيري فورمز (1)"},{"url":"https://k.tahdiri.com/forms/exam?c=Q3U78X7DKUHR","title":"نموذج اختبار تحضيري فورمز (2)"},{"url":"https://docs.google.com/presentation/d/1VSU1NNNZhi-RZ3wC5pEBfSABHFFPKQ6l/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"عرض درس تفاعلي (1)"},{"url":"https://docs.google.com/presentation/d/1Q9-AoCIragV-UwhVR1Yw-kMohA767d2e/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"عرض درس تفاعلي (2)"},{"url":"https://docs.google.com/presentation/d/1nt09_P4Ny9VP0yC2dsPeQrCo40Y7MAGw/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"عرض درس تفاعلي (3)"},{"url":"https://docs.google.com/presentation/d/1AuSZvLgK6rzmyIiz1MhRakSTJLUsyrKg/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"عرض درس تفاعلي (4)"},{"url":"https://docs.google.com/presentation/d/1fUnpuCSbtwSnmDZKncSFssmhCh0AHxqx/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"عرض درس تفاعلي (5)"},{"url":"https://docs.google.com/presentation/d/1cljTfRLDamYr8ZD-XLMaiyNli0Y3ev6e/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"عرض درس تفاعلي (6)"}]'></div>
         <div class="witness-actions edit-only"><button type="button" onclick="openWitnessModal(this)" title="إضافة صور/روابط">📎 إضافة صور / روابط باركود</button></div>
         <div class="signatures">
             <div class="signature-box"><div class="label">معلم/ة المادة</div><div class="name editable-area" contenteditable="true">أ/ أسماء ياسين الخيري</div><div class="line">التوقيع</div></div>
@@ -4291,6 +4470,9 @@
             <li class="editable-area editable-block" contenteditable="true">تنفيذ حملات تحفيزية دورية لتكريم الطلاب الملتزمين</li>
             <li class="editable-area editable-block" contenteditable="true">تعزيز دور المجالس الطلابية في نشر الوعي السلوكي بشكل مستمر</li>
         </ul>
+        <div class="sub-heading orange editable-area" contenteditable="true">📸 الشواهد التوثيقية</div>
+        <div class="evidence-grid" data-cols="2" data-images='["/assets/aistudio/IMG-20261206-WA0007_338d1036.jpg","/assets/aistudio/IMG-20261206-WA0009_c8929b21.jpg"]' data-captions='["شاهد: متابعة غياب الطالبات وتقديم الأعذار وحث الأسر على الالتزام بحضور الاختبارات عبر الواتساب.","شاهد رقم (9): تعزيز السلوك الإيجابي (الحضور والالتزام) ومتابعة الواجبات ومسابقة سافي."]'></div>
+        <div class="witness-actions edit-only"><button type="button" onclick="openWitnessModal(this)" title="إضافة صور/روابط">📎 إضافة صور / روابط باركود</button></div>
         <div class="signatures">
             <div class="signature-box"><div class="label">معلم/ة المادة</div><div class="name editable-area" contenteditable="true">أ/ أسماء ياسين الخيري</div><div class="line">التوقيع</div></div>
             <div class="signature-box"><div class="label">مدير/ة المدرسة</div><div class="name editable-area" contenteditable="true">أ. البتول ال دويس</div><div class="line">التوقيع</div></div>
@@ -4307,45 +4489,48 @@
             <div class="editable-area" contenteditable="true">تقرير تبادل الزيارات</div>
         </div>
         <table class="info-table">
-            <tr><th>اسم المعلم الزائر</th><td class="editable-area" contenteditable="true"></td></tr>
-            <tr><th>اسم المعلم المزار</th><td class="editable-area" contenteditable="true"></td></tr>
-            <tr><th>اليوم والتاريخ</th><td class="editable-area" contenteditable="true"></td></tr>
-            <tr><th>الصف والفصل</th><td class="editable-area" contenteditable="true"></td></tr>
-            <tr><th>الفصل الدراسي</th><td class="editable-area" contenteditable="true"></td></tr>
-            <tr><th>المادة</th><td class="editable-area" contenteditable="true"></td></tr>
-            <tr><th>عنوان الدرس</th><td class="editable-area" contenteditable="true"></td></tr>
+            <tr><th>اسم المعلم الزائر</th><td class="editable-area" contenteditable="true">أ/ أسماء ياسين الخيري</td></tr>
+            <tr><th>اسم المعلم المزار</th><td class="editable-area" contenteditable="true">زميلة التخصص (درس تطبيقي — مدرسة آمنة بنت عفان)</td></tr>
+            <tr><th>اليوم والتاريخ</th><td class="editable-area" contenteditable="true">الخميس ١ / ٧ / ١٤٤٨هـ (أسبوع تبادل الزيارات الصفية)</td></tr>
+            <tr><th>الصف والفصل</th><td class="editable-area" contenteditable="true">الصف السادس الابتدائي</td></tr>
+            <tr><th>الفصل الدراسي</th><td class="editable-area" contenteditable="true">الفصل الدراسي الثاني ١٤٤٨هـ</td></tr>
+            <tr><th>المادة</th><td class="editable-area" contenteditable="true">الدراسات الإسلامية (الحديث والسيرة)</td></tr>
+            <tr><th>عنوان الدرس</th><td class="editable-area" contenteditable="true">إحسان النبي ﷺ إلى الحيوان (عبر منصة Microsoft Teams)</td></tr>
         </table>
         <div class="sub-heading purple editable-area" contenteditable="true">📋 عناصر التقييم</div>
         <table class="eval-table">
             <thead><tr><th>عنصر التقييم</th><th>متحقق</th><th>متحقق جزئياً</th><th>غير متحقق</th></tr></thead>
             <tbody>
-                <tr><td class="editable-area" contenteditable="true">الأهداف واضحة ومحددة ومعلنة</td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td></tr>
-                <tr><td class="editable-area" contenteditable="true">المحتوى مناسب للمرحلة ومرتبط بخبرات الطلاب</td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td></tr>
-                <tr><td class="editable-area" contenteditable="true">تنوع الاستراتيجيات المستخدمة</td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td></tr>
-                <tr><td class="editable-area" contenteditable="true">إشراك جميع الطلاب وتوزيع الفرص</td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td></tr>
-                <tr><td class="editable-area" contenteditable="true">الانضباط الصفي والتحفيز الإيجابي</td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td></tr>
-                <tr><td class="editable-area" contenteditable="true">استخدام الوسائل التعليمية بفعالية</td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td></tr>
-                <tr><td class="editable-area" contenteditable="true">وجود تقويم قبلي / بنائي / ختامي</td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td></tr>
-                <tr><td class="editable-area" contenteditable="true">توظيف نتائج التقويم الفوري خلال الدرس</td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td></tr>
-                <tr><td class="editable-area" contenteditable="true">تقبل المعلم لمشاركات الطلاب</td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td></tr>
-                <tr><td class="editable-area" contenteditable="true">وضوح أثر التعلم على الطلاب</td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td></tr>
+                <tr><td class="editable-area" contenteditable="true">الأهداف واضحة ومحددة ومعلنة</td><td class="check-cell"><input type="checkbox" checked="checked"></td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td></tr>
+                <tr><td class="editable-area" contenteditable="true">المحتوى مناسب للمرحلة ومرتبط بخبرات الطلاب</td><td class="check-cell"><input type="checkbox" checked="checked"></td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td></tr>
+                <tr><td class="editable-area" contenteditable="true">تنوع الاستراتيجيات المستخدمة</td><td class="check-cell"><input type="checkbox" checked="checked"></td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td></tr>
+                <tr><td class="editable-area" contenteditable="true">إشراك جميع الطلاب وتوزيع الفرص</td><td class="check-cell"><input type="checkbox" checked="checked"></td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td></tr>
+                <tr><td class="editable-area" contenteditable="true">الانضباط الصفي والتحفيز الإيجابي</td><td class="check-cell"><input type="checkbox" checked="checked"></td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td></tr>
+                <tr><td class="editable-area" contenteditable="true">استخدام الوسائل التعليمية بفعالية</td><td class="check-cell"><input type="checkbox" checked="checked"></td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td></tr>
+                <tr><td class="editable-area" contenteditable="true">وجود تقويم قبلي / بنائي / ختامي</td><td class="check-cell"><input type="checkbox" checked="checked"></td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td></tr>
+                <tr><td class="editable-area" contenteditable="true">توظيف نتائج التقويم الفوري خلال الدرس</td><td class="check-cell"><input type="checkbox" checked="checked"></td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td></tr>
+                <tr><td class="editable-area" contenteditable="true">تقبل المعلم لمشاركات الطلاب</td><td class="check-cell"><input type="checkbox" checked="checked"></td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td></tr>
+                <tr><td class="editable-area" contenteditable="true">وضوح أثر التعلم على الطلاب</td><td class="check-cell"><input type="checkbox" checked="checked"></td><td class="check-cell"><input type="checkbox"></td><td class="check-cell"><input type="checkbox"></td></tr>
             </tbody>
         </table>
         <div class="sub-heading green editable-area" contenteditable="true">🌟 نقاط تميز أداء المعلم</div>
         <ul class="pros-list">
-            <li class="editable-area editable-block" contenteditable="true"></li>
-            <li class="editable-area editable-block" contenteditable="true"></li>
-            <li class="editable-area editable-block" contenteditable="true"></li>
+            <li class="editable-area editable-block" contenteditable="true">تنوع استراتيجيات التعلم النشط أثناء الحصة (فكري • زاوجي • شاركي، أعواد المثلجات، إشارات المرور)</li>
+            <li class="editable-area editable-block" contenteditable="true">تفاعل الطالبات الملحوظ عبر منصة Microsoft Teams برفع الأيدي والمشاركة الصوتية</li>
+            <li class="editable-area editable-block" contenteditable="true">جودة العرض التفاعلي والتمهيد الجذاب لقصة الدرس وربط القيم الإسلامية بالسلوك</li>
         </ul>
         <div class="sub-heading orange editable-area" contenteditable="true">💡 التوصيات</div>
         <ul class="cons-list">
-            <li class="editable-area editable-block" contenteditable="true"></li>
-            <li class="editable-area editable-block" contenteditable="true"></li>
-            <li class="editable-area editable-block" contenteditable="true"></li>
+            <li class="editable-area editable-block" contenteditable="true">الاستمرار في توظيف العروض التفاعلية واستراتيجيات الحوار في الدروس الافتراضية والحضورية</li>
+            <li class="editable-area editable-block" contenteditable="true">نقل ونشر هذه الاستراتيجيات التطبيقية المميزة وتبادلها بين معلمات التخصص</li>
+            <li class="editable-area editable-block" contenteditable="true">مواصلة تعزيز مشاركة الطالبات باستخدام أدوات التقويم الفوري داخل المنصة</li>
         </ul>
+        <div class="sub-heading purple editable-area" contenteditable="true">📸 الشواهد التوثيقية (لقطات الدرس التطبيقي عبر منصة تيمز)</div>
+        <div class="evidence-grid" data-cols="3" data-images='["/assets/aistudio/screen_crop_4.jpg","/assets/aistudio/screen_crop_6.jpg","/assets/aistudio/screen_crop_5.jpg","/assets/aistudio/screen_crop_1.jpg","/assets/aistudio/screen_crop_2.jpg","/assets/aistudio/screen_crop_3.jpg"]' data-captions='["شاهد توثيقي: حضوري لدرس تطبيقي لزميلة (درس الحديث والسيرة: إحسان النبي ﷺ إلى الحيوان) عبر منصة تيمز، ضمن أسبوع تبادل الزيارات الصفية، وتوثيق تفاعل الطالبات.","تطبيق استراتيجية (فكري • زاوجي • شاركي) في عرض الدرس التطبيقي «حكاية مريم والقطة».","تطبيق استراتيجية (أعواد المثلجات) في عرض معاني المفردات والتفاعل مع الطالبات.","تطبيق استراتيجية (إشارات المرور — صح أم خطأ) وتوثيق مشاركة الطالبات عبر منصة تيمز.","شاهد توثيقي: متابعة تفاعل الطالبات ورفع الأيدي للمشاركة في الدرس التطبيقي عبر منصة تيمز.","شاهد توثيقي: التمهيد التفاعلي وإثارة دافعية الطالبات في مقدمة الدرس عبر منصة تيمز."]'></div>
+        <div class="witness-actions edit-only"><button type="button" onclick="openWitnessModal(this)" title="إضافة صور/روابط">📎 إضافة صور / روابط باركود</button></div>
         <div class="signatures three">
             <div class="signature-box"><div class="label">اسم المعلم/ة المزار</div><div class="name editable-area" contenteditable="true">أ/ أسماء ياسين الخيري</div><div class="line">التوقيع</div></div>
-            <div class="signature-box"><div class="label">اسم المعلم/ة الزائر</div><div class="name editable-area" contenteditable="true"></div><div class="line">التوقيع</div></div>
+            <div class="signature-box"><div class="label">اسم المعلم/ة الزائر</div><div class="name editable-area" contenteditable="true">أ/ أسماء ياسين الخيري</div><div class="line">التوقيع</div></div>
             <div class="signature-box"><div class="label">مدير/ة المدرسة</div><div class="name editable-area" contenteditable="true">أ. البتول ال دويس</div><div class="line">التوقيع</div></div>
         </div>
     </div>
@@ -4388,10 +4573,10 @@
             <li class="editable-area editable-block" contenteditable="true">توثيق نتائج المتابعة وقياس مدى التحسن بشكل دوري</li>
         </ul>
         <div class="sub-heading purple editable-area" contenteditable="true">📸 الشواهد</div>
-        <div class="evidence-grid" data-cols="3">
-            <div class="evidence-box evidence-placeholder" onclick="openWitnessModal(this)"><div class="icon">📷</div><div class="label editable-area" contenteditable="true">صورة شاهد 1 (اضغط لإضافة صورة)</div></div>
-            <div class="evidence-box evidence-placeholder" onclick="openWitnessModal(this)"><div class="icon">📷</div><div class="label editable-area" contenteditable="true">صورة شاهد 2 (اضغط لإضافة صورة)</div></div>
-            <div class="evidence-box evidence-placeholder" onclick="openWitnessModal(this)"><div class="icon">📷</div><div class="label editable-area" contenteditable="true">صورة شاهد 3 (اضغط لإضافة صورة)</div></div>
+        <div class="evidence-grid" data-cols="3" data-images='["/assets/aistudio/IMG-20261206-WA0008_8c5475fe.jpg","/assets/aistudio/IMG-20261206-WA0011_1d2f76eb.jpg","/assets/aistudio/IMG-20261206-WA0010_cb96b365.jpg"]' data-captions='["شاهد رقم (4): توثيق متابعة البرامج العلاجية والخطة العلاجية، والتواصل الفردي مع أولياء أمور الطالبات، وتوجيههن للاستعداد للاختبارات.","شاهد رقم (6): توثيق معالجة الاختبار التحضيري الإلكتروني وإرساله لأولياء الأمور ضمن خطة مراجعة الوحدة الثانية.","شاهد رقم (7): متابعة إرسال الروابط الإلكترونية وخطة المراجعة الأسبوعية لتعزيز المهارات المفقودة."]'>
+            
+            
+            
         </div>
         <div class="witness-actions edit-only"><button type="button" onclick="openWitnessModal(this)" title="إضافة صور/روابط">📎 إضافة صور / روابط باركود</button></div>
         <div class="signatures">
@@ -4438,10 +4623,10 @@
             <li class="editable-area editable-block" contenteditable="true">توثيق المخرجات والإنجازات ضمن ملفات تميز الطالبات</li>
         </ul>
         <div class="sub-heading purple editable-area" contenteditable="true">📸 الشواهد</div>
-        <div class="evidence-grid" data-cols="3">
-            <div class="evidence-box evidence-placeholder" onclick="openWitnessModal(this)"><div class="icon">📷</div><div class="label editable-area" contenteditable="true">صورة شاهد 1 (اضغط لإضافة صورة)</div></div>
-            <div class="evidence-box evidence-placeholder" onclick="openWitnessModal(this)"><div class="icon">📷</div><div class="label editable-area" contenteditable="true">صورة شاهد 2 (اضغط لإضافة صورة)</div></div>
-            <div class="evidence-box evidence-placeholder" onclick="openWitnessModal(this)"><div class="icon">📷</div><div class="label editable-area" contenteditable="true">صورة شاهد 3 (اضغط لإضافة صورة)</div></div>
+        <div class="evidence-grid" data-cols="3" data-images='["/assets/aistudio/IMG-20261206-WA0006_5ff6c371.jpg","/assets/aistudio/IMG-20261206-WA0013_d1207550.jpg","/assets/aistudio/IMG-20261206-WA0012_85fa4178.jpg"]' data-captions='["شاهد رقم (8): توثيق الخطة والأنشطة الإثرائية للمتفوقات، وتكريم الطالبة المتميزة (ملك علي)، وإعلان مسابقة بيبراس موهبة 2026م / 1448هـ.","شاهد رقم (2): توثيق تكريم الطالبات المتفوقات في الرياضيات والعلوم (الصف الخامس) ودعوة أولياء الأمور لحضور التكريم.","شاهد رقم (5): توثيق تكريم الطالبات المتميزات في مادة الدراسات الاجتماعية (وئام وربي) بالمركز الأول والمشاركة الفاعلة."]'>
+            
+            
+            
         </div>
         <div class="witness-actions edit-only"><button type="button" onclick="openWitnessModal(this)" title="إضافة صور/روابط">📎 إضافة صور / روابط باركود</button></div>
         <div class="signatures">
@@ -4496,10 +4681,10 @@
             <li class="editable-area editable-block" contenteditable="true">عمل اختبارات وأوراق عمل بشكل مستمر لمتابعة مدى تقدم الطلاب</li>
         </ul>
         <div class="sub-heading purple editable-area" contenteditable="true">📸 الشواهد</div>
-        <div class="evidence-grid" data-cols="3">
-            <div class="evidence-box evidence-placeholder" onclick="openWitnessModal(this)"><div class="icon">📷</div><div class="label editable-area" contenteditable="true">صورة شاهد 1 (اضغط لإضافة صورة)</div></div>
-            <div class="evidence-box evidence-placeholder" onclick="openWitnessModal(this)"><div class="icon">📷</div><div class="label editable-area" contenteditable="true">صورة شاهد 2 (اضغط لإضافة صورة)</div></div>
-            <div class="evidence-box evidence-placeholder" onclick="openWitnessModal(this)"><div class="icon">📷</div><div class="label editable-area" contenteditable="true">صورة شاهد 3 (اضغط لإضافة صورة)</div></div>
+        <div class="evidence-grid" data-cols="2" data-images='["/assets/aistudio/Screenshot_20261208-145010-204_2e9b4dd8.png","/assets/aistudio/Screenshot_20261208-144941-315_5fe115a3.png","/assets/aistudio/Screenshot_20261208-144956-931_b3bfbbb2.png","/assets/aistudio/IMG-20261206-WA0012_85fa4178.jpg"]' data-captions='["تحليل نتائج اختبار التحضيري (الاجتماعيات — الصف الرابع، الفترة الثانية 1448هـ): عدد الطالبات (40)، نسبة النجاح (92.50%)، ومستوى ممتاز (32 طالبة بنسبة 80%).","تحليل نتائج اختبار التحضيري (الاجتماعيات — الصف الخامس، الفترة الثانية 1448هـ): عدد الطالبات (31)، نسبة النجاح (93.55%)، ومستوى ممتاز (17 طالبة بنسبة 55%).","تحليل نتائج اختبار التحضيري (الاجتماعيات — الصف السادس، الفترة الثانية 1448هـ): عدد الطالبات (37)، نسبة النجاح (100.00%)، ومستوى ممتاز (28 طالبة بنسبة 76%).","شاهد رقم (5): تكريم الطالبات المتميزات في الدراسات الاجتماعية (وئام وربي) ضمن برنامج تحسين نتائج المتعلمين."]'>
+            
+            
+            
         </div>
         <div class="witness-actions edit-only"><button type="button" onclick="openWitnessModal(this)" title="إضافة صور/روابط">📎 إضافة صور / روابط باركود</button></div>
         <div class="signatures">
@@ -4549,7 +4734,7 @@
             <li class="editable-area editable-block" contenteditable="true">ربط برامج التكريم بخطط تحسين نواتج التعلم لزيادة الأثر الإيجابي على التحصيل الدراسي والسلوك التعليمي</li>
         </ul>
         <div class="sub-heading purple editable-area" contenteditable="true">📸 الشواهد ورسالة الشكر والتقدير</div>
-        <div class="evidence-grid" data-cols="3" data-keep-placeholders="1" data-images='["https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0044.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0051.jpg"]'>
+        <div class="evidence-grid" data-cols="3" data-images='["https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0044.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0051.jpg","/assets/aistudio/IMG-20261206-WA0013_d1207550.jpg","/assets/aistudio/IMG-20261206-WA0007_338d1036.jpg","/assets/aistudio/IMG-20261206-WA0012_85fa4178.jpg"]' data-captions='["","","شاهد رقم (2): تكريم الطالبات المتفوقات في الرياضيات والعلوم (الصف الخامس) ودعوة أولياء الأمور.","شاهد: تواصل معلمة الصف السادس عبر الواتساب لتكريم الحاصلات على الدرجة الكاملة (20/20) وحث الأسر على متابعة الاختبار الثاني.","شاهد رقم (5): تكريم المتميزات في مادة الدراسات الاجتماعية (وئام وربي) بالمركز الأول."]'>
             <div class="evidence-box evidence-static-card">
                 <div class="icon">🏆</div>
                 <div class="card-title editable-area" contenteditable="true">رسالة شكر وتقدير</div>
@@ -4606,10 +4791,10 @@
             <li class="editable-area editable-block" contenteditable="true">عمل اختبارات وأوراق عمل بشكل مستمر لمتابعة مدى تقدم الطلاب</li>
         </ul>
         <div class="sub-heading purple editable-area" contenteditable="true">📸 الشواهد</div>
-        <div class="evidence-grid" data-cols="3">
-            <div class="evidence-box evidence-placeholder" onclick="openWitnessModal(this)"><div class="icon">📷</div><div class="label editable-area" contenteditable="true">صورة شاهد 1 (اضغط لإضافة صورة)</div></div>
-            <div class="evidence-box evidence-placeholder" onclick="openWitnessModal(this)"><div class="icon">📷</div><div class="label editable-area" contenteditable="true">صورة شاهد 2 (اضغط لإضافة صورة)</div></div>
-            <div class="evidence-box evidence-placeholder" onclick="openWitnessModal(this)"><div class="icon">📷</div><div class="label editable-area" contenteditable="true">صورة شاهد 3 (اضغط لإضافة صورة)</div></div>
+        <div class="evidence-grid" data-cols="3" data-images='["/assets/aistudio/IMG-20261206-WA0008_8c5475fe.jpg","/assets/aistudio/Screenshot_20261208-145010-204_2e9b4dd8.png","/assets/aistudio/Screenshot_20261208-144941-315_5fe115a3.png"]' data-captions='["شاهد رقم (4): توثيق متابعة البرامج العلاجية والخطة العلاجية والتواصل الفردي مع أولياء الأمور.","تحليل نتائج التحضيري (الصف الرابع الابتدائي — نسبة النجاح 92.50%) لمتابعة أثر البرامج العلاجية.","تحليل نتائج التحضيري (الصف الخامس الابتدائي — نسبة النجاح 93.55%) لقياس التحسن المستمر."]' data-links='[{"url":"https://k.tahdiri.com/forms/exam?c=XPSG8C75G5ZM","title":"اختبار تحضيري إلكتروني (1)"},{"url":"https://k.tahdiri.com/forms/exam?c=Q3U78X7DKUHR","title":"اختبار تحضيري إلكتروني (2)"}]'>
+            
+            
+            
         </div>
         <div class="witness-actions edit-only"><button type="button" onclick="openWitnessModal(this)" title="إضافة صور/روابط">📎 إضافة صور / روابط باركود</button></div>
         <div class="signatures">
@@ -4670,7 +4855,7 @@
             <li class="editable-area editable-block" contenteditable="true">توثيق أعمال الطالبات الإبداعية في أركان المدرسة وملفات الشواهد</li>
         </ul>
         <div class="sub-heading pink editable-area" contenteditable="true">📸 الشواهد</div>
-        <div class="evidence-grid" data-cols="2" data-images='["https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261123-WA0005.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261123-WA0001.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261123-WA0002.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261123-WA0000.jpg"]'></div>
+        <div class="evidence-grid" data-cols="3" data-images='["https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261123-WA0005.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261123-WA0001.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261123-WA0002.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261123-WA0000.jpg","/assets/aistudio/IMG-20261206-WA0009_c8929b21.jpg"]' data-captions='["","","","","شاهد رقم (9): تعزيز السلوك الإيجابي (الحضور والالتزام) بالكلمات التشجيعية ومتابعة الواجبات وإعلان مسابقة سافي."]'></div>
         <div class="witness-actions edit-only"><button type="button" onclick="openWitnessModal(this)" title="إضافة صور/روابط">📎 إضافة صور / روابط باركود</button></div>
         <div class="signatures">
             <div class="signature-box"><div class="label">معلم/ة المادة</div><div class="name editable-area" contenteditable="true">أ/ أسماء ياسين الخيري</div><div class="line">التوقيع</div></div>
@@ -4768,11 +4953,127 @@
             <li class="editable-area editable-block" contenteditable="true">توثيق ونشر الممارسات التدريسية المتميزة بين منسوبات المدرسة</li>
         </ul>
         <div class="sub-heading orange editable-area" contenteditable="true">📸 الشواهد</div>
-        <div class="evidence-grid" data-cols="3">
-            <div class="evidence-box evidence-placeholder" onclick="openWitnessModal(this)"><div class="icon">📷</div><div class="label editable-area" contenteditable="true">صورة شاهد 1 (اضغط لإضافة صورة)</div></div>
-            <div class="evidence-box evidence-placeholder" onclick="openWitnessModal(this)"><div class="icon">📷</div><div class="label editable-area" contenteditable="true">صورة شاهد 2 (اضغط لإضافة صورة)</div></div>
-            <div class="evidence-box evidence-placeholder" onclick="openWitnessModal(this)"><div class="icon">📷</div><div class="label editable-area" contenteditable="true">صورة شاهد 3 (اضغط لإضافة صورة)</div></div>
+        <div class="evidence-grid" data-cols="1" data-images='["/assets/aistudio/IMG-20261206-WA0014_eb789969.jpg"]' data-captions='["شاهد رقم (1): توثيق التواصل مع أولياء الأمور لتسليم شهادات حضور الورشة والمشاركة في الأنشطة التوعوية."]'>
+            
+            
+            
         </div>
+        <div class="witness-actions edit-only"><button type="button" onclick="openWitnessModal(this)" title="إضافة صور/روابط">📎 إضافة صور / روابط باركود</button></div>
+        <div class="signatures">
+            <div class="signature-box"><div class="label">معلم/ة المادة</div><div class="name editable-area" contenteditable="true">أ/ أسماء ياسين الخيري</div><div class="line">التوقيع</div></div>
+            <div class="signature-box"><div class="label">مدير/ة المدرسة</div><div class="name editable-area" contenteditable="true">أ. البتول ال دويس</div><div class="line">التوقيع</div></div>
+        </div>
+    </div>
+
+    <!-- تقرير 28 -->
+    <div class="report fade-in">
+        <div class="report-title teal">
+            <div class="num">28</div>
+            <div class="editable-area" contenteditable="true">تقرير تفعيل اليوم العالمي للأشخاص ذوي الإعاقة</div>
+        </div>
+        <table class="info-table">
+            <tr><th>اسم البرنامج</th><td class="editable-area" contenteditable="true">تفعيل اليوم العالمي للأشخاص ذوي الإعاقة</td></tr>
+            <tr><th>الفئة المستهدفة</th><td class="editable-area" contenteditable="true">طالبات المدرسة وأولياء الأمور</td></tr>
+            <tr><th>مكان التنفيذ</th><td class="editable-area" contenteditable="true">البيئة المدرسية وقنوات التواصل المعتمدة</td></tr>
+            <tr><th>الهدف العام</th><td class="editable-area" contenteditable="true">تعزيز الوعي المجتمعي بحقوق الأشخاص ذوي الإعاقة وترسيخ قيم الدمج والاحترام والمشاركة التربوية</td></tr>
+            <tr><th>نسبة تحقق الهدف</th><td><span class="percentage-box">✅ <span class="value editable-area" contenteditable="true">100%</span></span></td></tr>
+        </table>
+        <div class="sub-heading teal editable-area" contenteditable="true">🎯 الأهـــــــــــداف</div>
+        <ul class="goals-list">
+            <li class="editable-area editable-block" contenteditable="true">نشر الثقافة التوعوية بقيمة الاحتواء والتمكين للأشخاص ذوي الإعاقة</li>
+            <li class="editable-area editable-block" contenteditable="true">إشراك الطالبات في أنشطة ومبادرات توعوية تعزز التعاطف والمسؤولية المجتمعية</li>
+            <li class="editable-area editable-block" contenteditable="true">إشراك أولياء الأمور في تسليم شهادات المشاركة والورش التوعوية</li>
+        </ul>
+        <div class="sub-heading teal editable-area" contenteditable="true">📝 ما تم تنفيذه</div>
+        <ul class="content-list">
+            <li class="editable-area editable-block" contenteditable="true">تنفيذ فقرات توعوية ومشاركات صفية للتعريف باليوم العالمي للأشخاص ذوي الإعاقة</li>
+            <li class="editable-area editable-block" contenteditable="true">توثيق مشاركة الطالبات وتسليم شهادات الورشة عبر قنوات التواصل مع الأسر</li>
+        </ul>
+        <div class="sub-heading teal editable-area" contenteditable="true">📸 الشواهد</div>
+        <div class="evidence-grid" data-cols="1" data-images='["/assets/aistudio/IMG-20261206-WA0014_eb789969.jpg"]' data-captions='["شاهد رقم (1): توثيق تفعيل اليوم العالمي للأشخاص ذوي الإعاقة، وإشراك الطالبات في الأنشطة التوعوية، والتواصل مع أولياء الأمور لتسليم شهادات الورشة."]'></div>
+        <div class="witness-actions edit-only"><button type="button" onclick="openWitnessModal(this)" title="إضافة صور/روابط">📎 إضافة صور / روابط باركود</button></div>
+        <div class="signatures">
+            <div class="signature-box"><div class="label">معلم/ة المادة</div><div class="name editable-area" contenteditable="true">أ/ أسماء ياسين الخيري</div><div class="line">التوقيع</div></div>
+            <div class="signature-box"><div class="label">مدير/ة المدرسة</div><div class="name editable-area" contenteditable="true">أ. البتول ال دويس</div><div class="line">التوقيع</div></div>
+        </div>
+    </div>
+
+    <!-- تقرير 29 -->
+    <div class="report fade-in">
+        <div class="report-title pink">
+            <div class="num">29</div>
+            <div class="editable-area" contenteditable="true">تقرير تفعيل استراتيجيتَي التعلم بالرسم والتعلم القائم على المشاريع</div>
+        </div>
+        <table class="info-table">
+            <tr><th>اسم الاستراتيجيات</th><td class="editable-area" contenteditable="true">التعلم بالرسم + التعلم القائم على المشاريع (Project-Based Learning)</td></tr>
+            <tr><th>المادة المستهدفة</th><td class="editable-area" contenteditable="true">الدراسات الاجتماعية والمواطنة</td></tr>
+            <tr><th>الفئة المستهدفة</th><td class="editable-area" contenteditable="true">طالبات المرحلة الابتدائية</td></tr>
+            <tr><th>الهدف العام</th><td class="editable-area" contenteditable="true">تنمية الإبداع البصري ومهارات البحث والتطبيق العملي لدى الطالبات عبر المشاريع والرسوم المفاهيمية</td></tr>
+            <tr><th>نسبة تحقق الهدف</th><td><span class="percentage-box">✅ <span class="value editable-area" contenteditable="true">100%</span></span></td></tr>
+        </table>
+        <div class="sub-heading pink editable-area" contenteditable="true">🎯 الأهـــــــــــداف</div>
+        <ul class="goals-list">
+            <li class="editable-area editable-block" contenteditable="true">تحويل المفاهيم المجردة إلى رسومات وخرائط بصرية ومشاريع تطبيقية ملموسة</li>
+            <li class="editable-area editable-block" contenteditable="true">تنمية مهارات العمل التعاوني والتفكير الإبداعي والعرض الشفهي أمام الزميلات</li>
+            <li class="editable-area editable-block" contenteditable="true">توثيق مخرجات التعلم القائم على المشاريع والتعلم بالرسم رقمياً عبر مقاطع الفيديو والروابط التفاعلية</li>
+        </ul>
+        <div class="sub-heading pink editable-area" contenteditable="true">📸 الشواهد وباركودات الفيديو</div>
+        <div class="evidence-grid" data-cols="2" data-links='[{"url":"https://drive.google.com/file/d/16MvKP6jaM-UuL4nlTbjJA2VeRrOpxxfV/view?usp=drivesdk","title":"شاهد التعلم القائم على المشاريع"},{"url":"https://drive.google.com/file/d/16MvKP6jaM-UuL4nlTbjJA2VeRrOpxxfV/view?usp=drivesdk","hideLabel":true,"mediaType":"video"}]'></div>
+        <div class="witness-actions edit-only"><button type="button" onclick="openWitnessModal(this)" title="إضافة صور/روابط">📎 إضافة صور / روابط باركود</button></div>
+        <div class="signatures">
+            <div class="signature-box"><div class="label">معلم/ة المادة</div><div class="name editable-area" contenteditable="true">أ/ أسماء ياسين الخيري</div><div class="line">التوقيع</div></div>
+            <div class="signature-box"><div class="label">مدير/ة المدرسة</div><div class="name editable-area" contenteditable="true">أ. البتول ال دويس</div><div class="line">التوقيع</div></div>
+        </div>
+    </div>
+
+    <!-- تقرير 30 -->
+    <div class="report fade-in">
+        <div class="report-title purple">
+            <div class="num">30</div>
+            <div class="editable-area" contenteditable="true">تقرير تحليل نتائج اختبار التحضيري (مادة الاجتماعيات — الفترة الثانية 1448هـ)</div>
+        </div>
+        <table class="info-table">
+            <tr><th>اسم التقرير</th><td class="editable-area" contenteditable="true">التقرير الإحصائي لتحليل نتائج اختبار التحضيري الإلكتروني (الفترة الثانية)</td></tr>
+            <tr><th>المادة الدراسية</th><td class="editable-area" contenteditable="true">الدراسات الاجتماعية</td></tr>
+            <tr><th>الصفوف المستهدفة</th><td class="editable-area" contenteditable="true">الصف الرابع (40 طالبة) • الصف الخامس (31 طالبة) • الصف السادس (37 طالبة)</td></tr>
+            <tr><th>ملخص نسب النجاح</th><td class="editable-area" contenteditable="true">الرابع: 92.50% (80% ممتاز) • الخامس: 93.55% (55% ممتاز) • السادس: 100.00% (76% ممتاز)</td></tr>
+            <tr><th>نسبة تحقق الهدف</th><td><span class="percentage-box">✅ <span class="value editable-area" contenteditable="true">100%</span></span></td></tr>
+        </table>
+        <div class="sub-heading purple editable-area" contenteditable="true">🎯 الأهـــــــــــداف</div>
+        <ul class="goals-list">
+            <li class="editable-area editable-block" contenteditable="true">تشخيص مستوى إتقان الطالبات للمهارات الأساسية في الدراسات الاجتماعية بدقة رقمية</li>
+            <li class="editable-area editable-block" contenteditable="true">تحديد الطالبات المتفوقات لتعزيزهن والطالبات المحتاجات للدعم لتوجيه الخطط العلاجية</li>
+            <li class="editable-area editable-block" contenteditable="true">استثمار الاختبارات الإلكترونية (التحضيري / فورمز) في استخراج التحليلات الفورية</li>
+        </ul>
+        <div class="sub-heading purple editable-area" contenteditable="true">📸 الشواهد الإحصائية وروابط الاختبارات</div>
+        <div class="evidence-grid" data-cols="3" data-images='["/assets/aistudio/Screenshot_20261208-145010-204_2e9b4dd8.png","/assets/aistudio/Screenshot_20261208-144941-315_5fe115a3.png","/assets/aistudio/Screenshot_20261208-144956-931_b3bfbbb2.png"]' data-captions='["تحليل نتائج اختبار التحضيري لمادة الاجتماعيات — الصف الرابع الابتدائي (الفترة الثانية 1448هـ): عدد الطالبات (40)، نسبة النجاح (92.50%)، ومستوى ممتاز (32 طالبة بنسبة 80%).","تحليل نتائج اختبار التحضيري لمادة الاجتماعيات — الصف الخامس الابتدائي (الفترة الثانية 1448هـ): عدد الطالبات (31)، نسبة النجاح (93.55%)، ومستوى ممتاز (17 طالبة بنسبة 55%).","تحليل نتائج اختبار التحضيري لمادة الاجتماعيات — الصف السادس الابتدائي (الفترة الثانية 1448هـ): عدد الطالبات (37)، نسبة النجاح (100.00%)، ومستوى ممتاز (28 طالبة بنسبة 76%)."]' data-links='[{"url":"https://k.tahdiri.com/forms/exam?c=XPSG8C75G5ZM","title":"نموذج اختبار تحضيري فورمز (1)"},{"url":"https://k.tahdiri.com/forms/exam?c=Q3U78X7DKUHR","title":"نموذج اختبار تحضيري فورمز (2)"}]'></div>
+        <div class="witness-actions edit-only"><button type="button" onclick="openWitnessModal(this)" title="إضافة صور/روابط">📎 إضافة صور / روابط باركود</button></div>
+        <div class="signatures">
+            <div class="signature-box"><div class="label">معلم/ة المادة</div><div class="name editable-area" contenteditable="true">أ/ أسماء ياسين الخيري</div><div class="line">التوقيع</div></div>
+            <div class="signature-box"><div class="label">مدير/ة المدرسة</div><div class="name editable-area" contenteditable="true">أ. البتول ال دويس</div><div class="line">التوقيع</div></div>
+        </div>
+    </div>
+
+    <!-- تقرير 31 -->
+    <div class="report fade-in">
+        <div class="report-title orange">
+            <div class="num">31</div>
+            <div class="editable-area" contenteditable="true">تقرير التواصل والشراكة مع الأسرة وأولياء الأمور (مبادرة الانضباط ووعي رقمي)</div>
+        </div>
+        <table class="info-table">
+            <tr><th>عنوان البرنامج</th><td class="editable-area" contenteditable="true">الشراكة الأسرية والتواصل التربوي عبر القنوات الرقمية</td></tr>
+            <tr><th>القنوات المستخدمة</th><td class="editable-area" contenteditable="true">منصة مدرستي • مجموعات والتواصل الفردي عبر الواتساب • شهادات التكريم الإلكترونية</td></tr>
+            <tr><th>أبرز المحاور</th><td class="editable-area" contenteditable="true">متابعة التحصيل الدراسي • الاستجابة الفورية لملاحظات الأسر • مشاركة خطط المراجعة • دعم الانضباط ووعي رقمي</td></tr>
+            <tr><th>نسبة تحقق الهدف</th><td><span class="percentage-box">✅ <span class="value editable-area" contenteditable="true">100%</span></span></td></tr>
+        </table>
+        <div class="sub-heading orange editable-area" contenteditable="true">🎯 الأهـــــــــــداف</div>
+        <ul class="goals-list">
+            <li class="editable-area editable-block" contenteditable="true">بناء جسر تواصل يومي فعّال بين المدرسة والأسرة لمتابعة أداء الطالبات وسلوكهن</li>
+            <li class="editable-area editable-block" contenteditable="true">الاستماع لملاحظات أولياء الأمور ومعالجتها الفورية (تحديث روابط الاختبارات وخطط المراجعة)</li>
+            <li class="editable-area editable-block" contenteditable="true">إشراك الأسر في الاحتفاء بتكريم المتفوقات وتعزيز الانضباط المدرسي والوعي الرقمي</li>
+        </ul>
+        <div class="sub-heading orange editable-area" contenteditable="true">📸 شواهد التواصل مع أولياء الأمور</div>
+        <div class="evidence-grid" data-cols="3" data-images='["/assets/aistudio/IMG-20261206-WA0014_eb789969.jpg","/assets/aistudio/IMG-20261206-WA0013_d1207550.jpg","/assets/aistudio/IMG-20261206-WA0007_338d1036.jpg","/assets/aistudio/IMG-20261206-WA0009_c8929b21.jpg","/assets/aistudio/IMG-20261206-WA0008_8c5475fe.jpg","/assets/aistudio/IMG-20261206-WA0011_1d2f76eb.jpg","/assets/aistudio/IMG-20261206-WA0010_cb96b365.jpg"]' data-captions='["شاهد رقم (1): التواصل مع أولياء الأمور لتسليم شهادات حضور الورشة والمشاركة في اليوم العالمي للأشخاص ذوي الإعاقة.","شاهد رقم (2): دعوة أولياء الأمور لحضور تكريم بناتهم المتفوقات في الرياضيات والعلوم (الصف الخامس) وتوثيق الشهادات.","شاهد رقم (3): تواصل معلمة الصف السادس مع أولياء الأمور عبر الواتساب لتكريم الحاصلات على الدرجة الكاملة (20/20)، وحث الأسر على متابعة الاختبارات وتقديم الأعذار.","شاهد رقم (9): متابعة أولياء الأمور لإرسال الواجبات، وإعلان مسابقة سافي والاختبار التحضيري، وتعزيز الالتزام.","شاهد رقم (4): التواصل الفردي مع أولياء أمور الطالبات اللاتي يحتجن متابعة عبر الواتساب وتوجيه الطالبات للاستعداد للاختبارات.","شاهد رقم (6): التفاعل الفوري مع ملاحظة ولي أمر الطالبة (رحمه) وتعديل رابط الاختبار التحضيري، وإشراك أولياء الأمور في خطة المراجعة (ص 64 – ص 94).","شاهد رقم (7): متابعة استفسارات أولياء الأمور حول رابط الاختبار الإلكتروني التحضيري وإرسال خطة مراجعة الوحدة الثانية."]'></div>
         <div class="witness-actions edit-only"><button type="button" onclick="openWitnessModal(this)" title="إضافة صور/روابط">📎 إضافة صور / روابط باركود</button></div>
         <div class="signatures">
             <div class="signature-box"><div class="label">معلم/ة المادة</div><div class="name editable-area" contenteditable="true">أ/ أسماء ياسين الخيري</div><div class="line">التوقيع</div></div>
@@ -4782,7 +5083,7 @@
 
     <!-- ==================== الاعتماد النهائي وقائمة التحقق ==================== -->
     <div class="footer-section">
-        <h2 class="editable-area" contenteditable="true">✅ قائمة التحقق والاعتماد النهائي (27 تقريراً)</h2>
+        <h2 class="editable-area" contenteditable="true">✅ قائمة التحقق والاعتماد النهائي (31 تقريراً)</h2>
         <p class="editable-area editable-block" contenteditable="true" style="background: #ffffff; padding: 18px 22px; border-radius: 10px; border-right: 5px solid var(--primary); margin-bottom: 22px; font-size: 1.05em; line-height: 1.85; box-shadow: 0 3px 10px rgba(0,0,0,0.05);">
             تم استيفاء ومراجعة كافة تقارير البرامج التربوية والأنشطة المدرسية والمبادرات والشواهد التوثيقية للعام الدراسي 1448هـ وفق الضوابط التنظيمية المعتمدة، والتأكد من اكتمال النماذج وتوثيقها وإرفاق شواهدها.
         </p>
@@ -4822,6 +5123,10 @@
                 <tr><td>25</td><td class="editable-area" contenteditable="true">تقرير تفعيل السلوك الإيجابي</td><td><input type="checkbox" checked="checked"></td></tr>
                 <tr><td>26</td><td class="editable-area" contenteditable="true">تقرير تصنيف الطلاب وفق أنماط التعلم</td><td><input type="checkbox" checked="checked"></td></tr>
                 <tr><td>27</td><td class="editable-area" contenteditable="true">تقرير تنفيذ ورشة عمل</td><td><input type="checkbox" checked="checked"></td></tr>
+                <tr><td>28</td><td class="editable-area" contenteditable="true">تقرير تفعيل اليوم العالمي للأشخاص ذوي الإعاقة</td><td><input type="checkbox" checked="checked"></td></tr>
+                <tr><td>29</td><td class="editable-area" contenteditable="true">تقرير تفعيل استراتيجيتَي التعلم بالرسم والتعلم القائم على المشاريع</td><td><input type="checkbox" checked="checked"></td></tr>
+                <tr><td>30</td><td class="editable-area" contenteditable="true">تقرير تحليل نتائج اختبار التحضيري (مادة الاجتماعيات — الفترة الثانية 1448هـ)</td><td><input type="checkbox" checked="checked"></td></tr>
+                <tr><td>31</td><td class="editable-area" contenteditable="true">تقرير التواصل والشراكة مع الأسرة وأولياء الأمور (مبادرة الانضباط ووعي رقمي)</td><td><input type="checkbox" checked="checked"></td></tr>
             </tbody>
         </table>
         <div class="signatures">
@@ -4847,7 +5152,7 @@ const MODEL_VERSION_KEYS = {
     primary: 'edu_reports_version_primary_v1',
     secondary: 'edu_reports_version_v1'
 };
-const DEFAULT_CONTENT_VERSION = '2026-11-27-v3';
+const DEFAULT_CONTENT_VERSION = '2026-12-10-v4';
 let activeReportsModel = 'primary';
 const defaultModelsHTML = { primary: '', secondary: '' };
 const draftModelsHTML = { primary: null, secondary: null };
@@ -5693,6 +5998,16 @@ function reorderSingleWitness(grid, type, idx, dir) {
     arr[idx] = arr[nextIdx];
     arr[nextIdx] = tmp;
     grid.dataset[key] = JSON.stringify(arr);
+    if (type === 'image' && grid.dataset.captions) {
+        try {
+            const caps = JSON.parse(grid.dataset.captions || '[]');
+            while (caps.length < arr.length) caps.push('');
+            const cTmp = caps[idx];
+            caps[idx] = caps[nextIdx];
+            caps[nextIdx] = cTmp;
+            grid.dataset.captions = JSON.stringify(caps);
+        } catch (_) {}
+    }
     renderWitnesses(grid);
     persistReportsSilent();
     setStatus('✅ تم تغيير ترتيب الشاهد');
@@ -6032,12 +6347,19 @@ function saveWitness() {
 function deleteSingleWitness(grid, type, idx) {
     let images = [];
     let links = [];
+    let captions = [];
     try { images = JSON.parse(grid.dataset.images || '[]'); } catch (e) {}
     try { links = JSON.parse(grid.dataset.links || '[]'); } catch (e) {}
-    if (type === 'image') images.splice(idx, 1);
+    try { captions = JSON.parse(grid.dataset.captions || '[]'); } catch (e) {}
+    if (type === 'image') {
+        images.splice(idx, 1);
+        if (Array.isArray(captions) && captions.length > idx) captions.splice(idx, 1);
+    }
     if (type === 'link') links.splice(idx, 1);
     grid.dataset.images = JSON.stringify(images);
     grid.dataset.links = JSON.stringify(links);
+    if (captions.length) grid.dataset.captions = JSON.stringify(captions);
+    else delete grid.dataset.captions;
     renderWitnesses(grid);
     cleanupIfEmptyExtraBlock(grid);
     persistReportsSilent();
@@ -6049,6 +6371,7 @@ function renderWitnesses(container, forceRender = false) {
     const witnessSig = JSON.stringify({
         i: container.dataset.images || '',
         l: container.dataset.links || '',
+        cap: container.dataset.captions || '',
         c: container.dataset.cols || '',
         h: container.dataset.imgHeight || '',
         f: container.dataset.imgFit || '',
@@ -6062,10 +6385,12 @@ function renderWitnesses(container, forceRender = false) {
     container.dataset.renderedSig = witnessSig;
     let rawImages = [];
     let rawLinks = [];
+    let rawCaptions = [];
     try { rawImages = JSON.parse(container.dataset.images || '[]'); } catch (e) { rawImages = []; }
     try { rawLinks = JSON.parse(container.dataset.links || '[]'); } catch (e) { rawLinks = []; }
+    try { rawCaptions = JSON.parse(container.dataset.captions || '[]'); } catch (e) { rawCaptions = []; }
 
-    // أي رابط غير Google Drive يظهر كصورة فعلية حقيقية، وروابط Google Drive فقط تتحول لباركود QR
+    // أي رابط في data-links (Drive / Docs / نماذج إلكترونية / فيديو) يتحول إلى باركود QR ما لم يكن ملف صورة مباشر
     const images = [];
     const seenImgs = new Set();
     const pushImg = (src) => {
@@ -6077,10 +6402,11 @@ function renderWitnesses(container, forceRender = false) {
     };
     rawImages.forEach(pushImg);
 
+    const isDirectImgFile = (u) => /\.(?:jpe?g|png|gif|webp|bmp|svg)(?:[?#].*)?$/i.test(String(u || '').trim()) || /^data:image\//i.test(String(u || '').trim());
     const links = [];
     rawLinks.forEach(lk => {
         if (!lk || !lk.url) return;
-        if (isGoogleDriveUrl(lk.url)) {
+        if (isGoogleDriveUrl(lk.url) || lk.mediaType || lk.videoBadge || !isDirectImgFile(lk.url)) {
             links.push(lk);
         } else {
             pushImg(lk.url);
@@ -6175,6 +6501,13 @@ function renderWitnesses(container, forceRender = false) {
         };
 
         box.appendChild(img);
+        const capText = (Array.isArray(rawCaptions) && rawCaptions[idx]) ? String(rawCaptions[idx]).trim() : '';
+        if (capText) {
+            const capDiv = document.createElement('div');
+            capDiv.className = 'evidence-photo-caption';
+            capDiv.textContent = capText;
+            box.appendChild(capDiv);
+        }
         box.appendChild(tools);
         box.appendChild(delBtn);
         container.appendChild(box);
@@ -6236,6 +6569,22 @@ function renderWitnesses(container, forceRender = false) {
         };
 
         box.appendChild(qrDiv);
+        if (link.mediaType === 'video' || link.videoBadge) {
+            const vb = document.createElement('a');
+            vb.className = 'sr-qr-video-badge';
+            vb.href = link.url;
+            vb.target = '_blank';
+            vb.rel = 'noopener noreferrer';
+            vb.title = 'مقطع فيديو';
+            vb.innerHTML = '<svg viewBox="0 0 16 16" width="10" height="10" fill="currentColor" aria-hidden="true"><path d="M2 3.5A1.5 1.5 0 0 1 3.5 2h9A1.5 1.5 0 0 1 14 3.5v9a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 12.5v-9zm4.5 2.2v4.6a.4.4 0 0 0 .61.34l3.7-2.3a.4.4 0 0 0 0-.68l-3.7-2.3a.4.4 0 0 0-.61.34z"/></svg><span>فيديو</span>';
+            box.appendChild(vb);
+        }
+        if (link.title && !link.hideLabel) {
+            const lbl = document.createElement('div');
+            lbl.className = 'sr-qr-caption';
+            lbl.textContent = link.title;
+            box.appendChild(lbl);
+        }
         box.appendChild(tools);
         box.appendChild(delBtn);
         container.appendChild(box);
@@ -6329,10 +6678,11 @@ function captureDefaultWitnessSnapshot() {
         if (!grid) return;
         const titleEl = sec.querySelector('.report-title .editable-area, .report-title');
         const key = (titleEl ? titleEl.textContent.replace(/\s+/g, ' ').trim() : '') || `idx:${idx}`;
-        if (grid.dataset.images || grid.dataset.links) {
+        if (grid.dataset.images || grid.dataset.links || grid.dataset.captions) {
             DEFAULT_TEMPLATE_WITNESSES[key] = {
                 images: grid.dataset.images || '',
                 links: grid.dataset.links || '',
+                captions: grid.dataset.captions || '',
                 cols: grid.dataset.cols || ''
             };
         }
@@ -6359,6 +6709,7 @@ function mergeMissingTemplateWitnesses() {
         if (def) {
             if (def.images) grid.dataset.images = def.images;
             if (def.links) grid.dataset.links = def.links;
+            if (def.captions && !grid.dataset.captions) grid.dataset.captions = def.captions;
             if (def.cols && !grid.dataset.cols) grid.dataset.cols = def.cols;
         }
     });

@@ -810,6 +810,55 @@
     }
     .witness-table tbody tr:not(.witness-subrow):nth-child(odd) { background: #fcfcfd; }
     .witness-table td.col-witness { text-align: right; }
+    .witness-table th.col-witness-check,
+    .witness-table td.col-witness-check {
+        text-align: center;
+        vertical-align: middle;
+        padding: 6px 4px;
+    }
+    .witness-check-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+        border: 2px solid #cbd5e1;
+        background: #f8fafc;
+        color: transparent;
+        cursor: pointer;
+        user-select: none;
+        transition: all 0.15s ease;
+        position: relative;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    .witness-check-pill input[type="checkbox"] {
+        position: absolute;
+        opacity: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        cursor: pointer;
+    }
+    .witness-check-pill .witness-check-icon {
+        font-size: 16px;
+        font-weight: 900;
+        line-height: 1;
+        pointer-events: none;
+    }
+    .witness-check-pill.is-checked,
+    .witness-check-pill:has(input[type="checkbox"]:checked) {
+        background: #16a34a !important;
+        border-color: #15803d !important;
+        color: #ffffff !important;
+        box-shadow: 0 1px 3px rgba(22, 163, 74, 0.25);
+    }
+    body.print-preview-mode .witness-check-pill,
+    body.pdf-exporting .witness-check-pill,
+    body.printing-now .witness-check-pill {
+        pointer-events: none;
+    }
     .witness-table td.col-witness-type {
         text-align: center;
         font-size: 12.5px;
@@ -2661,58 +2710,68 @@
         </div>
         <table class="witness-table">
             <thead>
-                <tr><th style="width:50%;">الفقرة</th><th style="width:17%;">نوع الشاهد</th><th style="width:33%;">الشاهد</th></tr>
+                <tr><th style="width:45%;">الفقرة</th><th class="col-witness-check" style="width:9%;">العلامة</th><th style="width:16%;">نوع الشاهد</th><th style="width:30%;">الشاهد</th></tr>
             </thead>
             <tbody id="std-tbody-1">
                 <tr>
-                    <td class="col-witness" style="width:50%;"><div class="cell-content" contenteditable="true">التقيد بالدوام الرسمي</div></td>
-                    <td class="col-witness-type" style="width:17%;"><div class="cell-content" contenteditable="true">سجل / باركود</div></td>
-                    <td class="col-evidence" style="width:33%;" data-witness='{"images":[],"links":[{"url":"https://drive.google.com/file/d/19ocj5dJgsTVjvFvG8vSwg658h5FG2y_e/view?usp=drivesdk","hideLabel":true},{"url":"https://drive.google.com/file/d/1jcfLxeyaHaV51fL9SVYJ7bLTbdHr0DJI/view?usp=drivesdk","hideLabel":true},{"url":"https://drive.google.com/file/d/1GJHpb4fdTKGPRz7g33sSP4nsj5auLRBJ/view?usp=drivesdk","hideLabel":true}],"hideLabels":true,"imageSize":145,"imageSizeMode":"px","imageFit":"contain","placement":"opposite","columns":"auto"}'><div class="witness-evidence-cell"></div></td>
+                    <td class="col-witness" style="width:45%;"><div class="cell-content" contenteditable="true">التقيد بالدوام الرسمي</div></td>
+                    <td class="col-witness-check" style="width:9%;"><label class="witness-check-pill is-checked" title="تم التوثيق (صح)"><input type="checkbox" checked="checked" onchange="toggleWitnessRowCheck(this)"><span class="witness-check-icon">✓</span></label></td>
+                    <td class="col-witness-type" style="width:16%;"><div class="cell-content" contenteditable="true">سجل / باركود</div></td>
+                    <td class="col-evidence" style="width:30%;" data-witness='{"images":[],"links":[{"url":"https://drive.google.com/file/d/19ocj5dJgsTVjvFvG8vSwg658h5FG2y_e/view?usp=drivesdk","hideLabel":true},{"url":"https://drive.google.com/file/d/1jcfLxeyaHaV51fL9SVYJ7bLTbdHr0DJI/view?usp=drivesdk","hideLabel":true},{"url":"https://drive.google.com/file/d/1GJHpb4fdTKGPRz7g33sSP4nsj5auLRBJ/view?usp=drivesdk","hideLabel":true}],"hideLabels":true,"imageSize":145,"imageSizeMode":"px","imageFit":"contain","placement":"opposite","columns":"auto"}'><div class="witness-evidence-cell"></div></td>
                 </tr>
                 <tr>
-                    <td class="col-witness" style="width:50%;"><div class="cell-content" contenteditable="true">تأدية الحصص الدراسية وفق الجدول الدراسي</div></td>
-                    <td class="col-witness-type" style="width:17%;"><div class="cell-content" contenteditable="true">جدول / باركود</div></td>
-                    <td class="col-evidence" style="width:33%;" data-witness='{"images":[],"links":[{"url":"https://drive.google.com/file/d/1c-yRoUNup_gHrNM4ohD4JgnUFClQoI-L/view?usp=drivesdk","title":"شاهد تأدية الحصص (1)"},{"url":"https://drive.google.com/file/d/1S8npPKtRe_pH2Z-H4FktfU6H3zDVLgzh/view?usp=drivesdk","title":"شاهد تأدية الحصص (2)"}],"imageSize":145,"imageSizeMode":"px","imageFit":"contain","placement":"opposite","columns":"auto"}'><div class="witness-evidence-cell"></div></td>
+                    <td class="col-witness" style="width:45%;"><div class="cell-content" contenteditable="true">تأدية الحصص الدراسية وفق الجدول الدراسي</div></td>
+                    <td class="col-witness-check" style="width:9%;"><label class="witness-check-pill is-checked" title="تم التوثيق (صح)"><input type="checkbox" checked="checked" onchange="toggleWitnessRowCheck(this)"><span class="witness-check-icon">✓</span></label></td>
+                    <td class="col-witness-type" style="width:16%;"><div class="cell-content" contenteditable="true">جدول / باركود</div></td>
+                    <td class="col-evidence" style="width:30%;" data-witness='{"images":[],"links":[{"url":"https://drive.google.com/file/d/1c-yRoUNup_gHrNM4ohD4JgnUFClQoI-L/view?usp=drivesdk","title":"شاهد تأدية الحصص (1)"},{"url":"https://drive.google.com/file/d/1S8npPKtRe_pH2Z-H4FktfU6H3zDVLgzh/view?usp=drivesdk","title":"شاهد تأدية الحصص (2)"}],"imageSize":145,"imageSizeMode":"px","imageFit":"contain","placement":"opposite","columns":"auto"}'><div class="witness-evidence-cell"></div></td>
                 </tr>
                 <tr>
-                    <td class="col-witness" style="width:50%;"><div class="cell-content" contenteditable="true">المشاركة في الإشراف والمناسبات وحصص الانتظار</div></td>
-                    <td class="col-witness-type" style="width:17%;"><div class="cell-content" contenteditable="true">جدول / صور / لقطة شاشة</div></td>
-                    <td class="col-evidence" style="width:33%;" data-witness='{"images":["https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0010.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0016.jpg","/assets/aistudio/IMG-20261102-WA0038_d979d12d.jpg","/assets/aistudio/IMG-20261102-WA0030_654f2211.jpg","/assets/aistudio/screen_crop_4.jpg","/assets/aistudio/screen_crop_2.jpg"],"imageCaptions":["","","","","شاهد توثيقي: حضوري لدرس تطبيقي لزميلة (درس الحديث والسيرة: إحسان النبي ﷺ إلى الحيوان) عبر منصة تيمز، ضمن أسبوع تبادل الزيارات الصفية، وتوثيق تفاعل الطالبات.","شاهد توثيقي: توثيق تفاعل الطالبات ومشاركتهن برفع الأيدي خلال الدرس التطبيقي عبر منصة تيمز."],"links":[],"imageSize":255,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":2}'><div class="witness-evidence-cell"></div></td>
+                    <td class="col-witness" style="width:45%;"><div class="cell-content" contenteditable="true">المشاركة في الإشراف والمناسبات وحصص الانتظار</div></td>
+                    <td class="col-witness-check" style="width:9%;"><label class="witness-check-pill is-checked" title="تم التوثيق (صح)"><input type="checkbox" checked="checked" onchange="toggleWitnessRowCheck(this)"><span class="witness-check-icon">✓</span></label></td>
+                    <td class="col-witness-type" style="width:16%;"><div class="cell-content" contenteditable="true">جدول / صور / لقطة شاشة</div></td>
+                    <td class="col-evidence" style="width:30%;" data-witness='{"images":["https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0010.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261102-WA0016.jpg","/assets/aistudio/IMG-20261102-WA0038_d979d12d.jpg","/assets/aistudio/IMG-20261102-WA0030_654f2211.jpg","/assets/aistudio/screen_crop_4.jpg","/assets/aistudio/screen_crop_2.jpg"],"imageCaptions":["","","","","شاهد توثيقي: حضوري لدرس تطبيقي لزميلة (درس الحديث والسيرة: إحسان النبي ﷺ إلى الحيوان) عبر منصة تيمز، ضمن أسبوع تبادل الزيارات الصفية، وتوثيق تفاعل الطالبات.","شاهد توثيقي: توثيق تفاعل الطالبات ومشاركتهن برفع الأيدي خلال الدرس التطبيقي عبر منصة تيمز."],"links":[],"imageSize":255,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":2}'><div class="witness-evidence-cell"></div></td>
                 </tr>
                 <tr>
-                    <td class="col-witness" style="width:50%;"><div class="cell-content" contenteditable="true">إعداد ومتابعة الدروس والواجبات والاختبارات</div></td>
-                    <td class="col-witness-type" style="width:17%;"><div class="cell-content" contenteditable="true">سجل / باركود</div></td>
-                    <td class="col-evidence" style="width:33%;" data-witness='{"images":[],"links":[{"url":"https://docs.google.com/presentation/d/1urZ5OA8cZr9CQcKG9Y1l-N0jIbkqMeVW/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"سجل متابعة الدروس والواجبات (1)"},{"url":"https://docs.google.com/presentation/d/1YG0Nl8hhYIpEgrSyTZtDUR7_aU2uJbWc/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"سجل متابعة الدروس والواجبات (2)"},{"url":"https://docs.google.com/presentation/d/1MoWvI2PdqnNCuckDuhd2mayFEg91huJ3/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"سجل متابعة الدروس والواجبات (3)"},{"url":"https://docs.google.com/presentation/d/1lpdljaVELsj-Bv_pYfhQmHbNxP0HL7jb/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"سجل متابعة الدروس والواجبات (4)"},{"url":"https://docs.google.com/presentation/d/1wh2topSLeiW8tR3CJwhk-kxznMw8zNjy/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"سجل متابعة الدروس والواجبات (5)"},{"url":"https://docs.google.com/presentation/d/1h64P41jtkobKZuW35_QayEL2cOuDMVOE/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"سجل متابعة الدروس والواجبات (6)"}],"imageSize":145,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":"auto"}'><div class="witness-evidence-cell"></div></td>
+                    <td class="col-witness" style="width:45%;"><div class="cell-content" contenteditable="true">إعداد ومتابعة الدروس والواجبات والاختبارات</div></td>
+                    <td class="col-witness-check" style="width:9%;"><label class="witness-check-pill is-checked" title="تم التوثيق (صح)"><input type="checkbox" checked="checked" onchange="toggleWitnessRowCheck(this)"><span class="witness-check-icon">✓</span></label></td>
+                    <td class="col-witness-type" style="width:16%;"><div class="cell-content" contenteditable="true">سجل / باركود</div></td>
+                    <td class="col-evidence" style="width:30%;" data-witness='{"images":[],"links":[{"url":"https://docs.google.com/presentation/d/1urZ5OA8cZr9CQcKG9Y1l-N0jIbkqMeVW/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"سجل متابعة الدروس والواجبات (1)"},{"url":"https://docs.google.com/presentation/d/1YG0Nl8hhYIpEgrSyTZtDUR7_aU2uJbWc/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"سجل متابعة الدروس والواجبات (2)"},{"url":"https://docs.google.com/presentation/d/1MoWvI2PdqnNCuckDuhd2mayFEg91huJ3/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"سجل متابعة الدروس والواجبات (3)"},{"url":"https://docs.google.com/presentation/d/1lpdljaVELsj-Bv_pYfhQmHbNxP0HL7jb/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"سجل متابعة الدروس والواجبات (4)"},{"url":"https://docs.google.com/presentation/d/1wh2topSLeiW8tR3CJwhk-kxznMw8zNjy/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"سجل متابعة الدروس والواجبات (5)"},{"url":"https://docs.google.com/presentation/d/1h64P41jtkobKZuW35_QayEL2cOuDMVOE/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"سجل متابعة الدروس والواجبات (6)"}],"imageSize":145,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":"auto"}'><div class="witness-evidence-cell"></div></td>
                 </tr>
                 <tr>
-                    <td class="col-witness" style="width:50%;"><div class="cell-content" contenteditable="true">يوم المعلم (الاحتفاء بالمعلمات وتكريمهن)</div></td>
-                    <td class="col-witness-type" style="width:17%;"><div class="cell-content" contenteditable="true">باركود / فيديو</div></td>
-                    <td class="col-evidence" style="width:33%;" data-witness='{"images":[],"links":[{"url":"https://drive.google.com/file/d/1FOQSZTERnYH_YdJv2TkNmfIzOSaoL-2T/view?usp=drivesdk","hideLabel":true,"mediaType":"video"},{"url":"https://drive.google.com/file/d/1Jt83EhhQo1walbLzfTv6L8X3ENBoRkWl/view?usp=drivesdk","hideLabel":true,"mediaType":"video"}],"hideLabels":true,"imageSize":145,"imageSizeMode":"px","imageFit":"contain","placement":"opposite","columns":"auto"}'><div class="witness-evidence-cell"></div></td>
+                    <td class="col-witness" style="width:45%;"><div class="cell-content" contenteditable="true">يوم المعلم (الاحتفاء بالمعلمات وتكريمهن)</div></td>
+                    <td class="col-witness-check" style="width:9%;"><label class="witness-check-pill is-checked" title="تم التوثيق (صح)"><input type="checkbox" checked="checked" onchange="toggleWitnessRowCheck(this)"><span class="witness-check-icon">✓</span></label></td>
+                    <td class="col-witness-type" style="width:16%;"><div class="cell-content" contenteditable="true">باركود / فيديو</div></td>
+                    <td class="col-evidence" style="width:30%;" data-witness='{"images":[],"links":[{"url":"https://drive.google.com/file/d/1FOQSZTERnYH_YdJv2TkNmfIzOSaoL-2T/view?usp=drivesdk","hideLabel":true,"mediaType":"video"},{"url":"https://drive.google.com/file/d/1Jt83EhhQo1walbLzfTv6L8X3ENBoRkWl/view?usp=drivesdk","hideLabel":true,"mediaType":"video"}],"hideLabels":true,"imageSize":145,"imageSizeMode":"px","imageFit":"contain","placement":"opposite","columns":"auto"}'><div class="witness-evidence-cell"></div></td>
                 </tr>
                 <tr>
-                    <td class="col-witness" style="width:50%;"><div class="cell-content" contenteditable="true">أسبوع الفضاء العالمي</div></td>
-                    <td class="col-witness-type" style="width:17%;"><div class="cell-content" contenteditable="true">تقرير / صور</div></td>
-                    <td class="col-evidence" style="width:33%;"><div class="witness-evidence-cell"></div></td>
+                    <td class="col-witness" style="width:45%;"><div class="cell-content" contenteditable="true">أسبوع الفضاء العالمي</div></td>
+                    <td class="col-witness-check" style="width:9%;"><label class="witness-check-pill" title="تحديد / إلغاء العلامة"><input type="checkbox" onchange="toggleWitnessRowCheck(this)"><span class="witness-check-icon">✓</span></label></td>
+                    <td class="col-witness-type" style="width:16%;"><div class="cell-content" contenteditable="true">تقرير / صور</div></td>
+                    <td class="col-evidence" style="width:30%;"><div class="witness-evidence-cell"></div></td>
                 </tr>
                 <tr>
-                    <td class="col-witness" style="width:50%;"><div class="cell-content" contenteditable="true">اليوم الوطني للمملكة العربية السعودية</div></td>
-                    <td class="col-witness-type" style="width:17%;"><div class="cell-content" contenteditable="true">تقرير / صور</div></td>
-                    <td class="col-evidence" style="width:33%;" data-witness='{"images":["/assets/aistudio/IMG-20261102-WA0032_73e8cb1e.jpg","/assets/aistudio/IMG-20261102-WA0037_0a5d93ab.jpg","/assets/aistudio/IMG-20261102-WA0045_c509e36a.jpg","/assets/aistudio/IMG-20261102-WA0031_07f2e4a1.jpg","/assets/aistudio/IMG-20261102-WA0013_3539e16a.jpg","/assets/aistudio/IMG-20261102-WA0040_3fb0b0dd.jpg","/assets/aistudio/IMG-20261102-WA0028_eb4e5c02.jpg","/assets/aistudio/IMG-20261102-WA0018_ce43b9e9.jpg","/assets/aistudio/IMG-20261102-WA0025_fac8bd66.jpg","/assets/aistudio/IMG-20261102-WA0022_c5280432.jpg","/assets/aistudio/IMG-20261102-WA0011_65319a61.jpg","/assets/aistudio/IMG-20261102-WA0006_3f0c49da.jpg","/assets/aistudio/IMG-20261102-WA0010_ee6f90ce.jpg","/assets/aistudio/IMG-20261102-WA0046_500ee5a0.jpg"],"links":[],"imageSize":145,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":4}'><div class="witness-evidence-cell"></div></td>
+                    <td class="col-witness" style="width:45%;"><div class="cell-content" contenteditable="true">اليوم الوطني للمملكة العربية السعودية</div></td>
+                    <td class="col-witness-check" style="width:9%;"><label class="witness-check-pill is-checked" title="تم التوثيق (صح)"><input type="checkbox" checked="checked" onchange="toggleWitnessRowCheck(this)"><span class="witness-check-icon">✓</span></label></td>
+                    <td class="col-witness-type" style="width:16%;"><div class="cell-content" contenteditable="true">تقرير / صور</div></td>
+                    <td class="col-evidence" style="width:30%;" data-witness='{"images":["/assets/aistudio/IMG-20261102-WA0032_73e8cb1e.jpg","/assets/aistudio/IMG-20261102-WA0037_0a5d93ab.jpg","/assets/aistudio/IMG-20261102-WA0045_c509e36a.jpg","/assets/aistudio/IMG-20261102-WA0031_07f2e4a1.jpg","/assets/aistudio/IMG-20261102-WA0013_3539e16a.jpg","/assets/aistudio/IMG-20261102-WA0040_3fb0b0dd.jpg","/assets/aistudio/IMG-20261102-WA0028_eb4e5c02.jpg","/assets/aistudio/IMG-20261102-WA0018_ce43b9e9.jpg","/assets/aistudio/IMG-20261102-WA0025_fac8bd66.jpg","/assets/aistudio/IMG-20261102-WA0022_c5280432.jpg","/assets/aistudio/IMG-20261102-WA0011_65319a61.jpg","/assets/aistudio/IMG-20261102-WA0006_3f0c49da.jpg","/assets/aistudio/IMG-20261102-WA0010_ee6f90ce.jpg","/assets/aistudio/IMG-20261102-WA0046_500ee5a0.jpg"],"links":[],"imageSize":145,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":4}'><div class="witness-evidence-cell"></div></td>
                 </tr>
                 <tr>
-                    <td class="col-witness" style="width:50%;"><div class="cell-content" contenteditable="true">اليوم العالمي للغة العربية</div></td>
-                    <td class="col-witness-type" style="width:17%;"><div class="cell-content" contenteditable="true">تقرير / صور</div></td>
-                    <td class="col-evidence" style="width:33%;"><div class="witness-evidence-cell"></div></td>
+                    <td class="col-witness" style="width:45%;"><div class="cell-content" contenteditable="true">اليوم العالمي للغة العربية</div></td>
+                    <td class="col-witness-check" style="width:9%;"><label class="witness-check-pill" title="تحديد / إلغاء العلامة"><input type="checkbox" onchange="toggleWitnessRowCheck(this)"><span class="witness-check-icon">✓</span></label></td>
+                    <td class="col-witness-type" style="width:16%;"><div class="cell-content" contenteditable="true">تقرير / صور</div></td>
+                    <td class="col-evidence" style="width:30%;"><div class="witness-evidence-cell"></div></td>
                 </tr>
                 <tr>
-                    <td class="col-witness" style="width:50%;"><div class="cell-content" contenteditable="true">اليوم الخليجي للمرأة</div></td>
-                    <td class="col-witness-type" style="width:17%;"><div class="cell-content" contenteditable="true">تقرير / صور</div></td>
-                    <td class="col-evidence" style="width:33%;"><div class="witness-evidence-cell"></div></td>
+                    <td class="col-witness" style="width:45%;"><div class="cell-content" contenteditable="true">اليوم الخليجي للمرأة</div></td>
+                    <td class="col-witness-check" style="width:9%;"><label class="witness-check-pill" title="تحديد / إلغاء العلامة"><input type="checkbox" onchange="toggleWitnessRowCheck(this)"><span class="witness-check-icon">✓</span></label></td>
+                    <td class="col-witness-type" style="width:16%;"><div class="cell-content" contenteditable="true">تقرير / صور</div></td>
+                    <td class="col-evidence" style="width:30%;"><div class="witness-evidence-cell"></div></td>
                 </tr>
                 <tr>
-                    <td class="col-witness" style="width:50%;"><div class="cell-content" contenteditable="true">تفعيل المناسبات العالمية (اليوم العالمي للأشخاص ذوي الإعاقة) وإشراك الطالبات في الأنشطة التوعوية</div></td>
-                    <td class="col-witness-type" style="width:17%;"><div class="cell-content" contenteditable="true">تقرير / صور</div></td>
-                    <td class="col-evidence" style="width:33%;" data-witness='{"images":["/assets/aistudio/IMG-20261206-WA0014_eb789969.jpg"],"imageCaptions":["شاهد رقم (1): توثيق تفعيل اليوم العالمي للأشخاص ذوي الإعاقة، وإشراك الطالبات في الأنشطة التوعوية، والتواصل مع أولياء الأمور لتسليم شهادات الورشة."],"links":[],"imageSize":320,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":1}'><div class="witness-evidence-cell"></div></td>
+                    <td class="col-witness" style="width:45%;"><div class="cell-content" contenteditable="true">تفعيل المناسبات العالمية (اليوم العالمي للأشخاص ذوي الإعاقة) وإشراك الطالبات في الأنشطة التوعوية</div></td>
+                    <td class="col-witness-check" style="width:9%;"><label class="witness-check-pill is-checked" title="تم التوثيق (صح)"><input type="checkbox" checked="checked" onchange="toggleWitnessRowCheck(this)"><span class="witness-check-icon">✓</span></label></td>
+                    <td class="col-witness-type" style="width:16%;"><div class="cell-content" contenteditable="true">تقرير / صور</div></td>
+                    <td class="col-evidence" style="width:30%;" data-witness='{"images":["/assets/aistudio/IMG-20261206-WA0014_eb789969.jpg"],"imageCaptions":["شاهد رقم (1): توثيق تفعيل اليوم العالمي للأشخاص ذوي الإعاقة، وإشراك الطالبات في الأنشطة التوعوية، والتواصل مع أولياء الأمور لتسليم شهادات الورشة."],"links":[],"imageSize":320,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":1}'><div class="witness-evidence-cell"></div></td>
                 </tr>
             </tbody>
         </table>
@@ -2729,43 +2788,50 @@
         </div>
         <table class="witness-table">
             <thead>
-                <tr><th style="width:50%;">الفقرة</th><th style="width:17%;">نوع الشاهد</th><th style="width:33%;">الشاهد</th></tr>
+                <tr><th style="width:45%;">الفقرة</th><th class="col-witness-check" style="width:9%;">العلامة</th><th style="width:16%;">نوع الشاهد</th><th style="width:30%;">الشاهد</th></tr>
             </thead>
             <tbody id="std-tbody-2">
                 <tr>
-                    <td class="col-witness" style="width:50%;"><div class="cell-content" contenteditable="true">حضور المؤتمرات والندوات التعليمية</div></td>
-                    <td class="col-witness-type" style="width:17%;"><div class="cell-content" contenteditable="true">شهادة / تقرير</div></td>
-                    <td class="col-evidence" style="width:33%;"><div class="witness-evidence-cell"></div></td>
+                    <td class="col-witness" style="width:45%;"><div class="cell-content" contenteditable="true">حضور المؤتمرات والندوات التعليمية</div></td>
+                    <td class="col-witness-check" style="width:9%;"><label class="witness-check-pill" title="تحديد / إلغاء العلامة"><input type="checkbox" onchange="toggleWitnessRowCheck(this)"><span class="witness-check-icon">✓</span></label></td>
+                    <td class="col-witness-type" style="width:16%;"><div class="cell-content" contenteditable="true">شهادة / تقرير</div></td>
+                    <td class="col-evidence" style="width:30%;"><div class="witness-evidence-cell"></div></td>
                 </tr>
                 <tr>
-                    <td class="col-witness" style="width:50%;"><div class="cell-content" contenteditable="true">المشاركة في ورش العمل التدريبية</div></td>
-                    <td class="col-witness-type" style="width:17%;"><div class="cell-content" contenteditable="true">شهادة / تقرير</div></td>
-                    <td class="col-evidence" style="width:33%;"><div class="witness-evidence-cell"></div></td>
+                    <td class="col-witness" style="width:45%;"><div class="cell-content" contenteditable="true">المشاركة في ورش العمل التدريبية</div></td>
+                    <td class="col-witness-check" style="width:9%;"><label class="witness-check-pill" title="تحديد / إلغاء العلامة"><input type="checkbox" onchange="toggleWitnessRowCheck(this)"><span class="witness-check-icon">✓</span></label></td>
+                    <td class="col-witness-type" style="width:16%;"><div class="cell-content" contenteditable="true">شهادة / تقرير</div></td>
+                    <td class="col-evidence" style="width:30%;"><div class="witness-evidence-cell"></div></td>
                 </tr>
                 <tr>
-                    <td class="col-witness" style="width:50%;"><div class="cell-content" contenteditable="true">تقديم استشارات تربوية للمعلمين الجدد</div></td>
-                    <td class="col-witness-type" style="width:17%;"><div class="cell-content" contenteditable="true">تقرير / سجل</div></td>
-                    <td class="col-evidence" style="width:33%;"><div class="witness-evidence-cell"></div></td>
+                    <td class="col-witness" style="width:45%;"><div class="cell-content" contenteditable="true">تقديم استشارات تربوية للمعلمين الجدد</div></td>
+                    <td class="col-witness-check" style="width:9%;"><label class="witness-check-pill" title="تحديد / إلغاء العلامة"><input type="checkbox" onchange="toggleWitnessRowCheck(this)"><span class="witness-check-icon">✓</span></label></td>
+                    <td class="col-witness-type" style="width:16%;"><div class="cell-content" contenteditable="true">تقرير / سجل</div></td>
+                    <td class="col-evidence" style="width:30%;"><div class="witness-evidence-cell"></div></td>
                 </tr>
                 <tr>
-                    <td class="col-witness" style="width:50%;"><div class="cell-content" contenteditable="true">المشاركة في المبادرات التعليمية</div></td>
-                    <td class="col-witness-type" style="width:17%;"><div class="cell-content" contenteditable="true">تقرير</div></td>
-                    <td class="col-evidence" style="width:33%;" data-witness='{"images":[],"links":[],"reportRef":{"targetId":"witness-report-discipline-initiative","title":"تقرير تنفيذ مبادرة الانضباط المدرسي","badge":"شاهد مرفق أسفل الجدول"}}'><div class="witness-evidence-cell"></div></td>
+                    <td class="col-witness" style="width:45%;"><div class="cell-content" contenteditable="true">المشاركة في المبادرات التعليمية</div></td>
+                    <td class="col-witness-check" style="width:9%;"><label class="witness-check-pill is-checked" title="تم التوثيق (صح)"><input type="checkbox" checked="checked" onchange="toggleWitnessRowCheck(this)"><span class="witness-check-icon">✓</span></label></td>
+                    <td class="col-witness-type" style="width:16%;"><div class="cell-content" contenteditable="true">تقرير</div></td>
+                    <td class="col-evidence" style="width:30%;" data-witness='{"images":[],"links":[],"reportRef":{"targetId":"witness-report-discipline-initiative","title":"تقرير تنفيذ مبادرة الانضباط المدرسي","badge":"شاهد مرفق أسفل الجدول"}}'><div class="witness-evidence-cell"></div></td>
                 </tr>
                 <tr>
-                    <td class="col-witness" style="width:50%;"><div class="cell-content" contenteditable="true">الالتحاق ببرامج تدريبية حديثة</div></td>
-                    <td class="col-witness-type" style="width:17%;"><div class="cell-content" contenteditable="true">شهادة</div></td>
-                    <td class="col-evidence" style="width:33%;"><div class="witness-evidence-cell"></div></td>
+                    <td class="col-witness" style="width:45%;"><div class="cell-content" contenteditable="true">الالتحاق ببرامج تدريبية حديثة</div></td>
+                    <td class="col-witness-check" style="width:9%;"><label class="witness-check-pill" title="تحديد / إلغاء العلامة"><input type="checkbox" onchange="toggleWitnessRowCheck(this)"><span class="witness-check-icon">✓</span></label></td>
+                    <td class="col-witness-type" style="width:16%;"><div class="cell-content" contenteditable="true">شهادة</div></td>
+                    <td class="col-evidence" style="width:30%;"><div class="witness-evidence-cell"></div></td>
                 </tr>
                 <tr>
-                    <td class="col-witness" style="width:50%;"><div class="cell-content" contenteditable="true">الحصول على شهادات مهنية معتمدة</div></td>
-                    <td class="col-witness-type" style="width:17%;"><div class="cell-content" contenteditable="true">شهادة</div></td>
-                    <td class="col-evidence" style="width:33%;"><div class="witness-evidence-cell"></div></td>
+                    <td class="col-witness" style="width:45%;"><div class="cell-content" contenteditable="true">الحصول على شهادات مهنية معتمدة</div></td>
+                    <td class="col-witness-check" style="width:9%;"><label class="witness-check-pill" title="تحديد / إلغاء العلامة"><input type="checkbox" onchange="toggleWitnessRowCheck(this)"><span class="witness-check-icon">✓</span></label></td>
+                    <td class="col-witness-type" style="width:16%;"><div class="cell-content" contenteditable="true">شهادة</div></td>
+                    <td class="col-evidence" style="width:30%;"><div class="witness-evidence-cell"></div></td>
                 </tr>
                 <tr>
-                    <td class="col-witness" style="width:50%;"><div class="cell-content" contenteditable="true">تبادل الخبرات مع المعلمين</div></td>
-                    <td class="col-witness-type" style="width:17%;"><div class="cell-content" contenteditable="true">تقرير / سجل</div></td>
-                    <td class="col-evidence" style="width:33%;"><div class="witness-evidence-cell"></div></td>
+                    <td class="col-witness" style="width:45%;"><div class="cell-content" contenteditable="true">تبادل الخبرات مع المعلمين</div></td>
+                    <td class="col-witness-check" style="width:9%;"><label class="witness-check-pill" title="تحديد / إلغاء العلامة"><input type="checkbox" onchange="toggleWitnessRowCheck(this)"><span class="witness-check-icon">✓</span></label></td>
+                    <td class="col-witness-type" style="width:16%;"><div class="cell-content" contenteditable="true">تقرير / سجل</div></td>
+                    <td class="col-evidence" style="width:30%;"><div class="witness-evidence-cell"></div></td>
                 </tr>
             </tbody>
         </table>
@@ -3645,8 +3711,8 @@
                 </tr>
                 <tr>
                     <td class="col-witness" style="width:50%;"><div class="cell-content" contenteditable="true">برنامج التسامح (كوكبنا يزهر بالتسامح)</div></td>
-                    <td class="col-witness-type" style="width:17%;"><div class="cell-content" contenteditable="true">تقرير / صور</div></td>
-                    <td class="col-evidence" style="width:33%;" data-witness='{"images":["https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261123-WA0005.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261123-WA0001.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261123-WA0002.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261123-WA0000.jpg"],"links":[],"imageSize":255,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":2,"reportRef":{"targetId":"witness-report-tolerance-10","title":"تقرير تفعيل برنامج التسامح (كوكبنا يزهر بالتسامح)","badge":"شاهد مرفق أسفل الجدول"}}'><div class="witness-evidence-cell"></div></td>
+                    <td class="col-witness-type" style="width:17%;"><div class="cell-content" contenteditable="true">تقرير / صور / باركود / فيديو</div></td>
+                    <td class="col-evidence" style="width:33%;" data-witness='{"images":["https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261123-WA0005.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261123-WA0001.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261123-WA0002.jpg","https://raw.githubusercontent.com/anwer1230/Powerpoint/main/IMG-20261123-WA0000.jpg"],"links":[{"url":"https://drive.google.com/file/d/1Sp-62re-cx8NI7y3dhUW4fs923baGDDZ/view?usp=drivesdk","hideLabel":true,"mediaType":"video"}],"hideLabels":true,"imageSize":255,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":2,"reportRef":{"targetId":"witness-report-tolerance-10","title":"تقرير تفعيل برنامج التسامح (كوكبنا يزهر بالتسامح)","badge":"شاهد مرفق أسفل الجدول"}}'><div class="witness-evidence-cell"></div></td>
                 </tr>
                 <tr>
                     <td class="col-witness" style="width:50%;"><div class="cell-content" contenteditable="true">تفعيل السلوك الإيجابي (الحضور والالتزام) ومتابعة الواجبات وإعلان المسابقات</div></td>
@@ -3926,21 +3992,40 @@ function changeSize(delta) {
 }
 
 /* ============ إدارة الصفوف ============ */
+function toggleWitnessRowCheck(cb) {
+    if (!cb) return;
+    const pill = cb.closest('.witness-check-pill');
+    if (pill) pill.classList.toggle('is-checked', Boolean(cb.checked));
+    if (cb.checked) cb.setAttribute('checked', 'checked');
+    else cb.removeAttribute('checked');
+    if (typeof markUserEdited === 'function') markUserEdited();
+    if (typeof saveDataSilent === 'function') saveDataSilent();
+}
 function addRow(btn) {
     const table = btn.closest('.witness-page').querySelector('table');
     const tbody = table.querySelector('tbody');
+    const hasCheckCol = Boolean(table.querySelector('thead th.col-witness-check'));
     const hasTypeCol = table.querySelectorAll('thead th').length >= 3;
     const tr = document.createElement('tr');
-    tr.innerHTML = hasTypeCol
-        ? `
+    if (hasCheckCol) {
+        tr.innerHTML = `
+        <td class="col-witness" style="width:45%;"><div class="cell-content" contenteditable="true"></div></td>
+        <td class="col-witness-check" style="width:9%;"><label class="witness-check-pill" title="تحديد / إلغاء العلامة"><input type="checkbox" onchange="toggleWitnessRowCheck(this)"><span class="witness-check-icon">✓</span></label></td>
+        <td class="col-witness-type" style="width:16%;"><div class="cell-content" contenteditable="true">تقرير / صور</div></td>
+        <td class="col-evidence" style="width:30%;"><div class="witness-evidence-cell"></div></td>
+    `;
+    } else {
+        tr.innerHTML = hasTypeCol
+            ? `
         <td class="col-witness" style="width:50%;"><div class="cell-content" contenteditable="true"></div></td>
         <td class="col-witness-type" style="width:17%;"><div class="cell-content" contenteditable="true">تقرير / صور</div></td>
         <td class="col-evidence" style="width:33%;"><div class="witness-evidence-cell"></div></td>
     `
-        : `
+            : `
         <td class="col-witness" style="width:65%;"><div class="cell-content" contenteditable="true"></div></td>
         <td class="col-evidence" style="width:35%;"><div class="witness-evidence-cell"></div></td>
     `;
+    }
     tbody.appendChild(tr);
     markUserEdited();
     const firstInput = tr.querySelector('.col-witness .cell-content');
@@ -4861,7 +4946,7 @@ function addNewPage() {
 }
 
 /* ============ الحفظ والاسترجاع ============ */
-const DEFAULT_CONTENT_VERSION = '2026-12-10-v26';
+const DEFAULT_CONTENT_VERSION = '2026-12-10-v28';
 const HIDE_EMPTY_WITNESS_KEY = 'perf_hide_empty_on_print_v1';
 let hasUserEdited = false;
 let pendingConfirmCb = null;
