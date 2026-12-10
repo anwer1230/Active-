@@ -18,9 +18,13 @@
     print-color-adjust: exact !important;
   }
   body.edu-direct-printing > #eduDirectPrintHost,
-  body.edu-direct-printing > #eduDirectPrintHost * {
+  body.edu-direct-printing > #eduDirectPrintHost *,
+  body.edu-direct-printing > #eduDirectPrintHost *::before,
+  body.edu-direct-printing > #eduDirectPrintHost *::after {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
+    color-adjust: exact !important;
+    forced-color-adjust: none !important;
   }
   body.edu-direct-printing .edu-direct-sheet-wrap .a4-sheet {
     width: 100% !important;

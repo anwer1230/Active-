@@ -22,6 +22,7 @@ import {
   buildPptxFromUploadedTemplate,
   buildSlidePdfFile,
   ensureReadyEdfDemoVideo,
+  ensureReadyEdfPart2Video,
   extractEditableChartsFromText,
   extractFileContent,
   generateSlidesStructure,
@@ -2843,6 +2844,16 @@ async function startServer() {
     }
   });
 
+  app.get('/api/studio/html_to_video/ready_edf_part2', async (_req, res) => {
+    try {
+      const data = await ensureReadyEdfPart2Video(STUDIO_OUTPUTS_DIR, STUDIO_AUDIO_DIR);
+      res.json(data);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      res.status(500).json({ error: msg });
+    }
+  });
+
   app.post('/api/studio/html_to_video/extract_notes', upload.single('file'), async (req, res) => {
     const file = req.file;
     if (!file) {
@@ -3033,9 +3044,10 @@ async function startServer() {
 
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`Server running on http://0.0.0.0:${PORT}`);
-    // Pre-warm all Canva template preview images & ready EDF showcase video in background
+    // Pre-warm all Canva template preview images & ready EDF showcase videos in background
     void warmCanvaImageCache();
     void ensureReadyEdfDemoVideo(STUDIO_OUTPUTS_DIR, STUDIO_AUDIO_DIR).catch(() => {});
+    void ensureReadyEdfPart2Video(STUDIO_OUTPUTS_DIR, STUDIO_AUDIO_DIR).catch(() => {});
   });
 }
 

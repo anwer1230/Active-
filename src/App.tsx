@@ -6,6 +6,7 @@ import {
   ClipboardList,
   ExternalLink,
   Eye,
+  EyeOff,
   FileCode2,
   FileDown,
   FilePlus2,
@@ -159,6 +160,7 @@ export default function App() {
   const [toolStatus, setToolStatus] = useState<string>('جاهز للتعديل');
   const [toolModel, setToolModel] = useState<'primary' | 'secondary'>('primary');
   const [isPreviewActive, setIsPreviewActive] = useState<boolean>(false);
+  const [hideEmptyWitnessesOnPrint, setHideEmptyWitnessesOnPrint] = useState<boolean>(true);
   const [mergedTemplateName, setMergedTemplateName] = useState<string>('');
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
 
@@ -273,6 +275,9 @@ export default function App() {
         if (typeof ev.data.preview === 'boolean') {
           setIsPreviewActive(ev.data.preview);
         }
+        if (typeof ev.data.hideEmptyOnPrint === 'boolean') {
+          setHideEmptyWitnessesOnPrint(ev.data.hideEmptyOnPrint);
+        }
         if (ev.data.view === 'plan' || ev.data.view === 'cards') {
           setActivitiesView(ev.data.view);
         }
@@ -295,10 +300,10 @@ export default function App() {
       const scopedStyles = String(stylesHtml || '')
         .replace(/:root\b/g, '#eduDirectPrintHost')
         .replace(/html\.embedded-mode/gi, '#eduDirectPrintHost')
-        .replace(/html\s*,\s*body/gi, '#eduDirectPrintHost')
-        .replace(/\bhtml\b(?![\w-])/gi, '#eduDirectPrintHost')
-        .replace(/\bbody\b(?![\w-])/gi, '#eduDirectPrintHost')
-        .replace(/(^|[}\n;>])\s*\*\s*\{/g, '$1#eduDirectPrintHost, #eduDirectPrintHost * {');
+        .replace(/(^|[,\s>{+~])html\s*,\s*body(?![\w-])/gi, '$1#eduDirectPrintHost')
+        .replace(/(^|[,\s>{+~])html(?![\w-])/gi, '$1#eduDirectPrintHost')
+        .replace(/(^|[,\s>{+~])body(?![\w-])/gi, '$1#eduDirectPrintHost')
+        .replace(/(^|[}{\n;>])\s*\*\s*\{/g, '$1#eduDirectPrintHost, #eduDirectPrintHost * {');
 
       host.className = options?.hostClassName ? String(options.hostClassName) : '';
       host.style.cssText = options?.rootCssText ? String(options.rootCssText) : '';
@@ -359,6 +364,7 @@ export default function App() {
     setToolStatus('جاهز للتعديل');
     setToolModel('primary');
     setIsPreviewActive(false);
+    setHideEmptyWitnessesOnPrint(true);
     const targetPath = overridePath || tool.path;
     if (tool.id === 'activities_portfolio') {
       const isCards = targetPath.includes('tab=cards') || targetPath.includes('view=cards');
@@ -396,6 +402,7 @@ export default function App() {
     | 'openCanvaHubModal'
     | 'openEduCanvaStudio'
     | 'togglePrintPreview'
+    | 'toggleHideEmptyWitnesses'
     | 'exportPDF'
     | 'exportActivitiesPDF'
     | 'exportHTML'
@@ -1201,6 +1208,26 @@ export default function App() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-1.5">
+                  {activeTool.id === 'performance_witnesses' && (
+                    <button
+                      type="button"
+                      onClick={() => callFrameAction('toggleHideEmptyWitnesses')}
+                      title="تبديل إخفاء أو إظهار البنود التي لا تحتوي على شواهد عند المعاينة والطباعة"
+                      className={`px-2.5 py-1.5 rounded-md text-xs font-extrabold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors ${
+                        hideEmptyWitnessesOnPrint
+                          ? 'bg-teal-600 hover:bg-teal-500 text-white ring-1 ring-teal-200'
+                          : 'bg-white/15 hover:bg-white/25 text-white'
+                      }`}
+                    >
+                      <EyeOff className="w-3.5 h-3.5" />
+                      <span>
+                        {hideEmptyWitnessesOnPrint
+                          ? 'إخفاء بدون شواهد عند الطباعة ✓'
+                          : 'إظهار الكل عند الطباعة'}
+                      </span>
+                    </button>
+                  )}
+
                   <button
                     type="button"
                     onClick={() => callFrameAction('togglePrintPreview')}

@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: anwer-edu-services-app
+    runtime: node
+    branch: main
+    autoDeployTrigger: commit
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: NODE_ENV=production npx tsx server.ts
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production

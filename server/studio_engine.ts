@@ -3584,6 +3584,103 @@ const deadlineLines = [5, 7, 10, 12, 16, 20];
 </body>
 </html>`;
 
+export const EDF_PART2_HTML = `<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDF Scheduler Output — Part 2 (After Solution)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  html, body { width: 100vw; height: 100vh; overflow: hidden; background: #0d1117; color: #e6edf3; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Tahoma, Arial, sans-serif; }
+  #edfApp { width: 100%; height: 100%; display: flex; flex-direction: column; background: #0d1117; }
+  .out-header { background: #161b22; border-bottom: 1px solid #30363d; padding: 11px 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-shrink: 0; }
+  .out-title { font-size: 15.5px; font-weight: 700; color: #f0f6fc; display: flex; align-items: center; gap: 10px; }
+  .badge { font-size: 11.5px; padding: 3px 11px; border-radius: 999px; background: rgba(63, 185, 80, 0.14); border: 1px solid rgba(63, 185, 80, 0.45); color: #56d364; font-weight: 600; }
+  .metrics-bar { display: flex; align-items: center; gap: 12px; font-size: 12.5px; color: #8b949e; font-variant-numeric: tabular-nums; }
+  .metric-box { background: #0d1117; border: 1px solid #30363d; padding: 4px 11px; border-radius: 6px; color: #c9d1d9; }
+  .metric-box b { color: #58a6ff; }
+  .metric-box b.ok { color: #56d364; }
+  .out-main { flex: 1; min-height: 0; display: grid; grid-template-columns: 455px 1fr; gap: 14px; padding: 14px 18px; }
+  .panel { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; min-height: 0; }
+  .panel-title { font-size: 13.5px; font-weight: 700; color: #58a6ff; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+  .cpu-summary-box { background: #0d1117; border: 1px solid #30363d; border-radius: 7px; padding: 8px 11px; font-family: Consolas, monospace; font-size: 11.5px; line-height: 1.55; margin-bottom: 10px; color: #c9d1d9; }
+  .cpu-line.active { color: #f0f6fc; font-weight: 700; }
+  .cpu-tag { color: #56d364; font-weight: 700; }
+  .job-table { width: 100%; border-collapse: collapse; font-size: 11.5px; font-variant-numeric: tabular-nums; }
+  .job-table th { background: #0d1117; color: #8b949e; padding: 5px 6px; border-bottom: 1px solid #30363d; text-align: center; }
+  .job-table td { padding: 5px 6px; border-bottom: 1px solid #21262d; text-align: center; color: #c9d1d9; }
+  .job-table tr.active-row { background: rgba(63, 185, 80, 0.14); }
+  .relaxed-d { display: inline-block; padding: 1px 6px; border-radius: 4px; background: rgba(240, 136, 62, 0.18); border: 1px solid rgba(240, 136, 62, 0.55); color: #ffa657; font-weight: 700; }
+  .status-ok { color: #56d364; font-weight: 700; }
+  .verdict-box.pass { margin-top: auto; background: rgba(63, 185, 80, 0.14); border: 1px solid #3fb950; border-radius: 8px; padding: 9px 12px; font-size: 12px; color: #56d364; font-weight: 600; }
+  .out-footer { background: #161b22; border-top: 1px solid #30363d; padding: 8px 22px; display: flex; justify-content: space-between; font-size: 12px; color: #8b949e; }
+</style>
+</head>
+<body data-composition-duration="25">
+<div id="edfApp">
+  <header class="out-header">
+    <div class="out-title">
+      <span>Part 2 Output — EDF After Solution</span>
+      <span class="badge">Non-Preemptive EDF | 3 CPUs | Deadline Relaxation</span>
+    </div>
+    <div class="metrics-bar">
+      <div class="metric-box">Jobs: <b>10</b></div>
+      <div class="metric-box">Met: <b class="ok">10</b></div>
+      <div class="metric-box">Missed: <b class="ok">0</b></div>
+      <div class="metric-box">Makespan: <b>28</b></div>
+    </div>
+  </header>
+  <main class="out-main">
+    <section class="panel">
+      <div class="panel-title"><span>Rescheduled CPU &amp; Job Output</span><span style="color:#8b949e;font-size:12px;">Makespan = 28 | Missed = 0</span></div>
+      <div class="cpu-summary-box">
+        <div class="cpu-line"><span class="cpu-tag">CPU 1:</span> [0-10] j1, [10-18] j8</div>
+        <div class="cpu-line"><span class="cpu-tag">CPU 2:</span> [0-1] j10, [1-6] j7, [6-8] j6, [8-11] j3, [11-26] j2</div>
+        <div class="cpu-line"><span class="cpu-tag">CPU 3:</span> [1-8] j4, [8-17] j5, [17-28] j9</div>
+      </div>
+      <table class="job-table">
+        <thead><tr><th>Job</th><th>r</th><th>p</th><th>New d</th><th>CPU</th><th>Window</th><th>Finish</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>j1</td><td>0</td><td>10</td><td>12</td><td>CPU 1</td><td>[0-10]</td><td>10</td><td class="status-ok">OK</td></tr>
+          <tr><td>j2</td><td>3</td><td>15</td><td><span class="relaxed-d">26</span></td><td>CPU 2</td><td>[11-26]</td><td>26</td><td class="status-ok">OK</td></tr>
+          <tr><td>j3</td><td>5</td><td>3</td><td><span class="relaxed-d">11</span></td><td>CPU 2</td><td>[8-11]</td><td>11</td><td class="status-ok">OK</td></tr>
+          <tr><td>j4</td><td>1</td><td>7</td><td>10</td><td>CPU 3</td><td>[1-8]</td><td>8</td><td class="status-ok">OK</td></tr>
+          <tr><td>j5</td><td>6</td><td>9</td><td><span class="relaxed-d">17</span></td><td>CPU 3</td><td>[8-17]</td><td>17</td><td class="status-ok">OK</td></tr>
+          <tr><td>j6</td><td>2</td><td>2</td><td><span class="relaxed-d">8</span></td><td>CPU 2</td><td>[6-8]</td><td>8</td><td class="status-ok">OK</td></tr>
+          <tr><td>j7</td><td>1</td><td>5</td><td>7</td><td>CPU 2</td><td>[1-6]</td><td>6</td><td class="status-ok">OK</td></tr>
+          <tr><td>j8</td><td>6</td><td>8</td><td><span class="relaxed-d">18</span></td><td>CPU 1</td><td>[10-18]</td><td>18</td><td class="status-ok">OK</td></tr>
+          <tr><td>j9</td><td>8</td><td>11</td><td><span class="relaxed-d">28</span></td><td>CPU 3</td><td>[17-28]</td><td>28</td><td class="status-ok">OK</td></tr>
+          <tr><td>j10</td><td>0</td><td>1</td><td>20</td><td>CPU 2</td><td>[0-1]</td><td>1</td><td class="status-ok">OK</td></tr>
+        </tbody>
+      </table>
+      <div class="verdict-box pass">Result: SUCCESS — All 10 scheduled jobs met deadlines (Missed = 0 | Makespan = 28 units).</div>
+    </section>
+    <section class="panel">
+      <div class="panel-title"><span>Gantt Chart — Attempt 2: After Solution (0 → 28)</span><span style="color:#56d364;font-size:11.5px;">Result: SUCCESS — All 10 scheduled jobs met deadlines (Makespan = 28)</span></div>
+    </section>
+  </main>
+  <footer class="out-footer"><span id="phaseText" style="color:#56d364;font-weight:700;">Result: SUCCESS — All 10 scheduled jobs met deadlines</span><span id="elapsed">25.0s</span></footer>
+</div>
+<script>
+const part2Jobs = [
+  { id: 'j1', r: 0, p: 10, dOrig: 12, dNew: 12, relaxed: false, cpu: 1, s: 0, e: 10, color: '#2563eb' },
+  { id: 'j2', r: 3, p: 15, dOrig: 20, dNew: 26, relaxed: true, cpu: 2, s: 11, e: 26, color: '#60a5fa' },
+  { id: 'j3', r: 5, p: 3, dOrig: 10, dNew: 11, relaxed: true, cpu: 2, s: 8, e: 11, color: '#f97316' },
+  { id: 'j4', r: 1, p: 7, dOrig: 10, dNew: 10, relaxed: false, cpu: 3, s: 1, e: 8, color: '#fb923c' },
+  { id: 'j5', r: 6, p: 9, dOrig: 10, dNew: 17, relaxed: true, cpu: 3, s: 8, e: 17, color: '#16a34a' },
+  { id: 'j6', r: 2, p: 2, dOrig: 5, dNew: 8, relaxed: true, cpu: 2, s: 6, e: 8, color: '#4ade80' },
+  { id: 'j7', r: 1, p: 5, dOrig: 7, dNew: 7, relaxed: false, cpu: 2, s: 1, e: 6, color: '#dc2626' },
+  { id: 'j8', r: 6, p: 8, dOrig: 16, dNew: 18, relaxed: true, cpu: 1, s: 10, e: 18, color: '#f87171' },
+  { id: 'j9', r: 8, p: 11, dOrig: 20, dNew: 28, relaxed: true, cpu: 3, s: 17, e: 28, color: '#9333ea' },
+  { id: 'j10', r: 0, p: 1, dOrig: 20, dNew: 20, relaxed: false, cpu: 2, s: 0, e: 1, color: '#a855f7' }
+];
+const dispatchOrder = ['j1', 'j10', 'j7', 'j4', 'j6', 'j3', 'j5', 'j8', 'j2', 'j9'];
+const deadlineLines = [7, 8, 10, 11, 12, 17, 18, 20, 26, 28];
+</script>
+</body>
+</html>`;
+
 async function probeMediaDurationSeconds(filePath: string): Promise<number> {
   try {
     const { stdout } = await execFileAsync(
@@ -3676,13 +3773,16 @@ export async function generateStudioAudioPreview(params: {
 }> {
   fs.mkdirSync(params.audioDir, { recursive: true });
   const dur = Math.max(3, Math.min(60, Number(params.duration) || 10));
+  const autoType = params.autoAudioType || 'voice_and_music';
   const isEdfHtml =
-    /edfApp|Part 1 Output|part1Jobs|EDF Before Solution/i.test(params.html || '');
+    /edfApp|Part 1 Output|Part 2 Output|part1Jobs|part2Jobs|Non-Preemptive EDF|EDF Before Solution|EDF After Solution/i.test(
+      params.html || ''
+    );
   const $ = cheerio.load(params.html || '');
   const extractedText = $('h1, h2, .title, .out-title, .text, p').text().replace(/\s+/g, ' ').trim().slice(0, 220);
 
-  let script = params.voiceScript.trim();
-  if (!script) {
+  let script = autoType === 'music_only' ? '' : params.voiceScript.trim();
+  if (autoType !== 'music_only' && !script) {
     if (isEdfHtml) {
       script = EDF_PART1_NARRATION_SCRIPT;
     } else {
@@ -3691,7 +3791,7 @@ export async function generateStudioAudioPreview(params: {
   }
 
   const ai = getGeminiClient();
-  if (ai && !params.voiceScript.trim() && !isEdfHtml) {
+  if (autoType !== 'music_only' && ai && !params.voiceScript.trim() && !isEdfHtml) {
     try {
       const resp = await withTimeout(
         ai.models.generateContent({
@@ -3712,8 +3812,7 @@ export async function generateStudioAudioPreview(params: {
     ? `${path.basename(params.fixedAudioId, '.wav')}.wav`
     : `aud_ai_${Date.now().toString(36)}.wav`;
   const outWav = path.join(params.audioDir, audioId);
-  const voiceName = params.voiceName || 'Charon';
-  const autoType = params.autoAudioType || 'voice_and_music';
+  const voiceName = autoType === 'music_only' ? 'موسيقى هادئة بدون صوت بشري' : params.voiceName || 'Charon';
 
   if (autoType !== 'music_only') {
     const tmpMp3 = path.join(params.audioDir, `tmp_tts_${Date.now().toString(36)}.mp3`);
@@ -3741,7 +3840,7 @@ export async function generateStudioAudioPreview(params: {
               '-i',
               tmpMp3,
               '-af',
-              `${atempoChain}${delayFilter}aformat=channel_layouts=stereo:sample_rates=44100,apad=whole_dur=${dur},atrim=0:${dur},afade=t=out:st=${fadeOutStart}:d=0.6`,
+              `${atempoChain}${delayFilter}aformat=channel_layouts=stereo:sample_rates=48000,apad=whole_dur=${dur},atrim=0:${dur},afade=t=out:st=${fadeOutStart}:d=0.6`,
               '-c:a',
               'pcm_s16le',
               outWav,
@@ -3768,13 +3867,13 @@ export async function generateStudioAudioPreview(params: {
             '-f',
             'lavfi',
             '-i',
-            `sine=frequency=146.83:sample_rate=44100:duration=${dur}`,
+            `sine=frequency=146.83:sample_rate=48000:duration=${dur}`,
             '-f',
             'lavfi',
             '-i',
-            `sine=frequency=220.00:sample_rate=44100:duration=${dur}`,
+            `sine=frequency=220.00:sample_rate=48000:duration=${dur}`,
             '-filter_complex',
-            `[0:a]${atempoChain}${delayFilter}aformat=channel_layouts=stereo:sample_rates=44100,apad=whole_dur=${dur},atrim=0:${dur},volume=1.18[speech];` +
+            `[0:a]${atempoChain}${delayFilter}aformat=channel_layouts=stereo:sample_rates=48000,apad=whole_dur=${dur},atrim=0:${dur},volume=1.18[speech];` +
               `[1:a][2:a]amix=inputs=2:duration=shortest,lowpass=f=480,afade=t=in:st=0:d=1.0,afade=t=out:st=${fadeOutStart}:d=0.6,volume=0.045[bed];` +
               `[speech][bed]amix=inputs=2:duration=first:dropout_transition=0,alimiter=limit=0.95[aout]`,
             '-map',
@@ -3801,22 +3900,23 @@ export async function generateStudioAudioPreview(params: {
     }
   }
 
-  // Music-only or offline fallback
-  const mood = autoType === 'music_only' ? 'موسيقى خلفية هادئة' : 'خلفية صوتية متناغمة';
+  // Calm soothing ambient background music only (48kHz stereo warm Cmaj9 harmonic pad, zero speech)
+  const mood = autoType === 'music_only' ? 'موسيقى خلفية هادئة (بدون أي صوت بشري)' : 'خلفية صوتية متناغمة';
+  const fadeOutStart = Math.max(0.8, dur - 1.6);
   await execFileAsync(
     'ffmpeg',
     [
       '-y',
-      '-f',
-      'lavfi',
-      '-i',
-      `sine=frequency=196:sample_rate=44100:duration=${dur}`,
-      '-f',
-      'lavfi',
-      '-i',
-      `sine=frequency=293.66:sample_rate=44100:duration=${dur}`,
+      '-f', 'lavfi', '-i', `sine=frequency=130.81:sample_rate=48000:duration=${dur}`,
+      '-f', 'lavfi', '-i', `sine=frequency=196.00:sample_rate=48000:duration=${dur}`,
+      '-f', 'lavfi', '-i', `sine=frequency=246.94:sample_rate=48000:duration=${dur}`,
+      '-f', 'lavfi', '-i', `sine=frequency=293.66:sample_rate=48000:duration=${dur}`,
       '-filter_complex',
-      `[0:a][1:a]amix=inputs=2:duration=shortest,afade=t=in:st=0:d=0.6,afade=t=out:st=${Math.max(0.5, dur - 0.8)}:d=0.8,volume=0.18[aout]`,
+      `[0:a]volume=0.38[c1];` +
+        `[1:a]volume=0.26,tremolo=f=0.22:d=0.28[c2];` +
+        `[2:a]volume=0.18,tremolo=f=0.16:d=0.35[c3];` +
+        `[3:a]volume=0.15,tremolo=f=0.14:d=0.40[c4];` +
+        `[c1][c2][c3][c4]amix=inputs=4:duration=shortest:normalize=0,lowpass=f=680,aecho=0.8:0.88:55|85:0.24|0.16,aformat=channel_layouts=stereo:sample_rates=48000,afade=t=in:st=0:d=1.4,afade=t=out:st=${fadeOutStart}:d=1.6,volume=0.28[aout]`,
       '-map',
       '[aout]',
       '-c:a',
@@ -4292,13 +4392,18 @@ interface EdfJobEntry {
   r: number;
   p: number;
   d: number;
+  dOrig?: number;
+  dNew?: number;
+  relaxed?: boolean;
   cpu: number;
   start: number;
   finish: number;
   missed: boolean;
+  color?: string;
 }
 
 interface EdfSceneModel {
+  isPart2: boolean;
   title: string;
   badge: string;
   cpuCount: number;
@@ -4314,17 +4419,31 @@ interface EdfSceneModel {
 }
 
 function tryParseEdfScheduleData(html: string): EdfSceneModel | null {
-  if (!/edfApp|Part 1 Output|part1Jobs|Non-Preemptive EDF|EDF Before Solution/i.test(html || '')) {
+  if (
+    !/edfApp|Part 1 Output|Part 2 Output|part1Jobs|part2Jobs|Non-Preemptive EDF|EDF Before Solution|EDF After Solution|Deadline Relaxation/i.test(
+      html || ''
+    )
+  ) {
     return null;
   }
   const $ = cheerio.load(html || '');
-  const titleText = $('.out-title span').first().text().trim() || 'Part 1 Output — EDF Before Solution';
-  const badgeText = $('.out-title .badge').first().text().trim() || 'Non-Preemptive EDF | 3 CPUs | Before Solution';
+  const isPart2 = /Part 2|After Solution|part2Jobs|Deadline Relaxation|relaxed-d|verdict-box\.pass|verdict-box pass/i.test(
+    html || ''
+  );
+
+  const titleText =
+    $('.out-title span').first().text().trim() ||
+    (isPart2 ? 'Part 2 Output — EDF After Solution' : 'Part 1 Output — EDF Before Solution');
+  const badgeText =
+    $('.out-title .badge').first().text().trim() ||
+    (isPart2 ? 'Non-Preemptive EDF | 3 CPUs | Deadline Relaxation' : 'Non-Preemptive EDF | 3 CPUs | Before Solution');
   const verdictText =
     $('.verdict-box').text().trim() ||
-    'Result: EDF FAILED (6 job(s) missed deadline) — Met: 4 | Missed: 6 (j2, j3, j5, j6, j8, j9) | Makespan = 28 units.';
+    (isPart2
+      ? 'Result: SUCCESS — All 10 scheduled jobs met deadlines (Missed = 0 | Makespan = 28 units).'
+      : 'Result: EDF FAILED (6 job(s) missed deadline) — Met: 4 | Missed: 6 (j2, j3, j5, j6, j8, j9) | Makespan = 28 units.');
 
-  const defaultJobs: EdfJobEntry[] = [
+  const defaultPart1Jobs: EdfJobEntry[] = [
     { id: 'j1', r: 0, p: 10, d: 10, cpu: 1, start: 0, finish: 10, missed: false },
     { id: 'j2', r: 7, p: 15, d: 20, cpu: 2, start: 11, finish: 26, missed: true },
     { id: 'j3', r: 4, p: 3, d: 10, cpu: 2, start: 8, finish: 11, missed: true },
@@ -4337,30 +4456,104 @@ function tryParseEdfScheduleData(html: string): EdfSceneModel | null {
     { id: 'j10', r: 0, p: 1, d: 12, cpu: 2, start: 0, finish: 1, missed: false },
   ];
 
-  // Try extracting job rows from HTML table if present
-  const tableJobs: EdfJobEntry[] = [];
-  $('.job-table tbody tr').each((_idx, tr) => {
-    const tds = $(tr)
-      .find('td')
-      .map((_i, td) => $(td).text().trim())
-      .get();
-    if (tds.length >= 8) {
-      const id = tds[0];
-      const r = Number(tds[1]);
-      const p = Number(tds[2]);
-      const d = Number(tds[3]);
-      const cpu = Number(tds[4].replace(/[^0-9]/g, '')) || 1;
-      const winM = tds[5].match(/(\d+)\s*[-–]\s*(\d+)/);
-      const start = winM ? Number(winM[1]) : 0;
-      const finish = Number(tds[6]) || (winM ? Number(winM[2]) : start + p);
-      const missed = /miss|fail/i.test(tds[7]);
+  const defaultPart2Jobs: EdfJobEntry[] = [
+    { id: 'j1', r: 0, p: 10, d: 12, dOrig: 12, dNew: 12, relaxed: false, cpu: 1, start: 0, finish: 10, missed: false, color: '#2563eb' },
+    { id: 'j2', r: 3, p: 15, d: 26, dOrig: 20, dNew: 26, relaxed: true, cpu: 2, start: 11, finish: 26, missed: false, color: '#60a5fa' },
+    { id: 'j3', r: 5, p: 3, d: 11, dOrig: 10, dNew: 11, relaxed: true, cpu: 2, start: 8, finish: 11, missed: false, color: '#f97316' },
+    { id: 'j4', r: 1, p: 7, d: 10, dOrig: 10, dNew: 10, relaxed: false, cpu: 3, start: 1, finish: 8, missed: false, color: '#fb923c' },
+    { id: 'j5', r: 6, p: 9, d: 17, dOrig: 10, dNew: 17, relaxed: true, cpu: 3, start: 8, finish: 17, missed: false, color: '#16a34a' },
+    { id: 'j6', r: 2, p: 2, d: 8, dOrig: 5, dNew: 8, relaxed: true, cpu: 2, start: 6, finish: 8, missed: false, color: '#4ade80' },
+    { id: 'j7', r: 1, p: 5, d: 7, dOrig: 7, dNew: 7, relaxed: false, cpu: 2, start: 1, finish: 6, missed: false, color: '#dc2626' },
+    { id: 'j8', r: 6, p: 8, d: 18, dOrig: 16, dNew: 18, relaxed: true, cpu: 1, start: 10, finish: 18, missed: false, color: '#f87171' },
+    { id: 'j9', r: 8, p: 11, d: 28, dOrig: 20, dNew: 28, relaxed: true, cpu: 3, start: 17, finish: 28, missed: false, color: '#9333ea' },
+    { id: 'j10', r: 0, p: 1, d: 20, dOrig: 20, dNew: 20, relaxed: false, cpu: 2, start: 0, finish: 1, missed: false, color: '#a855f7' },
+  ];
+
+  // Try extracting JS job array if embedded directly (part2Jobs / part1Jobs)
+  const jsJobs: EdfJobEntry[] = [];
+  const arrMatch = html.match(/(?:part2Jobs|part1Jobs)\s*=\s*\[([\s\S]*?)\];/i);
+  if (arrMatch) {
+    const objRegex = /\{([^}]+)\}/g;
+    let m: RegExpExecArray | null;
+    while ((m = objRegex.exec(arrMatch[1])) !== null) {
+      const body = m[1];
+      const getStr = (k: string) => body.match(new RegExp(`${k}\\s*:\\s*['"]([^'"]+)['"]`))?.[1] || '';
+      const getNum = (k: string) => Number(body.match(new RegExp(`${k}\\s*:\\s*(\\d+)`))?.[1]);
+      const getBool = (k: string) => /true/i.test(body.match(new RegExp(`${k}\\s*:\\s*(true|false)`))?.[1] || '');
+      const id = getStr('id');
+      const r = getNum('r');
+      const p = getNum('p');
+      const dNew = getNum('dNew');
+      const dOrig = getNum('dOrig');
+      const dRaw = getNum('d');
+      const d = Number.isFinite(dNew) ? dNew : dRaw;
+      const cpu = getNum('cpu') || 1;
+      const start = Number.isFinite(getNum('s')) ? getNum('s') : getNum('start');
+      const finish = Number.isFinite(getNum('e')) ? getNum('e') : getNum('finish');
+      const color = getStr('color') || undefined;
+      const relaxed = getBool('relaxed') || (Number.isFinite(dOrig) && Number.isFinite(dNew) && dNew !== dOrig);
+      const missed = isPart2 ? false : getBool('missed');
       if (id && Number.isFinite(r) && Number.isFinite(p) && Number.isFinite(d)) {
-        tableJobs.push({ id, r, p, d, cpu, start, finish, missed });
+        jsJobs.push({
+          id,
+          r,
+          p,
+          d,
+          dOrig: Number.isFinite(dOrig) ? dOrig : d,
+          dNew: Number.isFinite(dNew) ? dNew : d,
+          relaxed,
+          cpu,
+          start: Number.isFinite(start) ? start : 0,
+          finish: Number.isFinite(finish) ? finish : (Number.isFinite(start) ? start + p : p),
+          missed,
+          color,
+        });
       }
     }
-  });
+  }
 
-  const jobs = tableJobs.length >= 4 ? tableJobs : defaultJobs;
+  // Fallback: extract job rows from static HTML table if present
+  const tableJobs: EdfJobEntry[] = [];
+  if (jsJobs.length < 4) {
+    $('.job-table tbody tr').each((idx, tr) => {
+      const tds = $(tr)
+        .find('td')
+        .map((_i, td) => $(td).text().trim())
+        .get();
+      if (tds.length >= 8) {
+        const id = tds[0];
+        const r = Number(tds[1]);
+        const p = Number(tds[2]);
+        const dNumM = tds[3].match(/\d+/);
+        const d = dNumM ? Number(dNumM[0]) : NaN;
+        const cpu = Number(tds[4].replace(/[^0-9]/g, '')) || 1;
+        const winM = tds[5].match(/(\d+)\s*[-–]\s*(\d+)/);
+        const start = winM ? Number(winM[1]) : 0;
+        const finish = Number(tds[6]) || (winM ? Number(winM[2]) : start + p);
+        const missed = isPart2 ? false : /miss|fail/i.test(tds[7]);
+        const relaxed = $(tr).find('.relaxed-d').length > 0;
+        if (id && Number.isFinite(r) && Number.isFinite(p) && Number.isFinite(d)) {
+          const defP2 = defaultPart2Jobs.find((x) => x.id === id) || defaultPart2Jobs[idx];
+          tableJobs.push({
+            id,
+            r,
+            p,
+            d,
+            dOrig: defP2?.dOrig ?? d,
+            dNew: d,
+            relaxed: relaxed || Boolean(defP2?.relaxed && isPart2),
+            cpu,
+            start,
+            finish,
+            missed,
+            color: isPart2 ? defP2?.color : undefined,
+          });
+        }
+      }
+    });
+  }
+
+  const jobs = jsJobs.length >= 4 ? jsJobs : tableJobs.length >= 4 ? tableJobs : isPart2 ? defaultPart2Jobs : defaultPart1Jobs;
   const orderM = html.match(/dispatchOrder\s*=\s*\[([^\]]+)\]/i);
   let dispatchOrder = ['j1', 'j10', 'j7', 'j4', 'j6', 'j3', 'j5', 'j8', 'j2', 'j9'];
   if (orderM) {
@@ -4369,12 +4562,12 @@ function tryParseEdfScheduleData(html: string): EdfSceneModel | null {
       .map((s) => s.replace(/['"\s]/g, ''))
       .filter(Boolean);
     if (parsedOrder.length >= 4) dispatchOrder = parsedOrder;
-  } else if (tableJobs.length >= 4) {
+  } else if (jobs.length >= 4) {
     dispatchOrder = [...jobs].sort((a, b) => a.start - b.start || a.cpu - b.cpu).map((j) => j.id);
   }
 
   const dlM = html.match(/deadlineLines\s*=\s*\[([^\]]+)\]/i);
-  let deadlineLines = [5, 7, 10, 12, 16, 20];
+  let deadlineLines = isPart2 ? [7, 8, 10, 11, 12, 17, 18, 20, 26, 28] : [5, 7, 10, 12, 16, 20];
   if (dlM) {
     const parsedDl = dlM[1]
       .split(',')
@@ -4398,11 +4591,12 @@ function tryParseEdfScheduleData(html: string): EdfSceneModel | null {
 
   const cpuCount = Math.max(3, ...jobs.map((j) => j.cpu));
   const makespan = Math.max(28, ...jobs.map((j) => j.finish));
-  const initSec = 1.2;
-  const stepSec = 1.82;
-  const totalSec = Number((initSec + dispatchOrder.length * stepSec + 2.5).toFixed(1));
+  const initSec = isPart2 ? 1.3 : 1.2;
+  const stepSec = isPart2 ? 1.92 : 1.82;
+  const totalSec = isPart2 ? 25.0 : Number((initSec + dispatchOrder.length * stepSec + 2.5).toFixed(1));
 
   return {
+    isPart2,
     title: titleText,
     badge: badgeText,
     cpuCount,
@@ -4454,18 +4648,17 @@ function drawEdfFrame(
   ctx.save();
   ctx.scale(width / baseW, height / baseH);
 
-  // Map playback time proportionately if duration was overridden, else exact 1:1 (21.9s)
+  // Map playback time proportionately if duration was overridden
   const timelineScale = targetDurationSec > 0 ? model.totalSec / targetDurationSec : 1;
   const simT = Math.min(model.totalSec, Math.max(0, tSec * timelineScale));
 
-  // Count dispatched jobs at simT
   let activeIdx = -1;
   const dispatchedSet = new Set<string>();
   const jobRevealProgress = new Map<string, number>();
 
   for (let i = 0; i < model.dispatchOrder.length; i++) {
     const startT = model.initSec + i * model.stepSec;
-    const ganttAppearT = startT + 0.55; // table highlight -> gantt block pop
+    const ganttAppearT = startT + 0.55;
     const jobId = model.dispatchOrder[i];
     if (simT >= startT) {
       activeIdx = i;
@@ -4523,19 +4716,19 @@ function drawEdfFrame(
   const badgeTextW = ctx.measureText(model.badge).width;
   const badgeW = badgeTextW + 22;
   drawRoundedRect(ctx, badgeX, 15, badgeW, 24, 12);
-  ctx.fillStyle = 'rgba(248, 81, 73, 0.14)';
+  ctx.fillStyle = model.isPart2 ? 'rgba(63, 185, 80, 0.14)' : 'rgba(248, 81, 73, 0.14)';
   ctx.fill();
-  ctx.strokeStyle = 'rgba(248, 81, 73, 0.45)';
+  ctx.strokeStyle = model.isPart2 ? 'rgba(63, 185, 80, 0.45)' : 'rgba(248, 81, 73, 0.45)';
   ctx.lineWidth = 1;
   ctx.stroke();
-  ctx.fillStyle = '#ff7b72';
+  ctx.fillStyle = model.isPart2 ? '#56d364' : '#ff7b72';
   ctx.fillText(model.badge, badgeX + 11, 27);
 
   // Right Metrics Boxes
   const metrics = [
     { label: 'Jobs: ', val: String(model.jobs.length), color: '#58a6ff' },
     { label: 'Met: ', val: String(metCount), color: '#56d364' },
-    { label: 'Missed: ', val: String(missedCount), color: '#ff7b72' },
+    { label: 'Missed: ', val: String(missedCount), color: model.isPart2 ? '#56d364' : '#ff7b72' },
     { label: 'Makespan: ', val: String(curMakespan), color: '#58a6ff' },
   ];
   let mxRight = baseW - 24;
@@ -4564,12 +4757,12 @@ function drawEdfFrame(
   const topY = 68;
   const footerH = 38;
   const mainH = baseH - topY - footerH - 14;
-  const leftW = 446;
+  const leftW = 452;
   const gap = 14;
   const rightX = padX + leftW + gap;
   const rightW = baseW - rightX - padX;
 
-  // --- LEFT PANEL: CPU Dispatch & Job Output ---
+  // --- LEFT PANEL: CPU Dispatch / Rescheduled Output ---
   drawRoundedRect(ctx, padX, topY, leftW, mainH, 10);
   ctx.fillStyle = '#161b22';
   ctx.fill();
@@ -4580,11 +4773,15 @@ function drawEdfFrame(
   ctx.textAlign = 'left';
   ctx.fillStyle = '#58a6ff';
   ctx.font = 'bold 14px "DejaVu Sans Bold", sans-serif';
-  ctx.fillText('CPU Dispatch & Job Output', padX + 14, topY + 22);
+  ctx.fillText(model.isPart2 ? 'Rescheduled CPU & Job Output' : 'CPU Dispatch & Job Output', padX + 14, topY + 22);
   ctx.textAlign = 'right';
   ctx.fillStyle = '#8b949e';
-  ctx.font = '12px "DejaVu Sans", sans-serif';
-  ctx.fillText(`Makespan = ${model.makespan}`, padX + leftW - 14, topY + 22);
+  ctx.font = '11.5px "DejaVu Sans", sans-serif';
+  ctx.fillText(
+    model.isPart2 ? `Makespan = ${model.makespan} | Missed = 0` : `Makespan = ${model.makespan}`,
+    padX + leftW - 14,
+    topY + 22
+  );
 
   // CPU summary box
   const cpuBoxX = padX + 14;
@@ -4606,14 +4803,18 @@ function drawEdfFrame(
     const isCpuActive = activeCpus.has(i + 1);
     const ly = cpuBoxY + 16 + i * 21;
 
-    ctx.font = 'bold 11.2px "DejaVu Sans Mono Bold", "DejaVu Sans Mono", monospace';
-    ctx.fillStyle = isCpuActive ? '#58a6ff' : '#3d638d';
+    ctx.font = 'bold 11px "DejaVu Sans Mono Bold", "DejaVu Sans Mono", monospace';
+    if (model.isPart2) {
+      ctx.fillStyle = isCpuActive ? '#56d364' : '#2f6f3b';
+    } else {
+      ctx.fillStyle = isCpuActive ? '#58a6ff' : '#3d638d';
+    }
     ctx.fillText(tagPart, cpuBoxX + 10, ly);
     const tagW = ctx.measureText(tagPart).width;
 
     ctx.font = isCpuActive
-      ? 'bold 11px "DejaVu Sans Mono Bold", monospace'
-      : '11px "DejaVu Sans Mono", monospace';
+      ? 'bold 10.8px "DejaVu Sans Mono Bold", monospace'
+      : '10.8px "DejaVu Sans Mono", monospace';
     ctx.fillStyle = isCpuActive ? '#f0f6fc' : '#6e7681';
     ctx.fillText(restPart, cpuBoxX + 10 + tagW + 2, ly);
   }
@@ -4622,8 +4823,8 @@ function drawEdfFrame(
   const tblX = padX + 14;
   const tblY = cpuBoxY + cpuBoxH + 10;
   const tblW = leftW - 28;
-  const colRatios = [0.10, 0.07, 0.07, 0.08, 0.14, 0.19, 0.13, 0.22];
-  const colHeaders = ['Job', 'r', 'p', 'd', 'CPU', 'Window', 'Finish', 'Status'];
+  const colRatios = [0.10, 0.07, 0.07, 0.11, 0.14, 0.19, 0.12, 0.20];
+  const colHeaders = ['Job', 'r', 'p', model.isPart2 ? 'New d' : 'd', 'CPU', 'Window', 'Finish', 'Status'];
   const colXs: number[] = [];
   const colWs: number[] = [];
   let accX = tblX;
@@ -4645,7 +4846,7 @@ function drawEdfFrame(
 
   ctx.textAlign = 'center';
   ctx.fillStyle = '#8b949e';
-  ctx.font = 'bold 11.5px "DejaVu Sans Bold", sans-serif';
+  ctx.font = 'bold 11.2px "DejaVu Sans Bold", sans-serif';
   for (let c = 0; c < colHeaders.length; c++) {
     ctx.fillText(colHeaders[c], colXs[c] + colWs[c] / 2, tblY + 13);
   }
@@ -4659,9 +4860,9 @@ function drawEdfFrame(
     const isActive = j.id === activeJobId;
 
     if (isActive) {
-      ctx.fillStyle = 'rgba(88, 166, 255, 0.16)';
+      ctx.fillStyle = model.isPart2 ? 'rgba(63, 185, 80, 0.16)' : 'rgba(88, 166, 255, 0.16)';
       ctx.fillRect(tblX, ry, tblW, rowH);
-      ctx.fillStyle = '#58a6ff';
+      ctx.fillStyle = model.isPart2 ? '#56d364' : '#58a6ff';
       ctx.fillRect(tblX, ry, 3, rowH);
     } else if (rIdx % 2 === 1) {
       ctx.fillStyle = 'rgba(255, 255, 255, 0.015)';
@@ -4678,7 +4879,7 @@ function drawEdfFrame(
       j.id,
       String(j.r),
       String(j.p),
-      String(j.d),
+      String(j.dNew ?? j.d),
       isRevealed || isActive ? `CPU ${j.cpu}` : '—',
       isRevealed || isActive ? `[${j.start}-${j.finish}]` : '—',
       isRevealed || isActive ? String(j.finish) : '—',
@@ -4688,15 +4889,24 @@ function drawEdfFrame(
     for (let c = 0; c < vals.length; c++) {
       const cx = colXs[c] + colWs[c] / 2;
       const cy = ry + rowH / 2;
-      if (c === 0) {
+      if (c === 3 && model.isPart2 && j.relaxed) {
+        drawRoundedRect(ctx, cx - 14, cy - 9, 28, 18, 4);
+        ctx.fillStyle = 'rgba(240, 136, 62, 0.18)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(240, 136, 62, 0.55)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.font = 'bold 11px "DejaVu Sans Mono Bold", monospace';
+        ctx.fillStyle = '#ffa657';
+      } else if (c === 0) {
         ctx.font = 'bold 11.5px "DejaVu Sans Mono Bold", monospace';
-        ctx.fillStyle = isActive ? '#58a6ff' : '#f0f6fc';
+        ctx.fillStyle = isActive ? (model.isPart2 ? '#56d364' : '#58a6ff') : '#f0f6fc';
       } else if (c === 7 && isRevealed) {
         ctx.font = 'bold 11px "DejaVu Sans Bold", sans-serif';
         ctx.fillStyle = j.missed ? '#ff7b72' : '#56d364';
       } else if (c === 7) {
         ctx.font = '10.5px "DejaVu Sans", sans-serif';
-        ctx.fillStyle = isActive ? '#58a6ff' : '#6e7681';
+        ctx.fillStyle = isActive ? (model.isPart2 ? '#56d364' : '#58a6ff') : '#6e7681';
       } else {
         ctx.font = '11.5px "DejaVu Sans Mono", monospace';
         ctx.fillStyle = isRevealed || isActive ? '#c9d1d9' : '#6e7681';
@@ -4710,15 +4920,14 @@ function drawEdfFrame(
   drawRoundedRect(ctx, tblX, verdictY, tblW, 40, 8);
   if (verdictAlpha > 0.02) {
     ctx.globalAlpha = verdictAlpha;
-    ctx.fillStyle = 'rgba(248, 81, 73, 0.13)';
+    ctx.fillStyle = model.isPart2 ? 'rgba(63, 185, 80, 0.14)' : 'rgba(248, 81, 73, 0.13)';
     ctx.fill();
-    ctx.strokeStyle = 'rgba(248, 81, 73, 0.55)';
+    ctx.strokeStyle = model.isPart2 ? '#3fb950' : 'rgba(248, 81, 73, 0.55)';
     ctx.lineWidth = 1.2;
     ctx.stroke();
     ctx.textAlign = 'left';
-    ctx.fillStyle = '#ff7b72';
+    ctx.fillStyle = model.isPart2 ? '#56d364' : '#ff7b72';
     ctx.font = 'bold 10.6px "DejaVu Sans Bold", sans-serif';
-    // Split verdict cleanly on two lines inside 418px
     const splitAt = model.verdictText.indexOf('—');
     if (splitAt > 0) {
       ctx.fillText(model.verdictText.slice(0, splitAt).trim(), tblX + 10, verdictY + 13);
@@ -4735,7 +4944,13 @@ function drawEdfFrame(
     ctx.textAlign = 'center';
     ctx.fillStyle = '#6e7681';
     ctx.font = '11px "DejaVu Sans", sans-serif';
-    ctx.fillText('Awaiting full schedule completion for EDF feasibility verdict...', tblX + tblW / 2, verdictY + 20);
+    ctx.fillText(
+      model.isPart2
+        ? 'Applying deadline relaxation & verifying zero-miss EDF schedule...'
+        : 'Awaiting full schedule completion for EDF feasibility verdict...',
+      tblX + tblW / 2,
+      verdictY + 20
+    );
   }
 
   // --- RIGHT PANEL: Gantt Chart ---
@@ -4749,16 +4964,28 @@ function drawEdfFrame(
   ctx.textAlign = 'left';
   ctx.fillStyle = '#58a6ff';
   ctx.font = 'bold 14px "DejaVu Sans Bold", sans-serif';
-  ctx.fillText(`Gantt Chart — Attempt 1: Before Solution (0 → ${model.makespan})`, rightX + 16, topY + 22);
+  ctx.fillText(
+    model.isPart2
+      ? `Gantt Chart — Attempt 2: After Solution (0 → ${model.makespan})`
+      : `Gantt Chart — Attempt 1: Before Solution (0 → ${model.makespan})`,
+    rightX + 16,
+    topY + 22
+  );
 
   // Legend top-right
-  const legendItems = [
-    { label: 'OK (On Time)', color: '#56d364' },
-    { label: 'MISSED Deadline', color: '#ff7b72' },
-    { label: 'Deadline', color: '#ff7b72', dashed: true },
-  ];
+  const legendItems = model.isPart2
+    ? [
+        { label: '0 Missed (Success)', color: '#56d364' },
+        { label: 'Relaxed Deadline', color: '#ffa657' },
+        { label: 'Deadline Line', color: '#58a6ff', dashed: true },
+      ]
+    : [
+        { label: 'OK (On Time)', color: '#56d364' },
+        { label: 'MISSED Deadline', color: '#ff7b72' },
+        { label: 'Deadline', color: '#ff7b72', dashed: true },
+      ];
   let legX = rightX + rightW - 16;
-  ctx.font = '11px "DejaVu Sans", sans-serif';
+  ctx.font = '10.8px "DejaVu Sans", sans-serif';
   for (let i = legendItems.length - 1; i >= 0; i--) {
     const it = legendItems[i];
     const lw = ctx.measureText(it.label).width;
@@ -4781,18 +5008,26 @@ function drawEdfFrame(
       ctx.fillStyle = it.color;
       ctx.fill();
     }
-    legX -= 16;
+    legX -= 15;
   }
 
   // Subtitle
   ctx.textAlign = 'left';
-  ctx.fillStyle = '#8b949e';
-  ctx.font = '11.5px "DejaVu Sans", sans-serif';
-  ctx.fillText(
-    `Non-preemptive Earliest-Deadline-First across ${model.cpuCount} CPUs · Critical deadlines: [${model.deadlineLines.join(', ')}]`,
-    rightX + 16,
-    topY + 44
-  );
+  if (model.isPart2 && isCompleted) {
+    ctx.fillStyle = '#56d364';
+    ctx.font = 'bold 11.5px "DejaVu Sans Bold", sans-serif';
+    ctx.fillText(`Result: SUCCESS — All 10 scheduled jobs met deadlines (Makespan = ${model.makespan})`, rightX + 16, topY + 44);
+  } else {
+    ctx.fillStyle = '#8b949e';
+    ctx.font = '11.5px "DejaVu Sans", sans-serif';
+    ctx.fillText(
+      model.isPart2
+        ? `Deadline Relaxation across ${model.cpuCount} CPUs · New deadlines: [${model.deadlineLines.join(', ')}]`
+        : `Non-preemptive Earliest-Deadline-First across ${model.cpuCount} CPUs · Critical deadlines: [${model.deadlineLines.join(', ')}]`,
+      rightX + 16,
+      topY + 44
+    );
+  }
 
   // Gantt Track Coordinates
   const labelColW = 76;
@@ -4823,23 +5058,25 @@ function drawEdfFrame(
     const ly = lanesTopY + cIdx * (laneH + laneGap);
     const isCpuLit = activeCpus.has(cpuNum);
 
-    // Left CPU badge
     drawRoundedRect(ctx, rightX + 16, ly, labelColW - 8, laneH, 8);
-    ctx.fillStyle = isCpuLit ? 'rgba(88, 166, 255, 0.14)' : '#0d1117';
+    ctx.fillStyle = isCpuLit
+      ? model.isPart2
+        ? 'rgba(63, 185, 80, 0.14)'
+        : 'rgba(88, 166, 255, 0.14)'
+      : '#0d1117';
     ctx.fill();
-    ctx.strokeStyle = isCpuLit ? '#58a6ff' : '#30363d';
+    ctx.strokeStyle = isCpuLit ? (model.isPart2 ? '#56d364' : '#58a6ff') : '#30363d';
     ctx.lineWidth = 1;
     ctx.stroke();
 
     ctx.textAlign = 'center';
-    ctx.fillStyle = isCpuLit ? '#58a6ff' : '#8b949e';
+    ctx.fillStyle = isCpuLit ? (model.isPart2 ? '#56d364' : '#58a6ff') : '#8b949e';
     ctx.font = 'bold 13px "DejaVu Sans Bold", sans-serif';
     ctx.fillText(`CPU ${cpuNum}`, rightX + 16 + (labelColW - 8) / 2, ly + laneH / 2 - 8);
     ctx.fillStyle = '#6e7681';
     ctx.font = '10.5px "DejaVu Sans", sans-serif';
     ctx.fillText('Worker', rightX + 16 + (labelColW - 8) / 2, ly + laneH / 2 + 10);
 
-    // Lane track box
     drawRoundedRect(ctx, trackX, ly, trackW, laneH, 8);
     ctx.fillStyle = '#0d1117';
     ctx.fill();
@@ -4847,15 +5084,15 @@ function drawEdfFrame(
     ctx.stroke();
   }
 
-  // Deadline vertical dashed red lines
+  // Deadline vertical dashed lines
   const lanesBottomY = lanesTopY + model.cpuCount * laneH + (model.cpuCount - 1) * laneGap;
-  ctx.font = 'bold 10.5px "DejaVu Sans Mono Bold", monospace';
+  ctx.font = 'bold 10px "DejaVu Sans Mono Bold", monospace';
   ctx.textAlign = 'center';
   for (const dl of model.deadlineLines) {
     if (dl > model.makespan) continue;
     const dx = timeToX(dl);
     ctx.save();
-    ctx.strokeStyle = 'rgba(255, 123, 114, 0.55)';
+    ctx.strokeStyle = model.isPart2 ? 'rgba(88, 166, 255, 0.45)' : 'rgba(255, 123, 114, 0.55)';
     ctx.lineWidth = 1.5;
     ctx.setLineDash([5, 4]);
     ctx.beginPath();
@@ -4864,7 +5101,7 @@ function drawEdfFrame(
     ctx.stroke();
     ctx.restore();
 
-    ctx.fillStyle = '#ff7b72';
+    ctx.fillStyle = model.isPart2 ? '#58a6ff' : '#ff7b72';
     ctx.fillText(`d=${dl}`, dx, lanesTopY - 12);
   }
 
@@ -4875,7 +5112,9 @@ function drawEdfFrame(
   let missColorIdx = 0;
   const blockColors = new Map<string, string>();
   for (const jb of model.jobs) {
-    if (jb.missed) {
+    if (jb.color) {
+      blockColors.set(jb.id, jb.color);
+    } else if (jb.missed) {
       blockColors.set(jb.id, paletteMissed[missColorIdx++ % paletteMissed.length]);
     } else {
       blockColors.set(jb.id, paletteOk[okColorIdx++ % paletteOk.length]);
@@ -4901,7 +5140,7 @@ function drawEdfFrame(
       ctx.shadowColor = 'rgba(248, 81, 73, 0.45)';
       ctx.shadowBlur = 10;
     } else {
-      ctx.shadowColor = 'rgba(88, 166, 255, 0.25)';
+      ctx.shadowColor = model.isPart2 ? 'rgba(63, 185, 80, 0.25)' : 'rgba(88, 166, 255, 0.25)';
       ctx.shadowBlur = 6;
     }
 
@@ -4911,12 +5150,13 @@ function drawEdfFrame(
 
     ctx.shadowBlur = 0;
     ctx.lineWidth = jb.missed ? 2 : 1.5;
-    ctx.strokeStyle = jb.missed ? '#ff7b72' : '#79c0ff';
+    ctx.strokeStyle = jb.missed ? '#ff7b72' : model.isPart2 ? 'rgba(255,255,255,0.38)' : '#79c0ff';
     ctx.stroke();
 
     // Job label inside block
     ctx.fillStyle = '#ffffff';
     ctx.textAlign = 'center';
+    const showD = jb.dNew ?? jb.d;
     if (drawW >= 95) {
       ctx.font = 'bold 13px "DejaVu Sans Mono Bold", sans-serif';
       ctx.fillText(jb.id, fullX + drawW / 2, drawY + drawH * 0.34);
@@ -4925,7 +5165,7 @@ function drawEdfFrame(
       ctx.fillText(`[${jb.start}-${jb.finish}]`, fullX + drawW / 2, drawY + drawH * 0.57);
       ctx.font = 'bold 10px "DejaVu Sans Bold", sans-serif';
       ctx.fillStyle = jb.missed ? '#ffdcd7' : '#aff5b4';
-      ctx.fillText(jb.missed ? `MISSED (d=${jb.d})` : `OK (d=${jb.d})`, fullX + drawW / 2, drawY + drawH * 0.79);
+      ctx.fillText(jb.missed ? `MISSED (d=${showD})` : `OK (d=${showD})`, fullX + drawW / 2, drawY + drawH * 0.79);
     } else if (drawW >= 42) {
       ctx.font = 'bold 11.5px "DejaVu Sans Mono Bold", sans-serif';
       ctx.fillText(jb.id, fullX + drawW / 2, drawY + drawH * 0.38);
@@ -4969,24 +5209,31 @@ function drawEdfFrame(
   ctx.lineTo(baseW, footY);
   ctx.stroke();
 
-  let phaseMsg = 'Initializing Non-Preemptive EDF Scheduler (3 CPUs, 10 Jobs)...';
+  let phaseMsg = model.isPart2
+    ? 'Initializing Rescheduled EDF Verification (3 CPUs, 10 Jobs, Deadline Relaxation)...'
+    : 'Initializing Non-Preemptive EDF Scheduler (3 CPUs, 10 Jobs)...';
   if (isCompleted) {
-    phaseMsg = `Simulation Complete — Met: ${metCount} | Missed: ${missedCount} | Makespan = ${model.makespan} units`;
+    phaseMsg = model.isPart2
+      ? `Result: SUCCESS — All ${metCount} scheduled jobs met deadlines | Missed: 0 | Makespan = ${model.makespan} units`
+      : `Simulation Complete — Met: ${metCount} | Missed: ${missedCount} | Makespan = ${model.makespan} units`;
   } else if (activeIdx >= 0) {
     const ajId = model.dispatchOrder[activeIdx];
     const aj = model.jobs.find((x) => x.id === ajId);
     if (aj) {
-      phaseMsg = `Dispatching ${aj.id} → CPU ${aj.cpu} [${aj.start}-${aj.finish}] (r=${aj.r}, d=${aj.d}) — ${aj.missed ? 'MISSED DEADLINE' : 'ON TIME'}`;
+      const showD = aj.dNew ?? aj.d;
+      phaseMsg = model.isPart2
+        ? `Dispatching ${aj.id} → CPU ${aj.cpu} [${aj.start}-${aj.finish}] (r=${aj.r}, ${aj.relaxed ? `Relaxed d=${showD}` : `d=${showD}`}) — ON TIME`
+        : `Dispatching ${aj.id} → CPU ${aj.cpu} [${aj.start}-${aj.finish}] (r=${aj.r}, d=${aj.d}) — ${aj.missed ? 'MISSED DEADLINE' : 'ON TIME'}`;
     }
   }
 
   ctx.textAlign = 'left';
-  ctx.fillStyle = isCompleted ? '#ff7b72' : '#c9d1d9';
-  ctx.font = '12px "DejaVu Sans", sans-serif';
+  ctx.fillStyle = isCompleted ? (model.isPart2 ? '#56d364' : '#ff7b72') : '#c9d1d9';
+  ctx.font = isCompleted && model.isPart2 ? 'bold 12px "DejaVu Sans Bold", sans-serif' : '12px "DejaVu Sans", sans-serif';
   ctx.fillText(phaseMsg, 24, footY + footerH / 2);
 
   ctx.textAlign = 'right';
-  ctx.fillStyle = '#58a6ff';
+  ctx.fillStyle = model.isPart2 ? '#56d364' : '#58a6ff';
   ctx.font = 'bold 12px "DejaVu Sans Mono Bold", monospace';
   ctx.fillText(`${Math.min(targetDurationSec, tSec).toFixed(1)}s / ${targetDurationSec.toFixed(1)}s`, baseW - 24, footY + footerH / 2);
 
@@ -5006,6 +5253,7 @@ async function renderAnimatedEdfVideo(params: {
   audioFitMode?: string;
   audioVolume?: number;
   useInlineAutoAudio?: boolean;
+  youtubeHdProfile?: boolean;
   onProgress?: (pct: number, stage: string) => void;
 }): Promise<void> {
   registerStudioCanvasFonts();
@@ -5033,8 +5281,10 @@ async function renderAnimatedEdfVideo(params: {
     ffmpegArgs.push('-i', params.audioFilePath);
   } else if (useInlineAudio) {
     ffmpegArgs.push(
-      '-f', 'lavfi', '-t', String(duration), '-i', 'sine=frequency=146.83:sample_rate=44100',
-      '-f', 'lavfi', '-t', String(duration), '-i', 'sine=frequency=220:sample_rate=44100'
+      '-f', 'lavfi', '-t', String(duration), '-i', 'sine=frequency=130.81:sample_rate=48000',
+      '-f', 'lavfi', '-t', String(duration), '-i', 'sine=frequency=196.00:sample_rate=48000',
+      '-f', 'lavfi', '-t', String(duration), '-i', 'sine=frequency=246.94:sample_rate=48000',
+      '-f', 'lavfi', '-t', String(duration), '-i', 'sine=frequency=293.66:sample_rate=48000'
     );
   }
 
@@ -5055,12 +5305,14 @@ async function renderAnimatedEdfVideo(params: {
       '-pix_fmt', 'yuv420p'
     );
   } else {
-    const preset = quality === 'high' ? 'veryfast' : 'ultrafast';
-    const crf = quality === 'draft' ? '26' : quality === 'high' ? '18' : '21';
+    const preset = params.youtubeHdProfile ? 'medium' : quality === 'high' ? 'veryfast' : 'ultrafast';
+    const crf = quality === 'draft' ? '26' : quality === 'high' || params.youtubeHdProfile ? '18' : '21';
     ffmpegArgs.push(
       '-c:v', 'libx264',
       '-preset', preset,
       '-crf', crf,
+      '-profile:v', 'high',
+      '-level', '4.0',
       '-threads', '0',
       '-pix_fmt', 'yuv420p',
       '-movflags', '+faststart'
@@ -5074,19 +5326,21 @@ async function renderAnimatedEdfVideo(params: {
       '-map', '1:a:0',
       '-filter:a', `volume=${vol}`,
       '-c:a', fmt === 'webm' ? 'libopus' : 'aac',
-      '-b:a', '128k',
+      '-ar', fmt === 'webm' ? '48000' : '48000',
+      '-b:a', '192k',
       '-shortest'
     );
   } else if (useInlineAudio) {
-    const fadeOutStart = Math.max(0.2, duration - 0.6);
-    const effVol = (0.14 * vol).toFixed(2);
+    const fadeOutStart = Math.max(0.5, duration - 1.4);
+    const effVol = (0.28 * vol).toFixed(2);
     ffmpegArgs.push(
       '-filter_complex',
-      `[1:a][2:a]amix=inputs=2:duration=shortest,afade=t=in:st=0:d=0.5,afade=t=out:st=${fadeOutStart}:d=0.6,volume=${effVol}[aout]`,
+      `[1:a][2:a][3:a][4:a]amix=inputs=4:duration=shortest:normalize=0,lowpass=f=680,aformat=channel_layouts=stereo:sample_rates=48000,afade=t=in:st=0:d=1.2,afade=t=out:st=${fadeOutStart}:d=1.4,volume=${effVol}[aout]`,
       '-map', '0:v:0',
       '-map', '[aout]',
       '-c:a', fmt === 'webm' ? 'libopus' : 'aac',
-      '-b:a', '128k',
+      '-ar', '48000',
+      '-b:a', '192k',
       '-shortest'
     );
   }
@@ -5124,6 +5378,7 @@ async function renderAnimatedEdfVideo(params: {
 }
 
 let _readyEdfDemoPromise: Promise<Record<string, unknown>> | null = null;
+let _readyEdfPart2Promise: Promise<Record<string, unknown>> | null = null;
 
 export async function ensureReadyEdfDemoVideo(
   outputDir: string,
@@ -5219,6 +5474,108 @@ export async function ensureReadyEdfDemoVideo(
     return await _readyEdfDemoPromise;
   } finally {
     _readyEdfDemoPromise = null;
+  }
+}
+
+export async function ensureReadyEdfPart2Video(
+  outputDir: string,
+  audioDir: string
+): Promise<Record<string, unknown>> {
+  const filename = 'edf_part2_after_solution_hd_youtube.mp4';
+  const fixedAudioId = 'aud_edf_part2_calm_music.wav';
+  const outPath = path.join(outputDir, filename);
+  const audioPath = path.join(audioDir, fixedAudioId);
+
+  if (fs.existsSync(outPath) && fs.statSync(outPath).size > 50000 && fs.existsSync(audioPath)) {
+    const fsize = fs.statSync(outPath).size;
+    return {
+      success: true,
+      part: 2,
+      filename,
+      download_url: `/api/studio/download/${encodeURIComponent(filename)}`,
+      preview_url: `/api/studio/media/${encodeURIComponent(filename)}`,
+      audio_id: fixedAudioId,
+      audio_url: `/api/studio/audio/${encodeURIComponent(fixedAudioId)}`,
+      file_size: fsize,
+      width: 1280,
+      height: 720,
+      fps: 30,
+      duration_seconds: 25,
+      format: 'mp4',
+      youtube_ready: true,
+      has_audio: true,
+      voice_name: 'موسيقى هادئة بدون صوت بشري',
+      auto_audio_type: 'music_only',
+      voice_script: '',
+      html: EDF_PART2_HTML,
+    };
+  }
+
+  if (_readyEdfPart2Promise) {
+    return _readyEdfPart2Promise;
+  }
+
+  _readyEdfPart2Promise = (async () => {
+    fs.mkdirSync(outputDir, { recursive: true });
+    fs.mkdirSync(audioDir, { recursive: true });
+
+    const audioOut = await generateStudioAudioPreview({
+      audioDir,
+      html: EDF_PART2_HTML,
+      duration: 25,
+      autoAudioType: 'music_only',
+      voiceName: '',
+      voiceScript: '',
+      notes: 'موسيقى خلفية هادئة فقط بدون أي صوت رجالي',
+      fixedAudioId,
+    });
+
+    const model = tryParseEdfScheduleData(EDF_PART2_HTML)!;
+    const tmpOut = path.join(outputDir, `tmp_${filename}`);
+    await renderAnimatedEdfVideo({
+      model,
+      width: 1280,
+      height: 720,
+      fps: 30,
+      duration: 25,
+      fmt: 'mp4',
+      quality: 'high',
+      youtubeHdProfile: true,
+      outPath: tmpOut,
+      audioFilePath: path.join(audioDir, audioOut.audio_id),
+      audioFitMode: 'fit_pad_trim',
+      audioVolume: 1.0,
+    });
+    fs.renameSync(tmpOut, outPath);
+
+    const fsize = fs.statSync(outPath).size;
+    return {
+      success: true,
+      part: 2,
+      filename,
+      download_url: `/api/studio/download/${encodeURIComponent(filename)}`,
+      preview_url: `/api/studio/media/${encodeURIComponent(filename)}`,
+      audio_id: audioOut.audio_id,
+      audio_url: audioOut.preview_url,
+      file_size: fsize,
+      width: 1280,
+      height: 720,
+      fps: 30,
+      duration_seconds: 25,
+      format: 'mp4',
+      youtube_ready: true,
+      has_audio: true,
+      voice_name: 'موسيقى هادئة بدون صوت بشري',
+      auto_audio_type: 'music_only',
+      voice_script: '',
+      html: EDF_PART2_HTML,
+    };
+  })();
+
+  try {
+    return await _readyEdfPart2Promise;
+  } finally {
+    _readyEdfPart2Promise = null;
   }
 }
 
@@ -5321,23 +5678,26 @@ export async function startHtmlToVideoRender(params: {
         return;
       }
 
-      // Resolve audio (uploaded/pregenerated OR on-demand neural speech generation)
+      // Resolve audio (uploaded/pregenerated OR on-demand neural speech / calm music)
       let resolvedAudioPath = params.audioFilePath && fs.existsSync(params.audioFilePath) ? params.audioFilePath : undefined;
       const autoType = params.autoAudioType || 'voice_and_music';
-      if (!resolvedAudioPath && params.autoAudio && fmt !== 'gif' && autoType !== 'music_only') {
+      if (!resolvedAudioPath && params.autoAudio && fmt !== 'gif') {
         videoJobs.set(jobId, {
           job_id: jobId,
           status: 'running',
           percent: 25,
-          stage: 'جاري توليد التعليق الصوتي الأكاديمي المتزامن...',
+          stage:
+            autoType === 'music_only'
+              ? 'جاري تجهيز الموسيقى الهادئة المتناغمة...'
+              : 'جاري توليد التعليق الصوتي الأكاديمي المتزامن...',
         });
         const generated = await generateStudioAudioPreview({
           audioDir: params.audioDir,
           html: params.html || '',
           duration,
           autoAudioType: autoType,
-          voiceName: params.voiceName || 'Charon',
-          voiceScript: params.voiceScript || '',
+          voiceName: autoType === 'music_only' ? '' : params.voiceName || 'Charon',
+          voiceScript: autoType === 'music_only' ? '' : params.voiceScript || '',
           notes: params.notes || '',
         });
         const cand = path.join(params.audioDir, generated.audio_id);
