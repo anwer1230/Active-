@@ -4485,33 +4485,40 @@ async function generatePDF(){
   }
   const cap = $('#capturePaper');
   cap.innerHTML = paperHTML('capture');
-  await new Promise(r => setTimeout(r, 120));
+  await new Promise(r => setTimeout(r, 80));
+
+  const isCompact = (window.innerWidth <= 900) || (typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || ''));
+  const capScale = isCompact ? 1.4 : 1.75;
 
   const canvas = await html2canvas(cap, {
-    scale: 2,
+    scale: capScale,
     backgroundColor: '#ffffff',
     useCORS: true,
+    imageTimeout: 1200,
     logging: false,
     windowWidth: 794
   });
 
-  const imgData = canvas.toDataURL('image/jpeg', 0.92);
+  const cw = Math.max(1, canvas.width);
+  const ch = canvas.height;
+  const imgData = canvas.toDataURL('image/jpeg', 0.88);
+  try { canvas.width = 0; canvas.height = 0; } catch (_) {}
   const { jsPDF } = window.jspdf;
-  const pdf = new jsPDF('p','mm','a4');
+  const pdf = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4', compress: true });
 
   const pageW = 210, pageH = 297;
   const imgW = pageW;
-  const imgH = canvas.height * imgW / canvas.width;
+  const imgH = ch * imgW / cw;
 
   let remaining = imgH;
   let pos = 0;
-  pdf.addImage(imgData, 'JPEG', 0, pos, imgW, imgH);
+  pdf.addImage(imgData, 'JPEG', 0, pos, imgW, imgH, undefined, 'FAST');
   remaining -= pageH;
 
   while(remaining > 1){
     pos -= pageH;
     pdf.addPage();
-    pdf.addImage(imgData, 'JPEG', 0, pos, imgW, imgH);
+    pdf.addImage(imgData, 'JPEG', 0, pos, imgW, imgH, undefined, 'FAST');
     remaining -= pageH;
   }
 
@@ -4632,9 +4639,38 @@ async function exportExamHTML(){
 }
 
 /* ============ الطباعة ============ */
+function tryPrintExamViaParent(printInnerHtml, extraBodyClass, fallbackFn){
+  try{
+    if(window.parent && window.parent !== window && typeof window.parent.printActivitiesViaParent === 'function'){
+      const stylesHtml = Array.from(document.querySelectorAll('link[rel="stylesheet"], style'))
+        .map(s => s.outerHTML)
+        .join('\n');
+      const hostClasses = [document.body.className || '', extraBodyClass || ''].filter(Boolean).join(' ').trim();
+      window.parent.printActivitiesViaParent(
+        stylesHtml,
+        `<div id="printRoot" dir="rtl" style="display:block!important;">${printInnerHtml}</div>`,
+        fallbackFn,
+        { rootCssText: document.documentElement.style.cssText || '', hostClassName: hostClasses }
+      );
+      return true;
+    }
+  }catch(_){}
+  return false;
+}
+
 $('#btnPrint').addEventListener('click', ()=>{
-  $('#printRoot').innerHTML = paperHTML('capture');
-  setTimeout(()=>window.print(), 120);
+  const html = paperHTML('capture');
+  if(tryPrintExamViaParent(html, '', async ()=>{
+    try{
+      showBusy('جارٍ تجهيز ملف PDF للطباعة...');
+      const blob = await generatePDF();
+      downloadBlob(blob, (defaultFileName() || 'اختبار') + '.pdf');
+    }finally{ hideBusy(); }
+  })){
+    return;
+  }
+  $('#printRoot').innerHTML = html;
+  setTimeout(()=>window.print(), 100);
 });
 
 /* ==================================================
@@ -5583,20 +5619,27 @@ function generateAnalysisReportHTML(){
 
 function printAnalysisReport(){
   calculateAll();
+  const reportHtml = generateAnalysisReportHTML();
+  if(tryPrintExamViaParent(reportHtml, 'print-mode-analysis', () => exportAnalysisToPdf())){
+    return;
+  }
   const printRoot = document.getElementById('printRoot');
   if(!printRoot){
     toast('تعذر تهيئة طباعة التحليل', 'err');
     return;
   }
-  printRoot.innerHTML = generateAnalysisReportHTML();
+  printRoot.innerHTML = reportHtml;
   document.body.classList.add('print-mode-analysis');
-
+  const cleanup = () => {
+    document.body.classList.remove('print-mode-analysis');
+    printRoot.innerHTML = '';
+    window.removeEventListener('afterprint', cleanup);
+  };
+  window.addEventListener('afterprint', cleanup, { once: true });
   setTimeout(() => {
+    window.focus();
     window.print();
-    setTimeout(() => {
-      document.body.classList.remove('print-mode-analysis');
-    }, 1500);
-  }, 120);
+  }, 100);
 }
 
 /* تصدير كشف التحليل الآلي كملف PDF عالي الدقة */
@@ -5623,10 +5666,12 @@ async function exportAnalysisToPdf(){
     // حفظ مراجع الحقول الحية لنقل قيمها الحقيقية بدقة
     const liveInputs = Array.from(container.querySelectorAll('input'));
     const liveTextareas = Array.from(container.querySelectorAll('textarea'));
+    const isCompact = (window.innerWidth <= 900) || (typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || ''));
 
     const canvas = await html2canvas(container, {
-      scale: 2,
+      scale: isCompact ? 1.4 : 1.75,
       useCORS: true,
+      imageTimeout: 1200,
       backgroundColor: '#ffffff',
       logging: false,
       windowWidth: 1300,
@@ -6593,10 +6638,13 @@ function printMonthlySheet(){
     window.print();
     return;
   }
-  printRoot.innerHTML = '';
   const clone = sheet.cloneNode(true);
   clone.removeAttribute('id');
   clone.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+  if(tryPrintExamViaParent(clone.outerHTML, 'print-mode-monthly')){
+    return;
+  }
+  printRoot.innerHTML = '';
   printRoot.appendChild(clone);
   document.body.classList.remove('print-mode-analysis');
   document.body.classList.add('print-mode-monthly');
@@ -6606,9 +6654,11 @@ function printMonthlySheet(){
     printRoot.innerHTML = '';
     window.removeEventListener('afterprint', cleanup);
   };
-  window.addEventListener('afterprint', cleanup);
-  setTimeout(() => window.print(), 60);
-  setTimeout(cleanup, 3000);
+  window.addEventListener('afterprint', cleanup, { once: true });
+  setTimeout(() => {
+    window.focus();
+    window.print();
+  }, 80);
 }
 
 window.switchToMonthlyTab = switchToMonthlyTab;

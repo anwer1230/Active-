@@ -1623,15 +1623,19 @@
       try {
         window.focus();
         window.print();
-      } catch (_) {}
+      } catch (_) {
+        cleanup();
+        exportActivePreviewPdf();
+        return;
+      }
 
       fallbackTimer = setTimeout(() => {
-        if (!nativePrintStarted) {
+        if (!nativePrintStarted && document.hasFocus()) {
           cleanup();
           exportActivePreviewPdf();
         }
-      }, 650);
-    }, 180);
+      }, 2200);
+    }, 120);
   }
 
   async function exportActivePreviewPdf() {
@@ -1654,8 +1658,12 @@
 
     try {
       if (document.fonts && document.fonts.ready) await document.fonts.ready;
-      await new Promise(r => setTimeout(r, 250));
+      await new Promise(r => setTimeout(r, 120));
       const sheets = Array.from(tempWrap.querySelectorAll('.canva-a4-sheet'));
+      const isCompact = (window.innerWidth <= 900) || (typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || ''));
+      const canvaScale = isCompact ? 1.35 : 1.65;
+      tempWrap.innerHTML = '';
+
       const { jsPDF } = window.jspdf;
       const pdf = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4', compress: true });
       let firstPdf = true;
@@ -1663,11 +1671,14 @@
       for (let i = 0; i < sheets.length; i++) {
         const sh = sheets[i];
         showStatus(`⏳ جاري تحويل صفحة ${i + 1} من ${sheets.length} إلى PDF...`);
+        tempWrap.appendChild(sh);
+        await new Promise(r => setTimeout(r, 0));
         const capH = Math.max(1123, sh.scrollHeight);
-        const canvas = await window.html2canvas(sh, {
-          scale: 2,
+        let canvas = await window.html2canvas(sh, {
+          scale: canvaScale,
           useCORS: true,
           allowTaint: false,
+          imageTimeout: 1200,
           backgroundColor: '#ffffff',
           width: 794,
           height: capH,
@@ -1677,6 +1688,7 @@
           scrollY: 0,
           logging: false,
         });
+        if (sh.parentNode === tempWrap) tempWrap.removeChild(sh);
 
         const pageWmm = 210, pageHmm = 297;
         const ratio = canvas.height / Math.max(1, canvas.width);
@@ -1684,7 +1696,7 @@
           if (!firstPdf) pdf.addPage('a4', 'p');
           let rW = pageWmm, rH = ratio * pageWmm;
           if (rH > pageHmm) { rH = pageHmm; rW = pageHmm / ratio; }
-          pdf.addImage(canvas.toDataURL('image/jpeg', 0.93), 'JPEG', Math.max(0, (pageWmm - rW) / 2), 0, rW, rH, undefined, 'FAST');
+          pdf.addImage(canvas.toDataURL('image/jpeg', 0.88), 'JPEG', Math.max(0, (pageWmm - rW) / 2), 0, rW, rH, undefined, 'FAST');
           firstPdf = false;
         } else {
           const sliceMaxH = Math.floor(pageHmm * (canvas.width / pageWmm));
@@ -1699,11 +1711,13 @@
             ctx.fillRect(0, 0, sc.width, sc.height);
             ctx.drawImage(canvas, 0, y, canvas.width, sH, 0, 0, canvas.width, sH);
             if (!firstPdf) pdf.addPage('a4', 'p');
-            pdf.addImage(sc.toDataURL('image/jpeg', 0.93), 'JPEG', 0, 0, pageWmm, pageHmm, undefined, 'FAST');
+            pdf.addImage(sc.toDataURL('image/jpeg', 0.88), 'JPEG', 0, 0, pageWmm, pageHmm, undefined, 'FAST');
             y += sH;
             firstPdf = false;
           }
         }
+        try { canvas.width = 0; canvas.height = 0; } catch (_) {}
+        canvas = null;
       }
 
       const safeTitle = (item.template.name || 'canva_template').replace(/[^\u0600-\u06FFa-zA-Z0-9_-]+/g, '_');

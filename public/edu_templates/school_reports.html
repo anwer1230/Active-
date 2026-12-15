@@ -821,12 +821,14 @@
         @page { size: A4; margin: 0 !important; }
         html, body {
             width: 210mm !important; min-width: 210mm !important;
+            height: auto !important; min-height: 0 !important; max-height: none !important;
+            overflow: visible !important; display: block !important;
             background: white !important; padding: 0 !important; margin: 0 !important; font-size: 11pt;
             letter-spacing: 0 !important;
             -webkit-text-size-adjust: 100% !important; text-size-adjust: 100% !important;
         }
         * { letter-spacing: 0 !important; animation: none !important; transition: none !important; backdrop-filter: none !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; color-adjust: exact !important; forced-color-adjust: none !important; }
-        .container { box-shadow: none !important; width: 210mm !important; min-width: 210mm !important; max-width: 210mm !important; margin: 0 !important; padding: 0 !important; transform: none !important; }
+        .container { display: block !important; height: auto !important; overflow: visible !important; box-shadow: none !important; width: 210mm !important; min-width: 210mm !important; max-width: 210mm !important; margin: 0 !important; padding: 0 !important; transform: none !important; }
         .toolbar, .preview-bar, .fmt-bar, .modal-overlay, .witness-actions, .witness-box-tools, .page-ctrl-bar, .witness-del-btn, .print-btn-container, .no-print, .edit-only, .pdf-overlay, .pdf-ready-banner, .img-lightbox, .evidence-box.evidence-placeholder, .evidence-box.no-actual-image, .evidence-grid.evidence-grid-empty, .evidence-grid:empty, .sub-heading.witness-heading-empty { display: none !important; }
         .cover { width: 100% !important; height: 296mm !important; min-height: 296mm !important; max-height: 296mm !important; overflow: hidden !important; margin: 0; border-radius: 0; page-break-after: always; }
         .cover::before { display: none; }
@@ -6892,7 +6894,8 @@ function buildReportsParentPrintPayload() {
     return {
         stylesHtml,
         bodyHtml: `<div class="container" dir="rtl">${clone.innerHTML}</div>`,
-        rootCssText: document.documentElement.style.cssText || ''
+        rootCssText: document.documentElement.style.cssText || '',
+        hostClassName: document.body.className || ''
     };
 }
 
@@ -6974,12 +6977,12 @@ function printDocument() {
     if (parentCanPrint) {
         const payload = buildReportsParentPrintPayload();
         if (payload) {
-            setStatus('🖨️ جاري فتح الطباعة بالقالب المحدد...');
+            setStatus('🖨️ جاري فتح نافذة الطباعة لجميع الصفحات...');
             window.parent.printActivitiesViaParent(
                 payload.stylesHtml,
                 payload.bodyHtml,
                 () => exportPDF(),
-                { rootCssText: payload.rootCssText }
+                { rootCssText: payload.rootCssText, hostClassName: payload.hostClassName }
             );
             setTimeout(() => {
                 if (isPrintPreview) applyPreviewZoom();
@@ -6990,26 +6993,45 @@ function printDocument() {
 
     setStatus('جارٍ إرسال الملف للطباعة...');
     let printTriggered = false;
+    let cleaned = false;
     const onBefore = () => { printTriggered = true; };
     const mql = typeof window.matchMedia === 'function' ? window.matchMedia('print') : null;
     const onMql = (ev) => { if (ev && ev.matches) printTriggered = true; };
+    const cleanupStandalone = () => {
+        if (cleaned) return;
+        cleaned = true;
+        window.removeEventListener('beforeprint', onBefore);
+        window.removeEventListener('blur', onBefore);
+        window.removeEventListener('afterprint', cleanupStandalone);
+        if (mql && typeof mql.removeEventListener === 'function') mql.removeEventListener('change', onMql);
+        if (isPrintPreview) applyPreviewZoom();
+    };
     window.addEventListener('beforeprint', onBefore, { once: true });
+    window.addEventListener('blur', onBefore, { once: true });
+    window.addEventListener('afterprint', cleanupStandalone, { once: true });
     if (mql && typeof mql.addEventListener === 'function') mql.addEventListener('change', onMql);
 
     setTimeout(() => {
+        let printThrew = false;
         try {
             window.focus();
             window.print();
-        } catch (e) {}
+        } catch (e) {
+            printThrew = true;
+        }
+        if (printThrew) {
+            cleanupStandalone();
+            setStatus('💡 تعذر فتح الطباعة التلقائية، استخدم زر "📄 تصدير PDF"');
+            return;
+        }
         setTimeout(() => {
-            window.removeEventListener('beforeprint', onBefore);
-            if (mql && typeof mql.removeEventListener === 'function') mql.removeEventListener('change', onMql);
-            if (isPrintPreview) applyPreviewZoom();
-            if (!printTriggered) {
-                setStatus('💡 إذا حجب المتصفح نافذة الطباعة استخدم زر "📄 تصدير PDF"');
+            if (printTriggered || !document.hasFocus()) {
+                return;
             }
-        }, 450);
-    }, 50);
+            cleanupStandalone();
+            setStatus('💡 إذا حجب المتصفح نافذة الطباعة استخدم زر "📄 تصدير PDF"');
+        }, 2200);
+    }, 60);
 }
 
 /* ============ التصدير إلى PDF متعدد الصفحات A4 ============ */
@@ -7051,12 +7073,15 @@ async function ensureExportFontsLoaded() {
     } catch (e) {}
 }
 
-const PDF_EXPORT_SCALE = 1.5;
+function getActivePdfExportScale() {
+    const isCompactDevice = (window.innerWidth <= 900) || (typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || ''));
+    return isCompactDevice ? 1.25 : 1.5;
+}
 
-function getExportPageCssHeight() {
-    const canvasW = 794 * PDF_EXPORT_SCALE;
+function getExportPageCssHeight(scale = getActivePdfExportScale()) {
+    const canvasW = 794 * scale;
     const sliceMaxPxH = Math.floor(297 * (canvasW / 210));
-    return sliceMaxPxH / PDF_EXPORT_SCALE; // exact match for A4 slice
+    return sliceMaxPxH / scale; // exact match for A4 slice
 }
 
 function paginateExportUnitForA4(blk, initialOffsetCss = 0) {
@@ -7269,7 +7294,7 @@ function isCanvasSliceBlank(sliceCanvas, drawnHeight) {
     }
 }
 
-async function captureElementSafe(el) {
+async function captureElementSafe(el, exportScale = getActivePdfExportScale()) {
     const captureW = 794;
     const captureH = Math.max(1, el.offsetHeight || 0, el.scrollHeight || 0);
     el.setAttribute('data-h2c-target', '1');
@@ -7279,21 +7304,15 @@ async function captureElementSafe(el) {
                 clonedDoc.documentElement.style.cssText = document.documentElement.style.cssText;
             }
         } catch (_) {}
-        const target = clonedDoc.querySelector('[data-h2c-target="1"]');
-        if (target) {
-            clonedDoc.querySelectorAll('#mainContainer > *').forEach(node => {
-                if (node !== target && !node.contains(target) && !target.contains(node)) node.remove();
-            });
-        }
-        clonedDoc.querySelectorAll('.toolbar, .preview-bar, .fmt-bar, .modal-overlay, #pdfProgressOverlay, #pdfReadyBanner, #imgLightboxModal, .canva-hub-modal, #eduCanvaStudioInline, #ecsMergedStatusBanner, .cropper-modal').forEach(n => n.remove());
+        clonedDoc.querySelectorAll('#secondaryReportsTemplate, .toolbar, .preview-bar, .fmt-bar, .modal-overlay, #pdfProgressOverlay, #pdfReadyBanner, #imgLightboxModal, .canva-hub-modal, #eduCanvaStudioInline, #ecsMergedStatusBanner, .cropper-modal').forEach(n => n.remove());
     };
     try {
         return await html2canvas(el, {
-            scale: PDF_EXPORT_SCALE,
+            scale: exportScale,
             useCORS: true,
             allowTaint: false,
             backgroundColor: '#ffffff',
-            imageTimeout: 2500,
+            imageTimeout: 1200,
             width: captureW,
             height: captureH,
             windowWidth: captureW,
@@ -7305,11 +7324,11 @@ async function captureElementSafe(el) {
         });
     } catch (e) {
         return await html2canvas(el, {
-            scale: PDF_EXPORT_SCALE,
+            scale: exportScale,
             useCORS: false,
             allowTaint: false,
             backgroundColor: '#ffffff',
-            imageTimeout: 2000,
+            imageTimeout: 1000,
             width: captureW,
             height: captureH,
             windowWidth: captureW,
@@ -7403,13 +7422,30 @@ async function exportPDF() {
     if (fillEl) fillEl.style.width = '5%';
     if (pctEl) pctEl.textContent = '5%';
 
+    let detachedContainerChildren = null;
+    let detachedTplEl = null;
+    let detachedTplParent = null;
+    let detachedTplNext = null;
+
     try {
         await ensureExportFontsLoaded();
-        await new Promise(r => requestAnimationFrame(r));
+        await new Promise(r => setTimeout(r, 0));
 
         // تجميع الكتل المنطقية (دمج عنوان القسم مع التقرير الذي يليه مباشرة حتى لا يظهر عنوان قسم منفرداً)
         const blocks = getManagedBlocks();
-        if (!blocks.length) throw new Error('لا توجد صفحات للتصدير');
+        if (!blocks.length || !container) throw new Error('لا توجد صفحات للتصدير');
+
+        const exportScale = getActivePdfExportScale();
+        const secTpl = document.getElementById('secondaryReportsTemplate');
+        if (secTpl && secTpl.parentNode) {
+            detachedTplEl = secTpl;
+            detachedTplParent = secTpl.parentNode;
+            detachedTplNext = secTpl.nextSibling;
+            secTpl.parentNode.removeChild(secTpl);
+        }
+
+        detachedContainerChildren = Array.from(container.children);
+        container.innerHTML = '';
 
         const units = [];
         for (let i = 0; i < blocks.length; i++) {
@@ -7433,9 +7469,11 @@ async function exportPDF() {
             if (fillEl) fillEl.style.width = `${pct}%`;
             if (pctEl) pctEl.textContent = `${pct}%`;
             setStatus(`⏳ جاري تصدير PDF (${u + 1}/${units.length})...`);
-            await new Promise(r => requestAnimationFrame(r));
 
-            let targetCanvas;
+            group.forEach(node => container.appendChild(node));
+            await new Promise(r => setTimeout(r, 0));
+
+            let targetCanvas = null;
             let restorePag = null;
             try {
                 if (group.length === 1) {
@@ -7443,13 +7481,13 @@ async function exportPDF() {
                     if (!blk.classList.contains('canva-embedded-page') && (blk.classList.contains('report') || blk.classList.contains('index-section') || blk.classList.contains('footer-section') || blk.classList.contains('framing-page'))) {
                         restorePag = paginateExportUnitForA4(blk, 0);
                     }
-                    targetCanvas = await captureElementSafe(blk);
+                    targetCanvas = await captureElementSafe(blk, exportScale);
                 } else {
                     // دمج عنوان القسم + التقرير التالي عمودياً دون تعديل DOM الأصلي مع مراعاة إزاحة عنوان القسم أثناء تقسيم الصفحات
-                    const c1 = await captureElementSafe(group[0]);
-                    const headerCssH = c1.height / PDF_EXPORT_SCALE;
+                    const c1 = await captureElementSafe(group[0], exportScale);
+                    const headerCssH = c1.height / exportScale;
                     restorePag = paginateExportUnitForA4(group[1], headerCssH);
-                    const c2 = await captureElementSafe(group[1]);
+                    const c2 = await captureElementSafe(group[1], exportScale);
                     targetCanvas = document.createElement('canvas');
                     targetCanvas.width = Math.max(c1.width, c2.width);
                     targetCanvas.height = c1.height + c2.height;
@@ -7458,13 +7496,21 @@ async function exportPDF() {
                     ctx.fillRect(0, 0, targetCanvas.width, targetCanvas.height);
                     ctx.drawImage(c1, 0, 0);
                     ctx.drawImage(c2, 0, c1.height);
+                    try { c1.width = 0; c1.height = 0; c2.width = 0; c2.height = 0; } catch (_) {}
                 }
             } finally {
                 if (typeof restorePag === 'function') restorePag();
+                group.forEach(node => {
+                    if (node.parentNode === container) container.removeChild(node);
+                });
             }
 
-            if (appendCanvasSlicedToPdf(pdf, targetCanvas, isFirstPdfPage)) {
-                isFirstPdfPage = false;
+            if (targetCanvas) {
+                if (appendCanvasSlicedToPdf(pdf, targetCanvas, isFirstPdfPage)) {
+                    isFirstPdfPage = false;
+                }
+                try { targetCanvas.width = 0; targetCanvas.height = 0; } catch (_) {}
+                targetCanvas = null;
             }
         }
 
@@ -7495,6 +7541,19 @@ async function exportPDF() {
     } catch (e) {
         setStatus('❌ تعذر إنشاء PDF: ' + (e.message || e));
     } finally {
+        if (detachedContainerChildren && container) {
+            container.innerHTML = '';
+            detachedContainerChildren.forEach(node => container.appendChild(node));
+        }
+        if (detachedTplEl && detachedTplParent) {
+            try {
+                if (detachedTplNext && detachedTplNext.parentNode === detachedTplParent) {
+                    detachedTplParent.insertBefore(detachedTplEl, detachedTplNext);
+                } else {
+                    detachedTplParent.appendChild(detachedTplEl);
+                }
+            } catch (_) {}
+        }
         document.documentElement.classList.remove('pdf-exporting');
         document.body.classList.remove('pdf-exporting');
         if (overlay) overlay.classList.remove('show');

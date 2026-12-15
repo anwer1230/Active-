@@ -5,12 +5,34 @@
 }
 
 @media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  html:has(body.edu-direct-printing),
+  body.edu-direct-printing {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    display: block !important;
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
   body.edu-direct-printing > *:not(#eduDirectPrintHost) {
     display: none !important;
   }
   body.edu-direct-printing > #eduDirectPrintHost {
     display: block !important;
+    position: static !important;
     width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
     background: #ffffff !important;
     margin: 0 !important;
     padding: 0 !important;
@@ -26,6 +48,22 @@
     color-adjust: exact !important;
     forced-color-adjust: none !important;
   }
+  body.edu-direct-printing .edu-direct-sheet-wrap,
+  body.edu-direct-printing #eduDirectPrintHost .pages-wrap,
+  body.edu-direct-printing #eduDirectPrintHost .workspace,
+  body.edu-direct-printing #eduDirectPrintHost .view-panel {
+    display: block !important;
+    width: 210mm !important;
+    min-width: 210mm !important;
+    max-width: 210mm !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    transform: none !important;
+  }
   body.edu-direct-printing .edu-direct-sheet-wrap .a4-sheet {
     width: 100% !important;
     min-height: auto !important;
@@ -34,15 +72,11 @@
     margin: 0 !important;
     padding: 4mm 5mm !important;
     transform: none !important;
+    display: block !important;
   }
   body.edu-direct-printing .edu-direct-sheet-wrap .a4-sheet ~ .a4-sheet {
     page-break-before: always;
     break-before: page;
-  }
-  body.edu-direct-printing #eduDirectPrintHost .pages-wrap {
-    margin: 0 !important;
-    padding: 0 !important;
-    width: 210mm !important;
   }
   body.edu-direct-printing #eduDirectPrintHost .page,
   body.edu-direct-printing #eduDirectPrintHost .canva-a4-sheet {
@@ -55,14 +89,33 @@
     page-break-after: always;
     break-after: page;
   }
+  body.edu-direct-printing #eduDirectPrintHost .page:last-child,
+  body.edu-direct-printing #eduDirectPrintHost .canva-a4-sheet:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
   body.edu-direct-printing #eduDirectPrintHost .container {
     width: 210mm !important;
     min-width: 210mm !important;
     max-width: 210mm !important;
+    height: auto !important;
+    overflow: visible !important;
     box-shadow: none !important;
     margin: 0 !important;
     padding: 0 !important;
     transform: none !important;
+  }
+  body.edu-direct-printing #eduDirectPrintHost .paper {
+    box-shadow: none !important;
+    margin: 0 auto !important;
+    transform: none !important;
+  }
+  body.edu-direct-printing #eduDirectPrintHost .monthly-sheet,
+  body.edu-direct-printing #eduDirectPrintHost .analysis-print-sheet {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-shadow: none !important;
+    margin: 0 auto !important;
   }
 }
 

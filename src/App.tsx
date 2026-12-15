@@ -12,6 +12,7 @@ import {
   FilePlus2,
   FileSignature,
   FileSpreadsheet,
+  FileText,
   Film,
   FolderKanban,
   FolderPlus,
@@ -33,6 +34,7 @@ type EduToolId =
   | 'performance_portfolio'
   | 'performance_witnesses'
   | 'school_reports'
+  | 'custom_reports'
   | 'exam_editor'
   | 'activities_portfolio'
   | 'presentation_studio'
@@ -149,6 +151,17 @@ const EDU_TOOLS: EduToolConfig[] = [
       { label: 'ملف الأنشطة المدرسية', path: '/activities_portfolio' },
       { label: 'بطاقة تنفيذ نشاط', path: '/activities_portfolio?tab=cards' },
     ],
+  },
+  {
+    id: 'custom_reports',
+    title: 'التكاليف',
+    shortTitle: 'التكاليف',
+    description: 'تكليف القياس التسويقي — قياس مستوى التفاعل الرقمي والمؤسسي مع شركة نوبكو عبر LinkedIn وX',
+    path: '/custom_reports',
+    accentHex: '#0f2942',
+    headerGradient: 'linear-gradient(135deg, #0b1f33, #1b4965)',
+    supportsPrintActions: true,
+    icon: FileText,
   },
 ];
 
@@ -297,7 +310,13 @@ export default function App() {
         if (typeof onUnavailable === 'function') onUnavailable();
         return;
       }
+      const prevCleanup = (win as { __activeEduPrintCleanup?: () => void }).__activeEduPrintCleanup;
+      if (typeof prevCleanup === 'function') {
+        try { prevCleanup(); } catch {}
+      }
+
       const scopedStyles = String(stylesHtml || '')
+        .replace(/<script[\s\S]*?<\/script>/gi, '')
         .replace(/:root\b/g, '#eduDirectPrintHost')
         .replace(/html\.embedded-mode/gi, '#eduDirectPrintHost')
         .replace(/(^|[,\s>{+~])html\s*,\s*body(?![\w-])/gi, '$1#eduDirectPrintHost')
@@ -310,9 +329,19 @@ export default function App() {
       host.innerHTML = scopedStyles + String(bodyHtml || '');
       document.body.classList.add('edu-direct-printing');
 
-      let topBeforePrintFired = false;
+      let printDialogStarted = false;
+      let cleanedUp = false;
+      let fallbackTimer: ReturnType<typeof setTimeout> | null = null;
       let safetyTimer: ReturnType<typeof setTimeout> | null = null;
+      const mql = typeof window.matchMedia === 'function' ? window.matchMedia('print') : null;
+
       const cleanup = () => {
+        if (cleanedUp) return;
+        cleanedUp = true;
+        if (fallbackTimer) {
+          clearTimeout(fallbackTimer);
+          fallbackTimer = null;
+        }
         if (safetyTimer) {
           clearTimeout(safetyTimer);
           safetyTimer = null;
@@ -323,28 +352,86 @@ export default function App() {
         host.innerHTML = '';
         window.removeEventListener('beforeprint', onTopBeforePrint);
         window.removeEventListener('afterprint', cleanup);
-      };
-      const onTopBeforePrint = () => {
-        topBeforePrintFired = true;
-      };
-      window.addEventListener('beforeprint', onTopBeforePrint, { once: true });
-      window.addEventListener('afterprint', cleanup, { once: true });
-
-      requestAnimationFrame(() => {
-        try {
-          window.focus();
-          window.print();
-        } catch {
-          // Ignore blocked print
+        window.removeEventListener('blur', onTopBeforePrint);
+        if (mql && typeof mql.removeEventListener === 'function') {
+          mql.removeEventListener('change', onMqlChange);
         }
-        setTimeout(() => {
-          if (!topBeforePrintFired) {
+        delete (win as { __activeEduPrintCleanup?: () => void }).__activeEduPrintCleanup;
+      };
+
+      (win as { __activeEduPrintCleanup?: () => void }).__activeEduPrintCleanup = cleanup;
+
+      const onTopBeforePrint = () => {
+        printDialogStarted = true;
+        if (fallbackTimer) {
+          clearTimeout(fallbackTimer);
+          fallbackTimer = null;
+        }
+        if (!safetyTimer) {
+          safetyTimer = setTimeout(cleanup, 120000);
+        }
+      };
+      const onMqlChange = (ev: MediaQueryListEvent) => {
+        if (ev && ev.matches) onTopBeforePrint();
+      };
+
+      window.addEventListener('beforeprint', onTopBeforePrint);
+      window.addEventListener('afterprint', cleanup, { once: true });
+      window.addEventListener('blur', onTopBeforePrint, { once: true });
+      if (mql && typeof mql.addEventListener === 'function') {
+        mql.addEventListener('change', onMqlChange);
+      }
+
+      const imgs = Array.from(host.querySelectorAll('img')).slice(0, 80);
+      const waitImages = Promise.race([
+        Promise.allSettled(
+          imgs.map((img) => {
+            if (img.complete && img.naturalWidth > 0) return Promise.resolve();
+            return new Promise<void>((res) => {
+              let settled = false;
+              const done = () => {
+                if (!settled) {
+                  settled = true;
+                  res();
+                }
+              };
+              img.addEventListener('load', done, { once: true });
+              img.addEventListener('error', done, { once: true });
+              setTimeout(done, 400);
+              if (typeof img.decode === 'function') {
+                img.decode().then(done).catch(() => {});
+              }
+            });
+          })
+        ),
+        new Promise<void>((res) => setTimeout(res, 450)),
+      ]);
+
+      void waitImages.then(() => {
+        if (cleanedUp) return;
+        requestAnimationFrame(() => {
+          if (cleanedUp) return;
+          let printThrew = false;
+          try {
+            window.focus();
+            window.print();
+          } catch {
+            printThrew = true;
+          }
+          if (printThrew) {
             cleanup();
             if (typeof onUnavailable === 'function') onUnavailable();
-          } else {
-            safetyTimer = setTimeout(cleanup, 60000);
+            return;
           }
-        }, 500);
+          fallbackTimer = setTimeout(() => {
+            if (!printDialogStarted && document.hasFocus()) {
+              cleanup();
+              if (typeof onUnavailable === 'function') onUnavailable();
+            } else if (!safetyTimer) {
+              safetyTimer = setTimeout(cleanup, 120000);
+            }
+          }, 2600);
+        });
       });
     };
 
@@ -569,13 +656,10 @@ export default function App() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {EDU_TOOLS.map((tool) => {
                 const IconComponent = tool.icon;
-                const isActivities = tool.id === 'activities_portfolio';
                 return (
                   <div
                     key={tool.id}
-                    className={`bg-white rounded-xl border border-slate-200 p-5 flex flex-col justify-between gap-4 transition-transform duration-150 hover:-translate-y-0.5 ${
-                      isActivities ? 'md:col-span-2 lg:col-span-2' : ''
-                    }`}
+                    className="bg-white rounded-xl border border-slate-200 p-5 flex flex-col justify-between gap-4 transition-transform duration-150 hover:-translate-y-0.5"
                   >
                     <div className="space-y-3">
                       <div className="flex items-start justify-between gap-3">
@@ -1137,36 +1221,40 @@ export default function App() {
                     </div>
                   )}
 
-                  <button
-                    type="button"
-                    onClick={() => callFrameAction('saveData')}
-                    className="px-2.5 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
-                  >
-                    <Save className="w-3.5 h-3.5" />
-                    <span>حفظ</span>
-                  </button>
+                  {activeTool.id !== 'custom_reports' && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => callFrameAction('saveData')}
+                        className="px-2.5 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                      >
+                        <Save className="w-3.5 h-3.5" />
+                        <span>حفظ</span>
+                      </button>
 
-                  <button
-                    type="button"
-                    onClick={() => callFrameAction('loadData')}
-                    className="px-2.5 py-1.5 rounded-md bg-white/15 hover:bg-white/25 text-white text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
-                  >
-                    <RotateCcw className="w-3.5 h-3.5" />
-                    <span>استرجاع</span>
-                  </button>
+                      <button
+                        type="button"
+                        onClick={() => callFrameAction('loadData')}
+                        className="px-2.5 py-1.5 rounded-md bg-white/15 hover:bg-white/25 text-white text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                      >
+                        <RotateCcw className="w-3.5 h-3.5" />
+                        <span>استرجاع</span>
+                      </button>
 
-                  <button
-                    type="button"
-                    onClick={() => callFrameAction('addNewPage')}
-                    className="px-2.5 py-1.5 rounded-md bg-white/15 hover:bg-white/25 text-white text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
-                  >
-                    <FilePlus2 className="w-3.5 h-3.5" />
-                    <span>
-                      {activeTool.id === 'activities_portfolio' && activitiesView === 'cards'
-                        ? 'بطاقة جديدة'
-                        : 'صفحة جديدة'}
-                    </span>
-                  </button>
+                      <button
+                        type="button"
+                        onClick={() => callFrameAction('addNewPage')}
+                        className="px-2.5 py-1.5 rounded-md bg-white/15 hover:bg-white/25 text-white text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                      >
+                        <FilePlus2 className="w-3.5 h-3.5" />
+                        <span>
+                          {activeTool.id === 'activities_portfolio' && activitiesView === 'cards'
+                            ? 'بطاقة جديدة'
+                            : 'صفحة جديدة'}
+                        </span>
+                      </button>
+                    </>
+                  )}
 
                   {activeTool.id === 'performance_portfolio' && (
                     <button
@@ -1286,14 +1374,16 @@ export default function App() {
                     <span>طباعة</span>
                   </button>
 
-                  <button
-                    type="button"
-                    onClick={() => callFrameAction('resetAll')}
-                    className="px-2.5 py-1.5 rounded-md bg-red-600/90 hover:bg-red-500 text-white text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                    <span>إعادة تعيين</span>
-                  </button>
+                  {activeTool.id !== 'custom_reports' && (
+                    <button
+                      type="button"
+                      onClick={() => callFrameAction('resetAll')}
+                      className="px-2.5 py-1.5 rounded-md bg-red-600/90 hover:bg-red-500 text-white text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                      <span>إعادة تعيين</span>
+                    </button>
+                  )}
                 </div>
               </div>
             )}

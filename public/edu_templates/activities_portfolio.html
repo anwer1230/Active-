@@ -728,6 +728,11 @@
         background: #ffffff !important;
         margin: 0 !important;
         padding: 0 !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+        display: block !important;
       }
 
       .app-topbar,
@@ -737,7 +742,12 @@
         display: none !important;
       }
 
-      .workspace {
+      .workspace,
+      .view-panel {
+        display: block !important;
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
         padding: 0 !important;
         margin: 0 !important;
         gap: 0 !important;
@@ -2595,13 +2605,22 @@ let currentActiveView = "plan";
         }
       };
 
+      const activePanel = document.getElementById(currentActiveView === "cards" ? "cardsView" : "planView");
+      let detachedPanelChildren = null;
+
       try {
         await ensurePdfLibrariesLoaded();
         await ensureExportFontsLoaded();
-        await new Promise(r => requestAnimationFrame(r));
+        await new Promise(r => setTimeout(r, 0));
 
         const sheets = getActivePrintableSheets();
-        if (!sheets.length) throw new Error("لا توجد صفحات نشطة للتصدير");
+        if (!sheets.length || !activePanel) throw new Error("لا توجد صفحات نشطة للتصدير");
+
+        const isCompactDevice = (window.innerWidth <= 900) || (typeof navigator !== "undefined" && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || ""));
+        const exportScale = isCompactDevice ? (sheets.length > 12 ? 1.2 : 1.35) : 1.5;
+
+        detachedPanelChildren = Array.from(activePanel.children);
+        activePanel.innerHTML = "";
 
         const { jsPDF } = window.jspdf;
         const pdf = new jsPDF({ orientation: "p", unit: "mm", format: "a4", compress: true });
@@ -2614,7 +2633,8 @@ let currentActiveView = "plan";
           if (fillEl) fillEl.style.width = `${pct}%`;
           if (pctEl) pctEl.textContent = `${pct}%`;
 
-          await new Promise(r => requestAnimationFrame(r));
+          activePanel.appendChild(sheetEl);
+          await new Promise(r => setTimeout(r, 0));
 
           const prevMinHeight = sheetEl.style.minHeight;
           const prevHeight = sheetEl.style.height;
@@ -2628,11 +2648,11 @@ let currentActiveView = "plan";
           let canvas;
           try {
             canvas = await window.html2canvas(sheetEl, {
-              scale: 1.5,
+              scale: exportScale,
               useCORS: true,
               allowTaint: false,
               backgroundColor: "#ffffff",
-              imageTimeout: 2500,
+              imageTimeout: 1200,
               width: captureW,
               height: captureH,
               windowWidth: captureW,
@@ -2642,14 +2662,36 @@ let currentActiveView = "plan";
               logging: false,
               onclone: pruneClone
             });
+          } catch (pageErr) {
+            canvas = await window.html2canvas(sheetEl, {
+              scale: exportScale,
+              useCORS: false,
+              allowTaint: false,
+              backgroundColor: "#ffffff",
+              imageTimeout: 1000,
+              width: captureW,
+              height: captureH,
+              windowWidth: captureW,
+              windowHeight: captureH,
+              scrollX: 0,
+              scrollY: 0,
+              logging: false,
+              onclone: pruneClone,
+              ignoreElements: (el) => el.tagName === "IMG" && el.src && !el.src.startsWith("data:") && !el.src.startsWith(location.origin)
+            });
           } finally {
             sheetEl.removeAttribute("data-h2c-target");
             sheetEl.style.minHeight = prevMinHeight;
             sheetEl.style.height = prevHeight;
+            if (sheetEl.parentNode === activePanel) activePanel.removeChild(sheetEl);
           }
 
-          appendCanvasProportionalToPdf(pdf, canvas, isFirstPdfPage);
-          isFirstPdfPage = false;
+          if (canvas) {
+            appendCanvasProportionalToPdf(pdf, canvas, isFirstPdfPage);
+            isFirstPdfPage = false;
+            try { canvas.width = 0; canvas.height = 0; } catch (_) {}
+            canvas = null;
+          }
         }
 
         if (subEl) subEl.textContent = "جاري حفظ ملف PDF...";
@@ -2690,6 +2732,10 @@ let currentActiveView = "plan";
         if (readyLabel) readyLabel.textContent = "❌ تعذر التصدير التلقائي، يرجى فتح الصفحة في تبويب مستقل للطباعة";
         document.getElementById("pdfReadyBanner")?.classList.add("show");
       } finally {
+        if (detachedPanelChildren && activePanel) {
+          activePanel.innerHTML = "";
+          detachedPanelChildren.forEach(node => activePanel.appendChild(node));
+        }
         document.documentElement.classList.remove("pdf-exporting");
         document.body.classList.remove("pdf-exporting");
         if (overlay) overlay.classList.remove("show");
@@ -2705,6 +2751,12 @@ let currentActiveView = "plan";
       const viewClass = currentActiveView === "cards" ? "cards-print" : "plan-print";
       const sheetsHtml = sheets.map(el => {
         const clone = el.cloneNode(true);
+        if (window.EduHtmlExporter) {
+          try {
+            window.EduHtmlExporter.syncFormValuesToDom(el, clone);
+            window.EduHtmlExporter.replaceCanvasesWithImages(el, clone);
+          } catch (_) {}
+        }
         clone.style.transform = "";
         clone.style.marginBottom = "";
         clone.querySelectorAll(".edit-only, .custom-sheet-bar, .card-meta-editbar, .preview-page-badge").forEach(n => n.remove());
@@ -2714,7 +2766,8 @@ let currentActiveView = "plan";
       return {
         stylesHtml: styleTags,
         bodyHtml: `<div class="edu-direct-sheet-wrap ${viewClass}" dir="rtl">${sheetsHtml}</div>`,
-        rootCssText: document.documentElement.style.cssText || ""
+        rootCssText: document.documentElement.style.cssText || "",
+        hostClassName: document.body.className || ""
       };
     }
 
@@ -2797,12 +2850,53 @@ let currentActiveView = "plan";
         s.style.marginBottom = "";
       });
 
+      let parentCanPrint = false;
+      try {
+        parentCanPrint = Boolean(
+          window.parent &&
+          window.parent !== window &&
+          typeof window.parent.printActivitiesViaParent === "function"
+        );
+      } catch (e) {}
+
+      if (parentCanPrint) {
+        const payload = buildParentPrintPayload();
+        setStatus("🖨️ جاري فتح نافذة الطباعة لجميع الصفحات...");
+        window.parent.printActivitiesViaParent(
+          payload.stylesHtml,
+          payload.bodyHtml,
+          () => { exportActivitiesPDF(true); },
+          { rootCssText: payload.rootCssText, hostClassName: payload.hostClassName }
+        );
+        if (isPrintPreview && typeof applyPreviewZoom === "function") {
+          setTimeout(() => applyPreviewZoom(), 300);
+        }
+        return;
+      }
+
       let nativePrintTriggered = false;
+      let cleaned = false;
       const markTriggered = () => { nativePrintTriggered = true; };
+      const finishPrint = () => {
+        if (cleaned) return;
+        cleaned = true;
+        window.removeEventListener("beforeprint", markTriggered);
+        window.removeEventListener("blur", markTriggered);
+        window.removeEventListener("afterprint", finishPrint);
+        if (mql && typeof mql.removeEventListener === "function") {
+          mql.removeEventListener("change", mqlHandler);
+        }
+        if (isPrintPreview && typeof applyPreviewZoom === "function") {
+          applyPreviewZoom();
+        }
+      };
+
       window.addEventListener("beforeprint", markTriggered, { once: true });
+      window.addEventListener("blur", markTriggered, { once: true });
+      window.addEventListener("afterprint", finishPrint, { once: true });
 
       let mql = null;
-      const mqlHandler = (ev) => { if (ev.matches) nativePrintTriggered = true; };
+      const mqlHandler = (ev) => { if (ev && ev.matches) nativePrintTriggered = true; };
       try {
         if (window.matchMedia) {
           mql = window.matchMedia("print");
@@ -2812,40 +2906,26 @@ let currentActiveView = "plan";
         }
       } catch (e) {}
 
+      let printThrew = false;
       try {
         window.focus();
         window.print();
-      } catch (e) {}
+      } catch (e) {
+        printThrew = true;
+      }
+      if (printThrew) {
+        finishPrint();
+        exportActivitiesPDF(true);
+        return;
+      }
 
       setTimeout(() => {
-        try {
-          window.removeEventListener("beforeprint", markTriggered);
-          if (mql && typeof mql.removeEventListener === "function") {
-            mql.removeEventListener("change", mqlHandler);
-          }
-        } catch (e) {}
-
-        if (isPrintPreview && typeof applyPreviewZoom === "function") {
-          applyPreviewZoom();
+        if (nativePrintTriggered || !document.hasFocus()) {
+          return;
         }
-
-        if (nativePrintTriggered) return;
-
-        try {
-          if (window.parent && window.parent !== window && typeof window.parent.printActivitiesViaParent === "function") {
-            const payload = buildParentPrintPayload();
-            window.parent.printActivitiesViaParent(
-              payload.stylesHtml,
-              payload.bodyHtml,
-              () => { exportActivitiesPDF(true); },
-              { rootCssText: payload.rootCssText }
-            );
-            return;
-          }
-        } catch (e) {}
-
+        finishPrint();
         exportActivitiesPDF(true);
-      }, 450);
+      }, 2200);
     }
 
     renderPlanTables();

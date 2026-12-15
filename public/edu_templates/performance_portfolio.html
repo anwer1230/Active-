@@ -385,17 +385,20 @@
         .toolbar, .preview-bar, .preview-page-badge, .pdf-overlay, .pdf-ready-banner, .canva-hub-modal { display: none !important; }
         html, body {
             width: 210mm !important; min-width: 210mm !important;
+            height: auto !important; min-height: 0 !important; max-height: none !important;
+            overflow: visible !important; display: block !important;
             background-color: white !important; padding: 0 !important; margin: 0 !important;
             -webkit-text-size-adjust: 100% !important; text-size-adjust: 100% !important;
         }
-        * { animation: none !important; transition: none !important; backdrop-filter: none !important; }
-        .pages-wrap { margin: 0 !important; padding: 0 !important; width: 210mm !important; }
+        * { animation: none !important; transition: none !important; backdrop-filter: none !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; color-adjust: exact !important; forced-color-adjust: none !important; }
+        .pages-wrap { display: block !important; height: auto !important; min-height: 0 !important; overflow: visible !important; margin: 0 !important; padding: 0 !important; width: 210mm !important; }
         .page {
             box-shadow: none !important; margin: 0 !important;
             width: 210mm !important; min-width: 210mm !important; max-width: 210mm !important;
-            height: 297mm !important; min-height: 297mm !important;
-            page-break-after: always; transform: none !important;
+            height: 296mm !important; min-height: 296mm !important;
+            page-break-after: always; break-after: page; transform: none !important;
         }
+        .page:last-child { page-break-after: auto !important; break-after: auto !important; }
         .text-page-box, .table-page { overflow: visible !important; }
         @page { size: A4; margin: 0; }
         .edit-only { display: none !important; }
@@ -3091,6 +3094,33 @@ function buildPortfolioParentPrintPayload() {
     const pagesWrap = document.getElementById('pagesWrap');
     if (!pagesWrap) return { stylesHtml: styleTags, bodyHtml: '' };
     const clone = pagesWrap.cloneNode(true);
+    const srcCanvases = Array.from(pagesWrap.querySelectorAll('canvas'));
+    const dstCanvases = Array.from(clone.querySelectorAll('canvas'));
+    srcCanvases.forEach((cv, idx) => {
+        const dstCv = dstCanvases[idx];
+        if (!dstCv || !dstCv.parentNode) return;
+        try {
+            const url = cv.toDataURL('image/png');
+            const img = document.createElement('img');
+            img.src = url;
+            img.style.cssText = dstCv.style.cssText || 'display:block;';
+            dstCv.parentNode.replaceChild(img, dstCv);
+        } catch (_) {}
+    });
+    const srcInputs = Array.from(pagesWrap.querySelectorAll('input, textarea'));
+    const dstInputs = Array.from(clone.querySelectorAll('input, textarea'));
+    srcInputs.forEach((inp, idx) => {
+        const d = dstInputs[idx];
+        if (!d) return;
+        if (inp.type === 'checkbox' || inp.type === 'radio') {
+            if (inp.checked) d.setAttribute('checked', 'checked');
+            else d.removeAttribute('checked');
+        } else if (d.tagName === 'TEXTAREA') {
+            d.textContent = inp.value;
+        } else {
+            d.setAttribute('value', inp.value || '');
+        }
+    });
     clone.querySelectorAll('.edit-only, .table-controls, .row-del-btn, td.action-cell, .add-page-bar, .fmt-bar, .preview-page-badge, .canva-hub-modal, .edu-modal-overlay, .img-lightbox-overlay, .page-tools-bar, .img-edit-actions, .logo-replace-btn, .strip-actions, .witness-card-tools').forEach(n => n.remove());
     clone.querySelectorAll('.page').forEach(p => {
         p.style.transform = '';
@@ -3102,7 +3132,8 @@ function buildPortfolioParentPrintPayload() {
     return {
         stylesHtml: styleTags,
         bodyHtml: clone.outerHTML,
-        rootCssText: document.documentElement.style.cssText || ''
+        rootCssText: document.documentElement.style.cssText || '',
+        hostClassName: document.body.className || ''
     };
 }
 
@@ -3155,14 +3186,54 @@ function printDocument() {
         p.style.transform = '';
         p.style.marginBottom = '';
     });
+
+    let parentCanPrint = false;
+    try {
+        parentCanPrint = Boolean(
+            window.parent &&
+            window.parent !== window &&
+            typeof window.parent.printActivitiesViaParent === 'function'
+        );
+    } catch (e) {}
+
+    if (parentCanPrint) {
+        const payload = buildPortfolioParentPrintPayload();
+        setStatus('🖨️ جاري فتح نافذة الطباعة لجميع الصفحات...');
+        window.parent.printActivitiesViaParent(
+            payload.stylesHtml,
+            payload.bodyHtml,
+            () => { exportPDF(); },
+            { rootCssText: payload.rootCssText, hostClassName: payload.hostClassName }
+        );
+        if (isPrintPreview) {
+            setTimeout(() => applyPreviewZoom(), 300);
+        }
+        return;
+    }
+
     setStatus('جارٍ إرسال الملف للطباعة...');
 
     let nativePrintTriggered = false;
+    let cleaned = false;
     const markTriggered = () => { nativePrintTriggered = true; };
+    const finishPrint = () => {
+        if (cleaned) return;
+        cleaned = true;
+        window.removeEventListener('beforeprint', markTriggered);
+        window.removeEventListener('blur', markTriggered);
+        window.removeEventListener('afterprint', finishPrint);
+        if (mql && typeof mql.removeEventListener === 'function') {
+            mql.removeEventListener('change', mqlHandler);
+        }
+        if (isPrintPreview) applyPreviewZoom();
+    };
+
     window.addEventListener('beforeprint', markTriggered, { once: true });
+    window.addEventListener('blur', markTriggered, { once: true });
+    window.addEventListener('afterprint', finishPrint, { once: true });
 
     let mql = null;
-    const mqlHandler = (ev) => { if (ev.matches) nativePrintTriggered = true; };
+    const mqlHandler = (ev) => { if (ev && ev.matches) nativePrintTriggered = true; };
     try {
         if (window.matchMedia) {
             mql = window.matchMedia('print');
@@ -3173,38 +3244,26 @@ function printDocument() {
     } catch (e) {}
 
     setTimeout(() => {
+        let printThrew = false;
         try {
             window.focus();
             window.print();
-        } catch (e) {}
+        } catch (e) {
+            printThrew = true;
+        }
+        if (printThrew) {
+            finishPrint();
+            setStatus('💡 تعذر فتح الطباعة التلقائية، استخدم زر "📄 تصدير PDF"');
+            return;
+        }
         setTimeout(() => {
-            try {
-                window.removeEventListener('beforeprint', markTriggered);
-                if (mql && typeof mql.removeEventListener === 'function') {
-                    mql.removeEventListener('change', mqlHandler);
-                }
-            } catch (e) {}
-
-            if (isPrintPreview) applyPreviewZoom();
-
-            if (nativePrintTriggered) return;
-
-            try {
-                if (window.parent && window.parent !== window && typeof window.parent.printActivitiesViaParent === 'function') {
-                    const payload = buildPortfolioParentPrintPayload();
-                    window.parent.printActivitiesViaParent(
-                        payload.stylesHtml,
-                        payload.bodyHtml,
-                        () => { exportPDF(); },
-                        { rootCssText: payload.rootCssText }
-                    );
-                    return;
-                }
-            } catch (e) {}
-
+            if (nativePrintTriggered || !document.hasFocus()) {
+                return;
+            }
+            finishPrint();
             setStatus('💡 إذا لم تظهر نافذة الطباعة استخدم زر "📄 تصدير PDF"');
-        }, 450);
-    }, 40);
+        }, 2200);
+    }, 60);
 }
 
 /* ============ التصدير PDF المباشر ============ */
@@ -3332,21 +3391,24 @@ async function exportPDF() {
                 dstTheme.textContent = srcTheme.textContent;
             }
         } catch (e) {}
-        const target = clonedDoc.querySelector('[data-h2c-target="1"]');
-        if (target) {
-            clonedDoc.querySelectorAll('#pagesWrap > *').forEach(node => {
-                if (node !== target && !node.contains(target) && !target.contains(node)) node.remove();
-            });
-        }
         clonedDoc.querySelectorAll('.toolbar, .preview-bar, .fmt-bar, .canva-hub-modal, .edu-modal-overlay, .img-lightbox-overlay, .pdf-overlay, .pdf-ready-banner, .preview-page-badge, .edit-only, th.edit-only, td.action-cell, .page-tools-bar, .img-edit-actions, .logo-replace-btn, .strip-actions, .witness-card-tools').forEach(n => n.remove());
     };
 
+    const pagesWrap = document.getElementById('pagesWrap');
+    let detachedPages = null;
+
     try {
         await ensureExportFontsLoaded();
-        await new Promise(r => requestAnimationFrame(r));
+        await new Promise(r => setTimeout(r, 0));
 
         const pages = Array.from(document.querySelectorAll('#pagesWrap > .page'));
-        if (!pages.length) throw new Error('لا توجد صفحات للتصدير');
+        if (!pages.length || !pagesWrap) throw new Error('لا توجد صفحات للتصدير');
+
+        const isCompactDevice = (window.innerWidth <= 900) || (typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || ''));
+        const exportScale = isCompactDevice ? (pages.length > 20 ? 1.25 : 1.35) : 1.5;
+
+        detachedPages = Array.from(pagesWrap.children);
+        pagesWrap.innerHTML = '';
 
         const { jsPDF } = window.jspdf;
         const pdf = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4', compress: true });
@@ -3360,7 +3422,8 @@ async function exportPDF() {
             if (pctEl) pctEl.textContent = `${pct}%`;
             setStatus(`⏳ جاري تصدير PDF (${i + 1}/${pages.length})...`);
 
-            await new Promise(r => requestAnimationFrame(r));
+            pagesWrap.appendChild(pageEl);
+            await new Promise(r => setTimeout(r, 0));
 
             const prevHeight = pageEl.style.height;
             const prevOverflow = pageEl.style.overflow;
@@ -3376,11 +3439,11 @@ async function exportPDF() {
             let canvas;
             try {
                 canvas = await html2canvas(pageEl, {
-                    scale: 1.5,
+                    scale: exportScale,
                     useCORS: true,
                     allowTaint: false,
                     backgroundColor: '#ffffff',
-                    imageTimeout: 2500,
+                    imageTimeout: 1200,
                     width: captureW,
                     height: captureH,
                     windowWidth: captureW,
@@ -3392,11 +3455,11 @@ async function exportPDF() {
                 });
             } catch (pageErr) {
                 canvas = await html2canvas(pageEl, {
-                    scale: 1.5,
+                    scale: exportScale,
                     useCORS: false,
                     allowTaint: false,
                     backgroundColor: '#ffffff',
-                    imageTimeout: 2000,
+                    imageTimeout: 1000,
                     width: captureW,
                     height: captureH,
                     windowWidth: captureW,
@@ -3411,10 +3474,15 @@ async function exportPDF() {
                 pageEl.removeAttribute('data-h2c-target');
                 pageEl.style.height = prevHeight;
                 pageEl.style.overflow = prevOverflow;
+                if (pageEl.parentNode === pagesWrap) pagesWrap.removeChild(pageEl);
             }
 
-            appendCanvasProportionalToPdf(pdf, canvas, isFirstPdfPage);
-            isFirstPdfPage = false;
+            if (canvas) {
+                appendCanvasProportionalToPdf(pdf, canvas, isFirstPdfPage);
+                isFirstPdfPage = false;
+                try { canvas.width = 0; canvas.height = 0; } catch (_) {}
+                canvas = null;
+            }
         }
 
         if (subEl) subEl.textContent = 'جاري حفظ ملف PDF...';
@@ -3444,6 +3512,10 @@ async function exportPDF() {
     } catch (e) {
         setStatus('❌ تعذر إنشاء PDF: ' + (e.message || e));
     } finally {
+        if (detachedPages && pagesWrap) {
+            pagesWrap.innerHTML = '';
+            detachedPages.forEach(node => pagesWrap.appendChild(node));
+        }
         document.documentElement.classList.remove('pdf-exporting');
         document.body.classList.remove('pdf-exporting');
         if (overlay) overlay.classList.remove('show');

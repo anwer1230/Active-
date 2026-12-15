@@ -87,6 +87,8 @@
         .toolbar, .preview-bar, .preview-page-badge, .pdf-overlay, .pdf-ready-banner, .img-lightbox, .canva-hub-modal, .cropper-modal { display: none !important; }
         html, body {
             width: 210mm !important; min-width: 210mm !important;
+            height: auto !important; min-height: 0 !important; max-height: none !important;
+            overflow: visible !important; display: block !important;
             background-color: white !important; padding: 0 !important; margin: 0 !important;
             -webkit-text-size-adjust: 100% !important; text-size-adjust: 100% !important;
         }
@@ -97,13 +99,14 @@
             forced-color-adjust: none !important;
         }
         * { animation: none !important; transition: none !important; backdrop-filter: none !important; }
-        .pages-wrap { margin: 0 !important; padding: 0 !important; width: 210mm !important; }
+        .pages-wrap { display: block !important; height: auto !important; min-height: 0 !important; overflow: visible !important; margin: 0 !important; padding: 0 !important; width: 210mm !important; }
         .page {
             box-shadow: none !important; margin: 0 !important;
             width: 210mm !important; min-width: 210mm !important; max-width: 210mm !important;
-            height: 297mm !important; min-height: 297mm !important;
-            page-break-after: always; transform: none !important;
+            height: 296mm !important; min-height: 296mm !important;
+            page-break-after: always; break-after: page; transform: none !important;
         }
+        .page:last-child { page-break-after: auto !important; break-after: auto !important; }
         .cv-page, .charter-page, .toc-list { overflow: visible !important; }
         @page { size: A4; margin: 0; }
         .edit-only { display: none !important; }
@@ -2722,8 +2725,8 @@
                 <tr>
                     <td class="col-witness" style="width:45%;"><div class="cell-content" contenteditable="true">تأدية الحصص الدراسية وفق الجدول الدراسي</div></td>
                     <td class="col-witness-check" style="width:9%;"><label class="witness-check-pill is-checked" title="تم التوثيق (صح)"><input type="checkbox" checked="checked" onchange="toggleWitnessRowCheck(this)"><span class="witness-check-icon">✓</span></label></td>
-                    <td class="col-witness-type" style="width:16%;"><div class="cell-content" contenteditable="true">جدول / باركود</div></td>
-                    <td class="col-evidence" style="width:30%;" data-witness='{"images":[],"links":[{"url":"https://drive.google.com/file/d/1c-yRoUNup_gHrNM4ohD4JgnUFClQoI-L/view?usp=drivesdk","title":"شاهد تأدية الحصص (1)"},{"url":"https://drive.google.com/file/d/1S8npPKtRe_pH2Z-H4FktfU6H3zDVLgzh/view?usp=drivesdk","title":"شاهد تأدية الحصص (2)"}],"imageSize":145,"imageSizeMode":"px","imageFit":"contain","placement":"opposite","columns":"auto"}'><div class="witness-evidence-cell"></div></td>
+                    <td class="col-witness-type" style="width:16%;"><div class="cell-content" contenteditable="true">جدول / صور / باركود</div></td>
+                    <td class="col-evidence" style="width:30%;" data-witness='{"images":["/assets/aistudio/w26_wa0028_goods_teams.jpg","/assets/aistudio/w26_wa0008_goods_chat.jpg"],"imageCaptions":["توثيق تأدية حصة دراسية عن بُعد لمادة الدراسات الاجتماعية (الصف الرابع: درس السلع) عبر منصة تيمز بتاريخ ٤ رجب ١٤٤٨هـ (المنظم: أ/ أسماء ياسين الخيري، الحضور: ٢٧ طالبة).","توثيق متابعة الشرح والتفاعل المباشر للطالبات عبر منصة تيمز في درس «السلع الضرورية وغير الضرورية» (الحضور: ٢٩ طالبة)."],"links":[{"url":"https://drive.google.com/file/d/1c-yRoUNup_gHrNM4ohD4JgnUFClQoI-L/view?usp=drivesdk","title":"شاهد تأدية الحصص (1)"},{"url":"https://drive.google.com/file/d/1S8npPKtRe_pH2Z-H4FktfU6H3zDVLgzh/view?usp=drivesdk","title":"شاهد تأدية الحصص (2)"}],"imageSize":255,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":2}'><div class="witness-evidence-cell"></div></td>
                 </tr>
                 <tr>
                     <td class="col-witness" style="width:45%;"><div class="cell-content" contenteditable="true">المشاركة في الإشراف والمناسبات وحصص الانتظار</div></td>
@@ -2829,9 +2832,9 @@
                 </tr>
                 <tr>
                     <td class="col-witness" style="width:45%;"><div class="cell-content" contenteditable="true">تبادل الخبرات مع المعلمين</div></td>
-                    <td class="col-witness-check" style="width:9%;"><label class="witness-check-pill" title="تحديد / إلغاء العلامة"><input type="checkbox" onchange="toggleWitnessRowCheck(this)"><span class="witness-check-icon">✓</span></label></td>
-                    <td class="col-witness-type" style="width:16%;"><div class="cell-content" contenteditable="true">تقرير / سجل</div></td>
-                    <td class="col-evidence" style="width:30%;"><div class="witness-evidence-cell"></div></td>
+                    <td class="col-witness-check" style="width:9%;"><label class="witness-check-pill is-checked" title="تم التوثيق (صح)"><input type="checkbox" checked="checked" onchange="toggleWitnessRowCheck(this)"><span class="witness-check-icon">✓</span></label></td>
+                    <td class="col-witness-type" style="width:16%;"><div class="cell-content" contenteditable="true">شهادات / صور / لقطات شاشة</div></td>
+                    <td class="col-evidence" style="width:30%;" data-witness='{"images":["/assets/aistudio/w26_wa0032_cert_sheen.jpg","/assets/aistudio/w26_wa0003_cert_animals.jpg","/assets/aistudio/w26_wa0018_sheen_attendance.jpg","/assets/aistudio/screen_crop_4.jpg","/assets/aistudio/w26_wa0015_roleplay.jpg","/assets/aistudio/w26_wa0000_sheen_read.jpg","/assets/aistudio/w26_wa0010_sheen_sounds.jpg","/assets/aistudio/w26_wa0011_sheen_write.jpg","/assets/aistudio/w26_wa0021_sheen_hands.jpg"],"imageCaptions":["شهادة شكر وتقدير من إدارة مدرسة آمنة بنت عفان للمعلمة أسماء ياسين خيري لحضور ومشاركة الدرس التطبيقي لحرف (ش) وتبادل الخبرات التربوية.","شهادة شكر وتقدير للمعلمة أسماء ياسين الخيري لحضورها الدرس التطبيقي «الإحسان إلى الحيوان» (أ/ أحلام يحيى حنتول) بتاريخ ١٤٤٨/٧/١هـ.","لقطة توثيقية من قائمة المشاركين في الدرس التطبيقي «حرف الشين» عبر تيمز تُظهر اسم المعلمة أسماء ياسين الخيري ضمن الحاضرات (٥٧ مشاركة).","تبادل الخبرات الصفية: حضور الدرس التطبيقي «إحسان النبي ﷺ إلى الحيوان» (أ/ أحلام حنتول) عبر منصة تيمز.","توثيق تطبيق استراتيجية (لعب الأدوار) في مواقف الرفق بالحيوان ضمن الدرس التطبيقي عبر تيمز.","حضور الدرس التطبيقي لمادة لغتي «حرف الشين» عبر تيمز: قراءة نص «يوم المهنة» بمشاركة ٤٩ حاضرة.","الدرس التطبيقي «حرف الشين»: التمييز بين الصوت القصير والطويل باستخدام القلم التفاعلي (٦٢ مشاركة).","الدرس التطبيقي «حرف الشين»: تدريب الكتابة التفاعلي عبر منصة تيمز (٦٣ مشاركة).","توثيق التفاعل والمشاركة المنظمة برفع الأيدي خلال الدرس التطبيقي «حرف الشين» عبر تيمز (٦١ مشاركة)."],"links":[],"imageSize":215,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":3}'><div class="witness-evidence-cell"></div></td>
                 </tr>
             </tbody>
         </table>
@@ -3019,7 +3022,7 @@
                 <tr>
                     <td class="col-witness" style="width:50%;"><div class="cell-content" contenteditable="true">نماذج من أوراق العمل والأنشطة</div></td>
                     <td class="col-witness-type" style="width:17%;"><div class="cell-content" contenteditable="true">نماذج / صور</div></td>
-                    <td class="col-evidence" style="width:33%;"><div class="witness-evidence-cell"></div></td>
+                    <td class="col-evidence" style="width:33%;" data-witness='{"images":["/assets/aistudio/w26_wa0012_book_p105.jpg","/assets/aistudio/w26_wa0030_book_map_p106.jpg","/assets/aistudio/w26_wa0005_book_p107.jpg"],"imageCaptions":["نموذج حل أنشطة كتاب الدراسات الاجتماعية (ص ١٠٥): جدول ترتيب الملوك وسنوات الحكم وربط المشروعات التنموية.","تطبيق نشاط الخريطة التفاعلية (ص ١٠٦): تحديد المدن وخط سكة الحديد والميناء عبر منصة تيمز.","نموذج نشاط الجدول المقارن لمجالات وإنجازات ملوك المملكة العربية السعودية (ص ١٠٧)."],"links":[],"imageSize":215,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":3}'><div class="witness-evidence-cell"></div></td>
                 </tr>
                 <tr>
                     <td class="col-witness" style="width:50%;"><div class="cell-content" contenteditable="true">استراتيجية العصف الذهني</div></td>
@@ -3068,8 +3071,13 @@
                 </tr>
                 <tr>
                     <td class="col-witness" style="width:50%;"><div class="cell-content" contenteditable="true">الاطلاع على استراتيجيات الزميلات وتطبيقها (حضور درس تطبيقي عبر منصة تيمز: إحسان النبي ﷺ إلى الحيوان)</div></td>
-                    <td class="col-witness-type" style="width:17%;"><div class="cell-content" contenteditable="true">صورة / لقطة شاشة</div></td>
-                    <td class="col-evidence" style="width:33%;" data-witness='{"images":["/assets/aistudio/screen_crop_4.jpg","/assets/aistudio/screen_crop_6.jpg","/assets/aistudio/screen_crop_5.jpg","/assets/aistudio/screen_crop_1.jpg"],"imageCaptions":["شاهد توثيقي: حضوري لدرس تطبيقي لزميلة (درس الحديث والسيرة: إحسان النبي ﷺ إلى الحيوان) عبر منصة تيمز، ضمن أسبوع تبادل الزيارات الصفية، وتوثيق تفاعل الطالبات.","تطبيق استراتيجية (فكري • زاوجي • شاركي) في عرض الدرس التطبيقي «حكاية مريم والقطة».","تطبيق استراتيجية (أعواد المثلجات) في عرض معاني المفردات والتفاعل مع الطالبات.","تطبيق استراتيجية (إشارات المرور — صح أم خطأ) وتوثيق مشاركة الطالبات عبر منصة تيمز."],"links":[],"imageSize":255,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":2}'><div class="witness-evidence-cell"></div></td>
+                    <td class="col-witness-type" style="width:17%;"><div class="cell-content" contenteditable="true">شهادة / صور / لقطة شاشة</div></td>
+                    <td class="col-evidence" style="width:33%;" data-witness='{"images":["/assets/aistudio/screen_crop_4.jpg","/assets/aistudio/screen_crop_6.jpg","/assets/aistudio/screen_crop_5.jpg","/assets/aistudio/screen_crop_1.jpg","/assets/aistudio/w26_wa0015_roleplay.jpg","/assets/aistudio/w26_wa0003_cert_animals.jpg"],"imageCaptions":["شاهد توثيقي: حضوري لدرس تطبيقي لزميلة (درس الحديث والسيرة: إحسان النبي ﷺ إلى الحيوان) عبر منصة تيمز، ضمن أسبوع تبادل الزيارات الصفية، وتوثيق تفاعل الطالبات.","تطبيق استراتيجية (فكري • زاوجي • شاركي) في عرض الدرس التطبيقي «حكاية مريم والقطة».","تطبيق استراتيجية (أعواد المثلجات) في عرض معاني المفردات والتفاعل مع الطالبات.","تطبيق استراتيجية (إشارات المرور — صح أم خطأ) وتوثيق مشاركة الطالبات عبر منصة تيمز.","تطبيق استراتيجية (لعب الأدوار) في عرض مواقف الرفق بالحيوان ضمن الدرس التطبيقي عبر منصة تيمز.","شهادة شكر وتقدير من إدارة المدرسة لحضور الدرس التطبيقي «الإحسان إلى الحيوان» وتوثيق الاستراتيجيات الصفية (١٤٤٨/٧/١هـ)."],"links":[],"imageSize":215,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":3}'><div class="witness-evidence-cell"></div></td>
+                </tr>
+                <tr>
+                    <td class="col-witness" style="width:50%;"><div class="cell-content" contenteditable="true">استراتيجية جدول التعلم (KWL) وفكر - زاوج - شارك في الدروس الافتراضية</div></td>
+                    <td class="col-witness-type" style="width:17%;"><div class="cell-content" contenteditable="true">صور / لقطات شاشة</div></td>
+                    <td class="col-evidence" style="width:33%;" data-witness='{"images":["/assets/aistudio/w26_wa0007_kwl.jpg","/assets/aistudio/w26_wa0002_think_pair.jpg"],"imageCaptions":["تفعيل منظم جدول التعلم (KWL: ماذا أعرف؟ ماذا أريد أن أتعلم؟ ماذا تعلمت؟) في تدريس درس ملوك المملكة العربية السعودية عن بُعد.","توظيف استراتيجية (فكر - زاوج - شارك) لتحفيز التفكير التعاوني حول الأسرة المالكة وإنجازات الملوك عبر منصة تيمز."],"links":[],"imageSize":255,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":2}'><div class="witness-evidence-cell"></div></td>
                 </tr>
             </tbody>
         </table>
@@ -3580,8 +3588,8 @@
                 </tr>
                 <tr>
                     <td class="col-witness" style="width:50%;"><div class="cell-content" contenteditable="true">نماذج من الواجبات والاختبارات</div></td>
-                    <td class="col-witness-type" style="width:17%;"><div class="cell-content" contenteditable="true">نماذج</div></td>
-                    <td class="col-evidence" style="width:33%;"><div class="witness-evidence-cell"></div></td>
+                    <td class="col-witness-type" style="width:17%;"><div class="cell-content" contenteditable="true">نماذج / صور</div></td>
+                    <td class="col-evidence" style="width:33%;" data-witness='{"images":["/assets/aistudio/w26_wa0004_ktahdiri_exam.jpg","/assets/aistudio/w26_wa0012_book_p105.jpg","/assets/aistudio/w26_wa0030_book_map_p106.jpg"],"imageCaptions":["نموذج اختبار الفترة الثانية الإلكتروني لمادة الاجتماعيات (الصف الرابع — ١٩ سؤالاً / ٢٣ درجة) عبر منصة التحضيري.","نموذج تطبيق وحل تدريبات الدرس في كتاب الاجتماعيات (ص ١٠٥) أثناء الحصة عن بُعد بتاريخ ١ رجب ١٤٤٨هـ.","نموذج متابعة حل نشاط الخريطة وتطبيقات الدرس (ص ١٠٦) عبر مشاركة الشاشة."],"links":[],"imageSize":215,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":3}'><div class="witness-evidence-cell"></div></td>
                 </tr>
             </tbody>
         </table>
@@ -3608,18 +3616,23 @@
                 </tr>
                 <tr>
                     <td class="col-witness" style="width:50%;"><div class="cell-content" contenteditable="true">نماذج من عروض الدروس</div></td>
-                    <td class="col-witness-type" style="width:17%;"><div class="cell-content" contenteditable="true">عروض / باركود</div></td>
-                    <td class="col-evidence" style="width:33%;" data-witness='{"images":[],"links":[{"url":"https://docs.google.com/presentation/d/1VSU1NNNZhi-RZ3wC5pEBfSABHFFPKQ6l/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"عرض درس تفاعلي (1)"},{"url":"https://docs.google.com/presentation/d/1Q9-AoCIragV-UwhVR1Yw-kMohA767d2e/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"عرض درس تفاعلي (2)"},{"url":"https://docs.google.com/presentation/d/1nt09_P4Ny9VP0yC2dsPeQrCo40Y7MAGw/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"عرض درس تفاعلي (3)"},{"url":"https://docs.google.com/presentation/d/1AuSZvLgK6rzmyIiz1MhRakSTJLUsyrKg/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"عرض درس تفاعلي (4)"},{"url":"https://docs.google.com/presentation/d/1fUnpuCSbtwSnmDZKncSFssmhCh0AHxqx/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"عرض درس تفاعلي (5)"},{"url":"https://docs.google.com/presentation/d/1cljTfRLDamYr8ZD-XLMaiyNli0Y3ev6e/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"عرض درس تفاعلي (6)"}],"imageSize":145,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":"auto"}'><div class="witness-evidence-cell"></div></td>
+                    <td class="col-witness-type" style="width:17%;"><div class="cell-content" contenteditable="true">عروض / صور / باركود</div></td>
+                    <td class="col-evidence" style="width:33%;" data-witness='{"images":["/assets/aistudio/w26_wa0013_kings_title.jpg","/assets/aistudio/w26_wa0031_kings_goals.jpg","/assets/aistudio/w26_wa0025_goods_slide.jpg","/assets/aistudio/w26_wa0027_goods_nec_slide.jpg","/assets/aistudio/w26_wa0002_think_pair.jpg","/assets/aistudio/w26_wa0029_formative.jpg"],"imageCaptions":["شريحة العنوان: درس ملوك المملكة العربية السعودية (الملك خالد - الملك فهد - الملك عبدالله).","شريحة الأهداف السلوكية التسعة المصممة لعرض درس ملوك المملكة العربية السعودية.","نموذج شريحة عرض درس «السلع» عبر Google Slides للصف الرابع الابتدائي.","نموذج شريحة المقارنة البصرية بين «السلع الضرورية وغير الضرورية».","نموذج شريحة تطبيق استراتيجية «فكر شارك زاوج» داخل العرض التقديمي.","نموذج شريحة «التقويم التكويني» التفاعلي في ختام العرض."],"links":[{"url":"https://docs.google.com/presentation/d/1VSU1NNNZhi-RZ3wC5pEBfSABHFFPKQ6l/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"عرض درس تفاعلي (1)"},{"url":"https://docs.google.com/presentation/d/1Q9-AoCIragV-UwhVR1Yw-kMohA767d2e/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"عرض درس تفاعلي (2)"},{"url":"https://docs.google.com/presentation/d/1nt09_P4Ny9VP0yC2dsPeQrCo40Y7MAGw/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"عرض درس تفاعلي (3)"},{"url":"https://docs.google.com/presentation/d/1AuSZvLgK6rzmyIiz1MhRakSTJLUsyrKg/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"عرض درس تفاعلي (4)"},{"url":"https://docs.google.com/presentation/d/1fUnpuCSbtwSnmDZKncSFssmhCh0AHxqx/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"عرض درس تفاعلي (5)"},{"url":"https://docs.google.com/presentation/d/1cljTfRLDamYr8ZD-XLMaiyNli0Y3ev6e/edit?usp=drivesdk&ouid=115534488526326308724&rtpof=true&sd=true","title":"عرض درس تفاعلي (6)"}],"imageSize":215,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":3}'><div class="witness-evidence-cell"></div></td>
                 </tr>
                 <tr>
                     <td class="col-witness" style="width:50%;"><div class="cell-content" contenteditable="true">صور من الوسائل التعليمية</div></td>
                     <td class="col-witness-type" style="width:17%;"><div class="cell-content" contenteditable="true">صور</div></td>
-                    <td class="col-evidence" style="width:33%;"><div class="witness-evidence-cell"></div></td>
+                    <td class="col-evidence" style="width:33%;" data-witness='{"images":["/assets/aistudio/w26_wa0030_book_map_p106.jpg","/assets/aistudio/w26_wa0012_book_p105.jpg","/assets/aistudio/w26_wa0027_goods_nec_slide.jpg","/assets/aistudio/w26_wa0007_kwl.jpg"],"imageCaptions":["الخريطة الرقمية التفاعلية لتحديد مدن المملكة وسكة الحديد والميناء.","الجدول الزمني المنظم لملوك المملكة وسنوات الحكم والمشروعات التنموية.","الوسيلة البصرية المصورة للتفريق بين السلع الضرورية وغير الضرورية.","منظم التعلم البصري (جدول التعلم KWL) لتنظيم معرفة الطالبات."],"links":[],"imageSize":255,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":2}'><div class="witness-evidence-cell"></div></td>
                 </tr>
                 <tr>
                     <td class="col-witness" style="width:50%;"><div class="cell-content" contenteditable="true">نماذج من الاختبارات الإلكترونية</div></td>
                     <td class="col-witness-type" style="width:17%;"><div class="cell-content" contenteditable="true">نماذج / باركود</div></td>
-                    <td class="col-evidence" style="width:33%;" data-witness='{"images":["/assets/aistudio/IMG-20261206-WA0011_1d2f76eb.jpg","/assets/aistudio/IMG-20261206-WA0010_cb96b365.jpg"],"imageCaptions":["شاهد رقم (6): توثيق التواصل مع أولياء الأمور وإرسال رابط الاختبار التحضيري الإلكتروني (فورمز) ومعالجته، ومشاركة الخطة الأسبوعية لمراجعة الوحدة الثانية (من ص 64 إلى ص 94).","شاهد رقم (7): توثيق استخدام التقنية في إرسال الروابط الإلكترونية للاختبارات عبر الواتساب وإشراك أولياء الأمور في متابعة الخطة الأسبوعية للمراجعة."],"links":[{"url":"https://k.tahdiri.com/forms/exam?c=XPSG8C75G5ZM","title":"نموذج اختبار تحضيري فورمز (1)"},{"url":"https://k.tahdiri.com/forms/exam?c=Q3U78X7DKUHR","title":"نموذج اختبار تحضيري فورمز (2)"}],"imageSize":255,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":2}'><div class="witness-evidence-cell"></div></td>
+                    <td class="col-evidence" style="width:33%;" data-witness='{"images":["/assets/aistudio/IMG-20261206-WA0011_1d2f76eb.jpg","/assets/aistudio/IMG-20261206-WA0010_cb96b365.jpg","/assets/aistudio/w26_wa0004_ktahdiri_exam.jpg"],"imageCaptions":["شاهد رقم (6): توثيق التواصل مع أولياء الأمور وإرسال رابط الاختبار التحضيري الإلكتروني (فورمز) ومعالجته، ومشاركة الخطة الأسبوعية لمراجعة الوحدة الثانية (من ص 64 إلى ص 94).","شاهد رقم (7): توثيق استخدام التقنية في إرسال الروابط الإلكترونية للاختبارات عبر الواتساب وإشراك أولياء الأمور في متابعة الخطة الأسبوعية للمراجعة.","لقطة واجهة الاختبار الإلكتروني الفعلي للفترة الثانية (مادة الاجتماعيات — الصف الرابع، ١٩ سؤالاً / ٢٣ درجة) على منصة التحضيري."],"links":[{"url":"https://k.tahdiri.com/forms/exam?c=XPSG8C75G5ZM","title":"نموذج اختبار تحضيري فورمز (1)"},{"url":"https://k.tahdiri.com/forms/exam?c=Q3U78X7DKUHR","title":"نموذج اختبار تحضيري فورمز (2)"}],"imageSize":215,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":3}'><div class="witness-evidence-cell"></div></td>
+                </tr>
+                <tr>
+                    <td class="col-witness" style="width:50%;"><div class="cell-content" contenteditable="true">توظيف أدوات الذكاء الاصطناعي (AI) والوسائط التفاعلية في التدريس</div></td>
+                    <td class="col-witness-type" style="width:17%;"><div class="cell-content" contenteditable="true">صور / تقنية</div></td>
+                    <td class="col-evidence" style="width:33%;" data-witness='{"images":["/assets/aistudio/w26_wa0014_ai_vidnoz.jpg","/assets/aistudio/w26_wa0008_goods_chat.jpg"],"imageCaptions":["توظيف تقنيات الذكاء الاصطناعي وإنشاء شخصية أفاتار تعليمية تفاعلية عبر أداة (Vidnoz) لشرح مفاهيم الدرس.","الدمج التقني بين عروض Google Slides السحابية والمحادثة المباشرة للطالبات عبر منصة Teams."],"links":[],"imageSize":255,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":2}'><div class="witness-evidence-cell"></div></td>
                 </tr>
             </tbody>
         </table>
@@ -3723,6 +3736,11 @@
                     <td class="col-witness" style="width:50%;"><div class="cell-content" contenteditable="true">الانضباط المدرسي والمتابعة: متابعة غياب الطالبات وتقديم الأعذار والتواصل مع أولياء الأمور</div></td>
                     <td class="col-witness-type" style="width:17%;"><div class="cell-content" contenteditable="true">رسائل / صور</div></td>
                     <td class="col-evidence" style="width:33%;" data-witness='{"images":["/assets/aistudio/IMG-20261206-WA0007_338d1036.jpg"],"imageCaptions":["شاهد: تواصل معلمة الصف السادس مع أولياء الأمور عبر الواتساب لتكريم الطالبات الحاصلات على الدرجة الكاملة في اختبار الفترة الأولى، وحث الأسر على متابعة دخول بناتهن للاختبار الثاني وتقديم الأعذار في حال الغياب."],"links":[],"imageSize":320,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":1}'><div class="witness-evidence-cell"></div></td>
+                </tr>
+                <tr>
+                    <td class="col-witness" style="width:50%;"><div class="cell-content" contenteditable="true">الإدارة الصفية الافتراضية وضبط التفاعل ورصد الحضور عبر منصة تيمز</div></td>
+                    <td class="col-witness-type" style="width:17%;"><div class="cell-content" contenteditable="true">صور / لقطات شاشة</div></td>
+                    <td class="col-evidence" style="width:33%;" data-witness='{"images":["/assets/aistudio/w26_wa0026_absent_list.jpg","/assets/aistudio/w26_wa0021_sheen_hands.jpg","/assets/aistudio/w26_wa0016_teams_grid.jpg","/assets/aistudio/w26_wa0008_goods_chat.jpg"],"imageCaptions":["رصد الحضور والغياب ومتابعة الطالبات غير المستجيبات في قائمة المشاركين (تمت دعوة الآخرين ١٣ — لا توجد استجابة).","إدارة المداخلات الصفية بتنظيم قائمة الأيدي المرفوعة المرقمة (١–١٣) والتحقق من حضور المشاركات.","ضبط إغلاق الميكروفونات وتنظيم تفاعل الطالبات برفع الأيدي خلال الحصة الافتراضية.","إدارة المحادثة الصفية المباشرة وضبط إجابات ومشاركات الطالبات (٢٩ طالبة) عبر منصة تيمز."],"links":[],"imageSize":255,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":2}'><div class="witness-evidence-cell"></div></td>
                 </tr>
             </tbody>
         </table>
@@ -3836,8 +3854,8 @@
                 </tr>
                 <tr>
                     <td class="col-witness" style="width:50%;"><div class="cell-content" contenteditable="true">تشخيص مستويات الطلاب</div></td>
-                    <td class="col-witness-type" style="width:17%;"><div class="cell-content" contenteditable="true">سجل / تقرير</div></td>
-                    <td class="col-evidence" style="width:33%;"><div class="witness-evidence-cell"></div></td>
+                    <td class="col-witness-type" style="width:17%;"><div class="cell-content" contenteditable="true">سجل / تقرير / صور</div></td>
+                    <td class="col-evidence" style="width:33%;" data-witness='{"images":["/assets/aistudio/w26_wa0007_kwl.jpg","/assets/aistudio/w26_wa0029_formative.jpg"],"imageCaptions":["توظيف منظم جدول التعلم (KWL) لتشخيص المعرفة القبلية لدى الطالبات وتحديد احتياجات التعلم في بداية الحصة.","تطبيق التقويم التكويني الفوري لقياس استيعاب الطالبات وتشخيص مستويات الفهم أثناء الدرس."],"links":[],"imageSize":255,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":2}'><div class="witness-evidence-cell"></div></td>
                 </tr>
             </tbody>
         </table>
@@ -3864,8 +3882,8 @@
                 </tr>
                 <tr>
                     <td class="col-witness" style="width:50%;"><div class="cell-content" contenteditable="true">نماذج من الاختبارات الإلكترونية</div></td>
-                    <td class="col-witness-type" style="width:17%;"><div class="cell-content" contenteditable="true">نماذج / باركود</div></td>
-                    <td class="col-evidence" style="width:33%;" data-witness='{"images":[],"links":[{"url":"https://k.tahdiri.com/forms/exam?c=XPSG8C75G5ZM","title":"نموذج اختبار تحضيري فورمز (1)"},{"url":"https://k.tahdiri.com/forms/exam?c=Q3U78X7DKUHR","title":"نموذج اختبار تحضيري فورمز (2)"}],"imageSize":145,"imageSizeMode":"px","imageFit":"contain","placement":"opposite","columns":"auto"}'><div class="witness-evidence-cell"></div></td>
+                    <td class="col-witness-type" style="width:17%;"><div class="cell-content" contenteditable="true">نماذج / صور / باركود</div></td>
+                    <td class="col-evidence" style="width:33%;" data-witness='{"images":["/assets/aistudio/w26_wa0004_ktahdiri_exam.jpg"],"imageCaptions":["نموذج الاختبار الإلكتروني للفترة الثانية في مادة الاجتماعيات (الصف الرابع — ١٩ سؤالاً / ٢٣ درجة) عبر منصة التحضيري."],"links":[{"url":"https://k.tahdiri.com/forms/exam?c=XPSG8C75G5ZM","title":"نموذج اختبار تحضيري فورمز (1)"},{"url":"https://k.tahdiri.com/forms/exam?c=Q3U78X7DKUHR","title":"نموذج اختبار تحضيري فورمز (2)"}],"imageSize":280,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":1}'><div class="witness-evidence-cell"></div></td>
                 </tr>
                 <tr>
                     <td class="col-witness" style="width:50%;"><div class="cell-content" contenteditable="true">ملفات إنجاز الطالب</div></td>
@@ -3879,8 +3897,8 @@
                 </tr>
                 <tr>
                     <td class="col-witness" style="width:50%;"><div class="cell-content" contenteditable="true">أدوات التقويم البديل والتقويم الختامي/البنائي المضمنة في تقارير الاستراتيجيات (بطاقة الخروج 3-2-1، استراتيجية 1-2-3، والدقيقة الواحدة)</div></td>
-                    <td class="col-witness-type" style="width:17%;"><div class="cell-content" contenteditable="true">تقرير / باركود</div></td>
-                    <td class="col-evidence" style="width:33%;" data-witness='{"images":[],"links":[{"url":"https://drive.google.com/file/d/1XMJzbdVL71c4CzqX0PtuUrkPsSatdjUz/view?usp=drivesdk","title":"شواهد استراتيجيات التعلم النشط والتقويم البديل"}],"imageSize":145,"imageSizeMode":"px","imageFit":"contain","placement":"opposite","columns":"auto","reportRef":{"targetId":"witness-report-alt-assessment-ref","title":"توثيق أدوات التقويم البديل والبنائي (بطاقة الخروج 3-2-1، استراتيجية 1-2-3، الدقيقة الواحدة)","badge":"شاهد مرفق أسفل الجدول"}}'><div class="witness-evidence-cell"></div></td>
+                    <td class="col-witness-type" style="width:17%;"><div class="cell-content" contenteditable="true">تقرير / صور / باركود</div></td>
+                    <td class="col-evidence" style="width:33%;" data-witness='{"images":["/assets/aistudio/w26_wa0029_formative.jpg","/assets/aistudio/w26_wa0007_kwl.jpg"],"imageCaptions":["نموذج التقويم التكويني البنائي الفوري داخل الدرس الافتراضي حول ملوك المملكة العربية السعودية.","نموذج تقويم التعلم القبلي والختامي باستخدام جدول التعلم (ماذا أعرف؟ ماذا تعلمت؟)."],"links":[{"url":"https://drive.google.com/file/d/1XMJzbdVL71c4CzqX0PtuUrkPsSatdjUz/view?usp=drivesdk","title":"شواهد استراتيجيات التعلم النشط والتقويم البديل"}],"imageSize":255,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":2,"reportRef":{"targetId":"witness-report-alt-assessment-ref","title":"توثيق أدوات التقويم البديل والبنائي (بطاقة الخروج 3-2-1، استراتيجية 1-2-3، الدقيقة الواحدة)","badge":"شاهد مرفق أسفل الجدول"}}'><div class="witness-evidence-cell"></div></td>
                 </tr>
             </tbody>
         </table>
@@ -4946,7 +4964,7 @@ function addNewPage() {
 }
 
 /* ============ الحفظ والاسترجاع ============ */
-const DEFAULT_CONTENT_VERSION = '2026-12-10-v28';
+const DEFAULT_CONTENT_VERSION = '2026-12-15-v30';
 const HIDE_EMPTY_WITNESS_KEY = 'perf_hide_empty_on_print_v1';
 let hasUserEdited = false;
 let pendingConfirmCb = null;
@@ -5553,14 +5571,14 @@ async function waitForAllWitnessImages() {
         const done = () => { if (!settled) { settled = true; resolve(); } };
         img.addEventListener('load', done, { once: true });
         img.addEventListener('error', done, { once: true });
-        setTimeout(done, 4500);
+        setTimeout(done, 1800);
         if (typeof img.decode === 'function') {
             img.decode().then(done).catch(() => {});
         }
     });
     await Promise.race([
         Promise.allSettled(imgs.map(waitOne)),
-        new Promise(r => setTimeout(r, 6500))
+        new Promise(r => setTimeout(r, 2500))
     ]);
 }
 
@@ -5704,15 +5722,52 @@ function printDocument() {
         p.style.transform = '';
         p.style.marginBottom = '';
     });
+
+    let parentCanPrint = false;
+    try {
+        parentCanPrint = Boolean(
+            window.parent &&
+            window.parent !== window &&
+            typeof window.parent.printActivitiesViaParent === 'function'
+        );
+    } catch (e) {}
+
+    if (parentCanPrint) {
+        const payload = buildWitnessesParentPrintPayload();
+        cleanupAfterPrint(wasPreview);
+        setStatus('🖨️ جاري فتح نافذة الطباعة لجميع الصفحات...');
+        window.parent.printActivitiesViaParent(
+            payload.stylesHtml,
+            payload.bodyHtml,
+            () => { exportPDF(); },
+            { rootCssText: payload.rootCssText, hostClassName: payload.hostClassName }
+        );
+        return;
+    }
+
     setStatus('جارٍ إرسال السجل للطباعة...');
 
     let nativePrintTriggered = false;
+    let cleaned = false;
     const markTriggered = () => { nativePrintTriggered = true; };
+    const finishCleanup = () => {
+        if (cleaned) return;
+        cleaned = true;
+        window.removeEventListener('beforeprint', markTriggered);
+        window.removeEventListener('blur', markTriggered);
+        window.removeEventListener('afterprint', finishCleanup);
+        if (mql && typeof mql.removeEventListener === 'function') {
+            mql.removeEventListener('change', mqlHandler);
+        }
+        cleanupAfterPrint(wasPreview);
+    };
+
     window.addEventListener('beforeprint', markTriggered, { once: true });
-    window.addEventListener('afterprint', () => { cleanupAfterPrint(wasPreview); }, { once: true });
+    window.addEventListener('blur', markTriggered, { once: true });
+    window.addEventListener('afterprint', finishCleanup, { once: true });
 
     let mql = null;
-    const mqlHandler = (ev) => { if (ev.matches) nativePrintTriggered = true; };
+    const mqlHandler = (ev) => { if (ev && ev.matches) nativePrintTriggered = true; };
     try {
         if (window.matchMedia) {
             mql = window.matchMedia('print');
@@ -5722,42 +5777,30 @@ function printDocument() {
         }
     } catch (e) {}
 
-    setTimeout(() => {
-        try {
-            window.focus();
-            window.print();
-        } catch (e) {}
+    waitForAllWitnessImages().catch(() => {}).finally(() => {
         setTimeout(() => {
+            let printThrew = false;
             try {
-                window.removeEventListener('beforeprint', markTriggered);
-                if (mql && typeof mql.removeEventListener === 'function') {
-                    mql.removeEventListener('change', mqlHandler);
-                }
-            } catch (e) {}
-
-            if (nativePrintTriggered) {
-                if (isPrintPreview) applyPreviewZoom();
+                window.focus();
+                window.print();
+            } catch (e) {
+                printThrew = true;
+            }
+            if (printThrew) {
+                finishCleanup();
+                setStatus('💡 تعذر فتح الطباعة التلقائية، استخدم زر "📄 تصدير PDF"');
                 return;
             }
-
-            try {
-                if (window.parent && window.parent !== window && typeof window.parent.printActivitiesViaParent === 'function') {
-                    const payload = buildWitnessesParentPrintPayload();
-                    cleanupAfterPrint(wasPreview);
-                    window.parent.printActivitiesViaParent(
-                        payload.stylesHtml,
-                        payload.bodyHtml,
-                        () => { exportPDF(); },
-                        { rootCssText: payload.rootCssText, hostClassName: payload.hostClassName }
-                    );
+            setTimeout(() => {
+                if (nativePrintTriggered || !document.hasFocus()) {
+                    if (isPrintPreview) applyPreviewZoom();
                     return;
                 }
-            } catch (e) {}
-
-            cleanupAfterPrint(wasPreview);
-            setStatus('💡 إذا لم تظهر نافذة الطباعة استخدم زر "📄 تصدير PDF"');
-        }, 450);
-    }, 60);
+                finishCleanup();
+                setStatus('💡 إذا لم تظهر نافذة الطباعة استخدم زر "📄 تصدير PDF"');
+            }, 2200);
+        }, 80);
+    });
 }
 
 /* ============ التصدير PDF المباشر ============ */
@@ -5879,26 +5922,30 @@ async function exportPDF() {
     document.body.classList.add('pdf-exporting');
 
     const pruneWitnessClone = (clonedDoc) => {
-        const target = clonedDoc.querySelector('[data-h2c-target="1"]');
-        if (target) {
-            clonedDoc.querySelectorAll('#pagesWrap > *').forEach(node => {
-                if (node !== target && !node.contains(target) && !target.contains(node)) node.remove();
-            });
-        }
         if (hideEmptyWitnessesOnPrint) {
             clonedDoc.querySelectorAll('tr.row-no-witness, .row-no-witness').forEach(n => n.remove());
         }
         clonedDoc.querySelectorAll('.toolbar, .preview-bar, .fmt-bar, .witness-modal, .canva-hub-modal, .cropper-modal, .pdf-overlay, .pdf-ready-banner, .img-lightbox, .preview-page-badge').forEach(n => n.remove());
     };
 
+    const pagesWrap = document.getElementById('pagesWrap');
+    let detachedPages = null;
+
     try {
         await ensureExportFontsLoaded();
         await waitForAllWitnessImages();
         paginateOverflowingPagesForA4();
-        await new Promise(r => requestAnimationFrame(r));
+        await new Promise(r => setTimeout(r, 0));
 
         const pages = Array.from(document.querySelectorAll('#pagesWrap > .page'));
-        if (!pages.length) throw new Error('لا توجد صفحات للتصدير');
+        if (!pages.length || !pagesWrap) throw new Error('لا توجد صفحات للتصدير');
+
+        const isCompactDevice = (window.innerWidth <= 900) || (typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || ''));
+        const exportScale = isCompactDevice ? (pages.length > 25 ? 1.2 : 1.35) : (pages.length > 40 ? 1.35 : 1.5);
+
+        // عزل كل صفحة بمفردها أثناء الالتقاط لتجنب استنساخ كامل الـ 61 صفحة في الذاكرة عند كل صفحة
+        detachedPages = Array.from(pagesWrap.children);
+        pagesWrap.innerHTML = '';
 
         const { jsPDF } = window.jspdf;
         const pdf = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4', compress: true });
@@ -5912,7 +5959,8 @@ async function exportPDF() {
             if (pctEl) pctEl.textContent = `${pct}%`;
             setStatus(`⏳ جاري تصدير PDF (${i + 1}/${pages.length})...`);
 
-            await new Promise(r => requestAnimationFrame(r));
+            pagesWrap.appendChild(pageEl);
+            await new Promise(r => setTimeout(r, 0));
 
             const prevHeight = pageEl.style.height;
             const prevOverflow = pageEl.style.overflow;
@@ -5928,11 +5976,11 @@ async function exportPDF() {
             let canvas;
             try {
                 canvas = await html2canvas(pageEl, {
-                    scale: 1.5,
+                    scale: exportScale,
                     useCORS: true,
                     allowTaint: false,
                     backgroundColor: '#ffffff',
-                    imageTimeout: 3500,
+                    imageTimeout: 1200,
                     width: captureW,
                     height: captureH,
                     windowWidth: captureW,
@@ -5944,11 +5992,11 @@ async function exportPDF() {
                 });
             } catch (pageErr) {
                 canvas = await html2canvas(pageEl, {
-                    scale: 1.5,
+                    scale: exportScale,
                     useCORS: false,
                     allowTaint: false,
                     backgroundColor: '#ffffff',
-                    imageTimeout: 2500,
+                    imageTimeout: 1000,
                     width: captureW,
                     height: captureH,
                     windowWidth: captureW,
@@ -5963,10 +6011,15 @@ async function exportPDF() {
                 pageEl.removeAttribute('data-h2c-target');
                 pageEl.style.height = prevHeight;
                 pageEl.style.overflow = prevOverflow;
+                if (pageEl.parentNode === pagesWrap) pagesWrap.removeChild(pageEl);
             }
 
-            appendCanvasProportionalToPdf(pdf, canvas, isFirstPdfPage);
-            isFirstPdfPage = false;
+            if (canvas) {
+                appendCanvasProportionalToPdf(pdf, canvas, isFirstPdfPage);
+                isFirstPdfPage = false;
+                try { canvas.width = 0; canvas.height = 0; } catch (_) {}
+                canvas = null;
+            }
         }
 
         if (subEl) subEl.textContent = 'جاري حفظ ملف PDF...';
@@ -5996,6 +6049,10 @@ async function exportPDF() {
     } catch (e) {
         setStatus('❌ تعذر إنشاء PDF: ' + (e.message || e));
     } finally {
+        if (detachedPages && pagesWrap) {
+            pagesWrap.innerHTML = '';
+            detachedPages.forEach(node => pagesWrap.appendChild(node));
+        }
         document.documentElement.classList.remove('pdf-exporting');
         document.body.classList.remove('pdf-exporting');
         if (overlay) overlay.classList.remove('show');
