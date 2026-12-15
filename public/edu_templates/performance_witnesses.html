@@ -896,6 +896,10 @@
         cursor: pointer; font-size: 16px; transition: 0.15s;
     }
     .witness-actions button:hover { background: var(--dark); transform: scale(1.1); }
+    .witness-actions button.del-row-btn { background: #dc2626; font-size: 13px; font-weight: 900; }
+    .witness-actions button.del-row-btn:hover { background: #b91c1c; }
+    .table-controls button.del-crit-btn { background: #b91c1c !important; }
+    .table-controls button.del-crit-btn:hover { background: #991b1b !important; }
 
     .witness-info {
         display: flex; flex-wrap: wrap; gap: 4px; justify-content: center;
@@ -3951,6 +3955,7 @@
 <!-- ===== شريط إضافة صفحة ===== -->
 <div class="add-page-bar edit-only">
     <button onclick="addNewPage()">➕ إضافة صفحة جديدة</button>
+    <button onclick="addCriterionPage()" style="background:#0f766e;margin-right:8px;">📋 إضافة عنصر / معيار تقييم جديد</button>
 </div>
 
 <script>
@@ -4018,6 +4023,7 @@ function toggleWitnessRowCheck(cb) {
     else cb.removeAttribute('checked');
     if (typeof markUserEdited === 'function') markUserEdited();
     if (typeof saveDataSilent === 'function') saveDataSilent();
+    if (typeof publishPerformanceSyncSnapshot === 'function') publishPerformanceSyncSnapshot();
 }
 function addRow(btn) {
     const table = btn.closest('.witness-page').querySelector('table');
@@ -4025,6 +4031,7 @@ function addRow(btn) {
     const hasCheckCol = Boolean(table.querySelector('thead th.col-witness-check'));
     const hasTypeCol = table.querySelectorAll('thead th').length >= 3;
     const tr = document.createElement('tr');
+    tr.dataset.isNewRow = '1';
     if (hasCheckCol) {
         tr.innerHTML = `
         <td class="col-witness" style="width:45%;"><div class="cell-content" contenteditable="true"></div></td>
@@ -4050,6 +4057,80 @@ function addRow(btn) {
     if (firstInput) firstInput.focus();
     initWitnessCells();
     syncAcademicChromeAndToc();
+    if (typeof saveDataSilent === 'function') saveDataSilent();
+    if (typeof publishPerformanceSyncSnapshot === 'function') publishPerformanceSyncSnapshot();
+}
+function deleteWitnessRow(btn) {
+    const tr = btn ? btn.closest('tr') : null;
+    if (!tr || !tr.parentNode) return;
+    const rowTitle = (tr.querySelector('td.col-witness .cell-content')?.textContent || tr.querySelector('td.col-witness')?.textContent || 'هذه الفقرة').trim();
+    showAppConfirm('حذف فقرة / نقطة', `هل تريد حذف "${rowTitle || 'هذه الفقرة'}" من ملف الشواهد؟ (سيتم حذفها تلقائياً من ملف الأداء الوظيفي أيضاً)`, () => {
+        if (tr.nextElementSibling && tr.nextElementSibling.classList.contains('witness-subrow')) {
+            tr.nextElementSibling.remove();
+        }
+        tr.remove();
+        markUserEdited();
+        syncAcademicChromeAndToc();
+        updateAllPagesOverflowFlags();
+        if (typeof saveDataSilent === 'function') saveDataSilent();
+        if (typeof publishPerformanceSyncSnapshot === 'function') publishPerformanceSyncSnapshot();
+        setStatus('🗑️ تم حذف النقطة ومزامنة ملف الأداء الوظيفي');
+    });
+}
+function addCriterionPage() {
+    const wrap = document.getElementById('pagesWrap');
+    if (!wrap) return;
+    const existingCount = wrap.querySelectorAll(':scope > .page:not(.auto-cont-page) .witness-table').length;
+    const nextNum = existingCount + 1;
+    const stdKey = 'std-custom-' + Date.now();
+    const page = document.createElement('div');
+    page.className = 'page has-overflow-witness';
+    page.dataset.tocKey = stdKey;
+    page.dataset.sectionTitle = `المعيار ${toArabicDigits(nextNum)}: معيار تقييم جديد`;
+    page.innerHTML = `
+        <div class="witness-page">
+            <div class="witness-title" contenteditable="true">${toArabicDigits(nextNum)}- معيار تقييم جديد</div>
+            <div class="witness-weight" contenteditable="true">الوزن النسبي: ٥٪</div>
+            <div class="table-controls edit-only">
+                <button onclick="addRow(this)">➕ إضافة صف</button>
+            </div>
+            <table class="witness-table">
+                <thead>
+                    <tr><th style="width:50%;">الفقرة</th><th style="width:17%;">نوع الشاهد</th><th style="width:33%;">الشاهد</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="col-witness" style="width:50%;"><div class="cell-content" contenteditable="true">فقرة شاهد جديدة</div></td>
+                        <td class="col-witness-type" style="width:17%;"><div class="cell-content" contenteditable="true">تقرير / صور</div></td>
+                        <td class="col-evidence" style="width:33%;"><div class="witness-evidence-cell"></div></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    `;
+    const conclusionPage = wrap.querySelector(':scope > .page[data-toc-key="conclusion"]') || wrap.lastElementChild;
+    wrap.insertBefore(page, conclusionPage);
+    markUserEdited();
+    initWitnessCells();
+    syncAcademicChromeAndToc();
+    if (typeof saveDataSilent === 'function') saveDataSilent();
+    if (typeof publishPerformanceSyncSnapshot === 'function') publishPerformanceSyncSnapshot();
+    page.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setStatus('➕ تمت إضافة معيار جديد ومزامنته مع ملف الأداء');
+}
+function deleteCriterionPage(btn) {
+    const page = btn ? btn.closest('.page') : null;
+    if (!page) return;
+    const titleEl = page.querySelector('.witness-title');
+    const titleTxt = titleEl ? titleEl.textContent.trim() : 'هذا المعيار';
+    showAppConfirm('حذف معيار / عنصر', `هل تريد حذف "${titleTxt}"؟ (سيُحذف تلقائياً من ملف الأداء الوظيفي أيضاً)`, () => {
+        page.remove();
+        markUserEdited();
+        syncAcademicChromeAndToc();
+        if (typeof saveDataSilent === 'function') saveDataSilent();
+        if (typeof publishPerformanceSyncSnapshot === 'function') publishPerformanceSyncSnapshot();
+        setStatus('🗑️ تم حذف المعيار ومزامنة ملف الأداء الوظيفي');
+    });
 }
 
 /* ============ نظام الشواهد ============ */
@@ -4548,9 +4629,35 @@ function saveWitness() {
         reportRef: existing.reportRef || null
     });
     currentWitnessCell.dataset.witness = JSON.stringify(data);
+    const parentRow = currentWitnessCell.closest('tr');
+    if (parentRow) {
+        const typeEl = parentRow.querySelector('td.col-witness-type .cell-content');
+        const hasImgs = data.images && data.images.length > 0;
+        const hasLnks = data.links && data.links.length > 0;
+        const hasVid = hasLnks && data.links.some(l => l && (l.mediaType === 'video' || l.videoBadge));
+        const hasRep = Boolean(data.reportRef && data.reportRef.title);
+        if (typeEl && (parentRow.dataset.isNewRow === '1' || !typeEl.textContent.trim())) {
+            const parts = [];
+            if (hasRep) parts.push('تقرير');
+            if (hasImgs) parts.push('صور');
+            if (hasLnks) parts.push('باركود');
+            if (hasVid) parts.push('فيديو');
+            if (parts.length) typeEl.textContent = parts.join(' / ');
+        }
+        const cb = parentRow.querySelector('.col-witness-check input[type="checkbox"]');
+        if (cb) {
+            const shouldCheck = hasImgs || hasLnks || hasRep;
+            cb.checked = shouldCheck;
+            if (shouldCheck) cb.setAttribute('checked', 'checked');
+            else cb.removeAttribute('checked');
+            cb.closest('.witness-check-pill')?.classList.toggle('is-checked', shouldCheck);
+        }
+    }
     renderWitnessCell(currentWitnessCell);
     markUserEdited();
     closeWitnessModal();
+    if (typeof saveDataSilent === 'function') saveDataSilent();
+    if (typeof publishPerformanceSyncSnapshot === 'function') publishPerformanceSyncSnapshot();
     setStatus('✅ تم حفظ الشواهد وإعدادات العرض');
 }
 
@@ -4754,8 +4861,21 @@ function removeImageFromWitness(btn, idx) {
         data.imageCaptions.splice(idx, 1);
     }
     cell.dataset.witness = JSON.stringify(data);
+    const parentRow = cell.closest('tr');
+    if (parentRow) {
+        const cb = parentRow.querySelector('.col-witness-check input[type="checkbox"]');
+        if (cb) {
+            const hasAny = (data.images && data.images.length > 0) || (data.links && data.links.length > 0) || Boolean(data.reportRef && data.reportRef.title);
+            cb.checked = hasAny;
+            if (hasAny) cb.setAttribute('checked', 'checked');
+            else cb.removeAttribute('checked');
+            cb.closest('.witness-check-pill')?.classList.toggle('is-checked', hasAny);
+        }
+    }
     renderWitnessCell(cell);
     markUserEdited();
+    if (typeof saveDataSilent === 'function') saveDataSilent();
+    if (typeof publishPerformanceSyncSnapshot === 'function') publishPerformanceSyncSnapshot();
 }
 
 function updatePageOverflowFlag(el) {
@@ -4811,6 +4931,7 @@ function renderWitnessCell(cell) {
     let html = '<div class="witness-evidence-cell">';
     html += `<div class="witness-actions edit-only">
         <button type="button" onclick="openWitnessModal(this.closest('td'))" title="إضافة/تعديل الشواهد">📎</button>
+        <button type="button" class="del-row-btn" onclick="deleteWitnessRow(this)" title="حذف هذه الفقرة / النقطة">✕</button>
     </div>`;
 
     if (hasReportRef) {
@@ -4933,6 +5054,21 @@ function initSectionQrCodes(force = false) {
 }
 
 function initWitnessCells() {
+    document.querySelectorAll('#pagesWrap > .page:not(.auto-cont-page) .witness-page').forEach((wp) => {
+        const titleEl = wp.querySelector(':scope > .witness-title');
+        if (titleEl && titleEl.getAttribute('contenteditable') !== 'true') {
+            titleEl.setAttribute('contenteditable', 'true');
+        }
+        const ctrl = wp.querySelector(':scope > .table-controls');
+        if (ctrl && !ctrl.querySelector('.del-crit-btn')) {
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'del-crit-btn';
+            delBtn.textContent = '🗑️ حذف المعيار';
+            delBtn.onclick = function() { deleteCriterionPage(delBtn); };
+            ctrl.appendChild(delBtn);
+        }
+    });
     document.querySelectorAll('.col-evidence .witness-evidence-cell').forEach(cell => {
         const td = cell.parentElement;
         if (td.dataset.witness) {
@@ -5400,11 +5536,119 @@ function getState() {
     };
 }
 
+/* ============ نظام التكامل التلقائي مع ملف الأداء الوظيفي ============ */
+const PERF_SYNC_STORAGE_KEY = 'edu_performance_sync_v1';
+const PERF_SYNC_CHANNEL_NAME = 'edu_perf_sync_v1';
+let perfSyncBroadcastChannel = null;
+try {
+    if (typeof BroadcastChannel !== 'undefined') {
+        perfSyncBroadcastChannel = new BroadcastChannel(PERF_SYNC_CHANNEL_NAME);
+    }
+} catch (e) {}
+
+function buildPerformanceSyncSnapshot() {
+    return withUnpaginatedDom(() => {
+        const standards = [];
+        const pages = Array.from(document.querySelectorAll('#pagesWrap > .page:not(.auto-cont-page)'));
+        let stdCounter = 0;
+        pages.forEach((page) => {
+            const witnessPage = page.querySelector('.witness-page');
+            const table = witnessPage ? witnessPage.querySelector('table.witness-table') : null;
+            if (!witnessPage || !table) return;
+            stdCounter++;
+            if (!page.dataset.tocKey) {
+                page.dataset.tocKey = 'std-' + stdCounter;
+            }
+            const stdKey = page.dataset.tocKey;
+            const titleEl = witnessPage.querySelector(':scope > .witness-title');
+            let title = '';
+            if (titleEl) {
+                const clone = titleEl.cloneNode(true);
+                clone.querySelectorAll('.witness-cont-badge, .edit-only').forEach(n => n.remove());
+                title = clone.textContent.replace(/\s+/g, ' ').trim();
+            }
+            const weightEl = witnessPage.querySelector(':scope > .witness-weight');
+            const weight = weightEl ? weightEl.textContent.replace(/\s+/g, ' ').trim() : '';
+
+            const items = [];
+            const rows = Array.from(table.querySelectorAll('tbody > tr:not(.witness-subrow):not(.empty-std-notice-row)'));
+            rows.forEach((tr, rIdx) => {
+                const nameEl = tr.querySelector('td.col-witness .cell-content') || tr.querySelector('td.col-witness');
+                const typeEl = tr.querySelector('td.col-witness-type .cell-content') || tr.querySelector('td.col-witness-type');
+                const evCell = tr.querySelector('td.col-evidence');
+                const name = nameEl ? nameEl.textContent.replace(/\s+/g, ' ').trim() : '';
+                if (!name) return;
+
+                const d = getWitnessData(evCell);
+                const hasImages = Boolean(d.images && d.images.length > 0);
+                const hasLinks = Boolean(d.links && d.links.length > 0);
+                const hasReportRef = Boolean(d.reportRef && d.reportRef.title);
+                const hasDirectImg = Boolean(evCell && evCell.querySelector('.witness-thumb img, .witness-qr-item, .witness-report-ref'));
+                const hasWitness = hasImages || hasLinks || hasReportRef || hasDirectImg;
+
+                let witnessType = typeEl ? typeEl.textContent.replace(/\s+/g, ' ').trim() : '';
+                if (!witnessType && hasWitness) {
+                    const parts = [];
+                    if (hasReportRef) parts.push('تقرير');
+                    if (hasImages) parts.push('صور');
+                    if (hasLinks) parts.push('باركود');
+                    witnessType = parts.join(' / ') || 'شاهد موثق';
+                }
+
+                items.push({
+                    rowKey: `${stdKey}-r${rIdx + 1}`,
+                    name,
+                    witnessType: witnessType || 'تقرير / صور',
+                    hasWitness
+                });
+            });
+
+            standards.push({
+                stdKey,
+                order: stdCounter,
+                title: title || `معيار ${toArabicDigits(stdCounter)}`,
+                weight,
+                items
+            });
+        });
+
+        return {
+            version: 1,
+            source: 'performance_witnesses',
+            updatedAt: new Date().toISOString(),
+            standards
+        };
+    });
+}
+
+function publishPerformanceSyncSnapshot() {
+    try {
+        const snapshot = buildPerformanceSyncSnapshot();
+        localStorage.setItem(PERF_SYNC_STORAGE_KEY, JSON.stringify(snapshot));
+        if (perfSyncBroadcastChannel) {
+            perfSyncBroadcastChannel.postMessage({ type: 'perfWitnessSyncUpdated', snapshot });
+        }
+        return snapshot;
+    } catch (e) {
+        return null;
+    }
+}
+window.publishPerformanceSyncSnapshot = publishPerformanceSyncSnapshot;
+
+function saveDataSilent() {
+    try {
+        localStorage.setItem('perf_form_v5', JSON.stringify(getState()));
+        hasUserEdited = false;
+    } catch (e) {}
+    publishPerformanceSyncSnapshot();
+}
+
 function saveData() {
     try {
         localStorage.setItem('perf_form_v5', JSON.stringify(getState()));
         hasUserEdited = false;
-        setStatus('✅ تم الحفظ - ' + new Date().toLocaleTimeString('ar-SA'));
+        publishPerformanceSyncSnapshot();
+        setStatus('✅ تم الحفظ ومزامنة ملف الأداء - ' + new Date().toLocaleTimeString('ar-SA'));
     } catch(e) {
         setStatus('❌ فشل الحفظ: ' + e.message);
     }
@@ -5430,8 +5674,9 @@ function loadData() {
         } else {
             syncAcademicChromeAndToc();
         }
+        publishPerformanceSyncSnapshot();
         hasUserEdited = false;
-        setStatus('✅ تم استرجاع البيانات');
+        setStatus('✅ تم استرجاع البيانات ومزامنتها');
     } catch(e) {
         setStatus('❌ خطأ: ' + e.message);
     }
@@ -5440,6 +5685,7 @@ function loadData() {
 function resetAll() {
     showAppConfirm('إعادة تعيين السجل', 'هل أنت متأكد من حذف كل التعديلات والعودة للنموذج الأصلي الثابت؟', () => {
         localStorage.removeItem('perf_form_v5');
+        localStorage.removeItem(PERF_SYNC_STORAGE_KEY);
         localStorage.removeItem(CANVA_ACTIVE_STORAGE_KEY);
         location.reload();
     });
@@ -6732,8 +6978,18 @@ setInterval(() => {
     try {
         localStorage.setItem('perf_form_v5', JSON.stringify(getState()));
         hasUserEdited = false;
+        publishPerformanceSyncSnapshot();
     } catch(e) {}
 }, 30000);
+
+let syncDebounceTimer = null;
+function scheduleWitnessSyncPublish() {
+    if (syncDebounceTimer) clearTimeout(syncDebounceTimer);
+    syncDebounceTimer = setTimeout(() => {
+        syncAcademicChromeAndToc();
+        publishPerformanceSyncSnapshot();
+    }, 280);
+}
 
 window.addEventListener('load', () => {
     syncHideEmptyWitnessesUI();
@@ -6745,12 +7001,30 @@ window.addEventListener('load', () => {
 
     const pagesWrapEl = document.getElementById('pagesWrap');
     if (pagesWrapEl) {
-        pagesWrapEl.addEventListener('input', markUserEdited);
-        pagesWrapEl.addEventListener('change', markUserEdited);
+        pagesWrapEl.addEventListener('input', (ev) => {
+            markUserEdited();
+            if (ev.target && ev.target.closest && ev.target.closest('.witness-page')) {
+                scheduleWitnessSyncPublish();
+            }
+        });
+        pagesWrapEl.addEventListener('change', (ev) => {
+            markUserEdited();
+            if (ev.target && ev.target.closest && ev.target.closest('.witness-page')) {
+                scheduleWitnessSyncPublish();
+            }
+        });
+        pagesWrapEl.addEventListener('focusout', (ev) => {
+            if (ev.target && ev.target.closest && ev.target.closest('.witness-page')) {
+                if (syncDebounceTimer) clearTimeout(syncDebounceTimer);
+                syncAcademicChromeAndToc();
+                publishPerformanceSyncSnapshot();
+            }
+        });
     }
 
     initWitnessCells();
     syncAcademicChromeAndToc();
+    publishPerformanceSyncSnapshot();
     try {
         const activeSaved = JSON.parse(localStorage.getItem(CANVA_ACTIVE_STORAGE_KEY) || 'null');
         if (activeSaved) applyCanvaTemplateToContent(activeSaved, false);

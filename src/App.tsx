@@ -293,6 +293,17 @@ export default function App() {
         setActiveToolPath(
           nextView === 'cards' ? '/activities_portfolio?view=cards' : '/activities_portfolio?view=plan'
         );
+      } else if (ev?.data?.type === 'eduSwitchTool' && typeof ev.data.tool === 'string') {
+        const target = EDU_TOOLS.find((t) => t.id === ev.data.tool);
+        if (target) {
+          setAllServicesOpen(false);
+          setActiveTool(target);
+          setToolStatus('جاهز للتعديل');
+          setToolModel('primary');
+          setIsPreviewActive(false);
+          setHideEmptyWitnessesOnPrint(true);
+          setActiveToolPath(target.path);
+        }
       } else if (ev?.data?.type === 'eduToolState') {
         if (typeof ev.data.status === 'string' && ev.data.status.trim()) {
           setToolStatus(ev.data.status.trim());
