@@ -33,6 +33,7 @@ export default defineConfig(() => {
             ['activities_portfolio', 'edu_templates/activities_portfolio.html'],
             ['school_activities_cards', 'edu_templates/activities_portfolio.html'],
             ['presentation_studio', 'edu_templates/presentation_studio.html'],
+            ['excel_pro', 'edu_templates/excel_pro.html'],
           ];
           for (const [routeSlug, relSource] of templateRoutes) {
             const srcFile = path.resolve(distDir, relSource);

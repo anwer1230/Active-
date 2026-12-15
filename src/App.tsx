@@ -38,7 +38,8 @@ type EduToolId =
   | 'exam_editor'
   | 'activities_portfolio'
   | 'presentation_studio'
-  | 'slideforge_advanced';
+  | 'slideforge_advanced'
+  | 'excel_pro';
 
 interface EduToolConfig {
   id: EduToolId;
@@ -71,6 +72,7 @@ const PRESENTATION_STUDIO_TOOL: EduToolConfig = {
     { label: 'محول HTML والأكواد', path: '/presentation_studio?tab=docs' },
     { label: 'محول HTML إلى فيديو MP4', path: '/presentation_studio?tab=video' },
     { label: 'وضيفة العروض المتقدمه', path: '/slideforge/' },
+    { label: 'إكسل برو الذكي (.xlsx)', path: '/excel_pro' },
   ],
 };
 
@@ -85,6 +87,19 @@ const ADVANCED_SLIDEFORGE_TOOL: EduToolConfig = {
   supportsPrintActions: false,
   icon: Presentation,
   iconImage: '/assets/aistudio/1796212476805_6a5cf750.jpg',
+};
+
+const EXCEL_PRO_TOOL: EduToolConfig = {
+  id: 'excel_pro',
+  title: 'إكسل برو الذكي — محرر ومنشئ Excel',
+  shortTitle: 'إكسل برو الذكي',
+  description: 'فتح وتصفح ملفات Excel، الإنشاء والحفظ الفعلي بصيغة .xlsx، واستخراج الجداول والرسوم من الصور والنصوص',
+  path: '/excel_pro',
+  accentHex: '#059669',
+  headerGradient: 'linear-gradient(135deg, #065f46, #047857)',
+  supportsPrintActions: false,
+  icon: FileSpreadsheet,
+  iconImage: '/src/assets/images/excel_pro_icon_1797337506324.jpg',
 };
 
 const EDU_TOOLS: EduToolConfig[] = [
@@ -831,6 +846,20 @@ export default function App() {
                 />
                 <span>وضيفة العروض المتقدمه</span>
               </button>
+              <button
+                type="button"
+                id="btnOpenExcelProStudio"
+                onClick={() => openTool(EXCEL_PRO_TOOL, '/excel_pro')}
+                title="فتح وتصفح ملفات Excel وإنشاء ملفات .xlsx واستخراج الجداول والرسوم من الصور والنصوص"
+                className="bg-white border border-emerald-400 hover:border-emerald-700 text-[#065f46] rounded-xl px-4 py-2.5 text-xs font-extrabold flex items-center justify-center gap-2.5 transition-colors cursor-pointer sm:col-span-2 lg:col-span-3"
+              >
+                <img
+                  src="/src/assets/images/excel_pro_icon_1797337506324.jpg"
+                  alt="إكسل برو الذكي"
+                  className="w-8 h-8 rounded-lg object-cover shrink-0 shadow-xs"
+                />
+                <span>إكسل برو الذكي — تصفح وإنشاء ملفات Excel (.xlsx) من الصور والنصوص</span>
+              </button>
             </div>
           </div>
         </section>
@@ -1057,6 +1086,7 @@ export default function App() {
                       { label: 'محول HTML والأكواد', path: '/presentation_studio?tab=docs' },
                       { label: 'HTML إلى فيديو', path: '/presentation_studio?tab=video' },
                       { label: 'وضيفة العروض المتقدمه', path: '/slideforge/' },
+                      { label: 'إكسل برو الذكي', path: '/excel_pro' },
                     ].map((tabItem) => (
                       <button
                         key={tabItem.path}
@@ -1071,6 +1101,13 @@ export default function App() {
                         {tabItem.path === '/slideforge/' && (
                           <img
                             src="/assets/aistudio/1796212476805_6a5cf750.jpg"
+                            alt=""
+                            className="w-4 h-4 rounded object-cover shrink-0"
+                          />
+                        )}
+                        {tabItem.path === '/excel_pro' && (
+                          <img
+                            src="/src/assets/images/excel_pro_icon_1797337506324.jpg"
                             alt=""
                             className="w-4 h-4 rounded object-cover shrink-0"
                           />
@@ -1138,6 +1175,7 @@ export default function App() {
                   { label: 'محول HTML والأكواد', path: '/presentation_studio?tab=docs' },
                   { label: 'HTML إلى فيديو', path: '/presentation_studio?tab=video' },
                   { label: 'وضيفة العروض المتقدمه', path: '/slideforge/' },
+                  { label: 'إكسل برو الذكي', path: '/excel_pro' },
                 ].map((tabItem) => (
                   <button
                     key={tabItem.path}
@@ -1152,6 +1190,13 @@ export default function App() {
                     {tabItem.path === '/slideforge/' && (
                       <img
                         src="/assets/aistudio/1796212476805_6a5cf750.jpg"
+                        alt=""
+                        className="w-4 h-4 rounded object-cover shrink-0"
+                      />
+                    )}
+                    {tabItem.path === '/excel_pro' && (
+                      <img
+                        src="/src/assets/images/excel_pro_icon_1797337506324.jpg"
                         alt=""
                         className="w-4 h-4 rounded object-cover shrink-0"
                       />
@@ -1393,7 +1438,9 @@ export default function App() {
             <iframe
               ref={iframeRef}
               key={
-                activeTool.id === 'presentation_studio' || activeTool.id === 'slideforge_advanced'
+                activeTool.id === 'presentation_studio' ||
+                activeTool.id === 'slideforge_advanced' ||
+                activeTool.id === 'excel_pro'
                   ? activeToolPath
                   : activeTool.id
               }

@@ -1,0 +1,2413 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إكسل برو الذكي — محرر ومنشئ ملفات Excel</title>
+  <style>
+    :root {
+      --bg-canvas: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --accent: #059669;
+      --accent-dark: #065f46;
+      --accent-soft: #ecfdf5;
+      --indigo: #4f46e5;
+      --amber: #d97706;
+      --danger: #dc2626;
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Tajawal', 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      font-size: 14px;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100%;
+    }
+
+    /* ===== Top Command Header ===== */
+    .top-header {
+      background: linear-gradient(135deg, #065f46, #047857);
+      color: #ffffff;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      flex-shrink: 0;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .file-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .file-title-input {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      width: 210px;
+      outline: none;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .file-title-input:focus {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: #ffffff;
+    }
+
+    .ext-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: #d1fae5;
+    }
+
+    .brand-subtitle {
+      font-size: 11px;
+      color: #d1fae5;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, transform 0.1s, opacity 0.15s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.24); }
+
+    .btn-vision {
+      background: #4f46e5;
+      color: #ffffff;
+      border-color: #6366f1;
+    }
+    .btn-vision:hover { background: #4338ca; }
+
+    .btn-text-ai {
+      background: #d97706;
+      color: #ffffff;
+      border-color: #f59e0b;
+    }
+    .btn-text-ai:hover { background: #b45309; }
+
+    .btn-export {
+      background: #ffffff;
+      color: #065f46;
+      font-weight: 800;
+    }
+    .btn-export:hover { background: #ecfdf5; }
+
+    /* ===== Secondary Toolbar ===== */
+    .toolbar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 6px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      padding-left: 8px;
+      border-left: 1px solid var(--border);
+    }
+    .toolbar-group:last-child { border-left: none; padding-left: 0; }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.12s, color 0.12s;
+    }
+    .tool-btn:hover { background: var(--bg-subtle); color: var(--text-main); }
+    .tool-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border-color: #a7f3d0;
+    }
+    .tool-btn.danger:hover { background: #fef2f2; color: var(--danger); }
+    .tool-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .tool-btn svg { width: 14px; height: 14px; }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 3px 8px;
+    }
+    .search-box input {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 12px;
+      width: 140px;
+      color: var(--text-main);
+    }
+    .search-nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 2px 4px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .search-nav-btn:hover { color: var(--accent-dark); }
+
+    /* ===== Formula Bar ===== */
+    .formula-bar {
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .cell-address-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 4px 8px;
+      min-width: 66px;
+      text-align: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-main);
+    }
+
+    .fx-label {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      color: var(--accent-dark);
+      padding: 0 4px;
+      user-select: none;
+    }
+
+    .formula-input {
+      flex: 1;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+      color: var(--text-main);
+    }
+    .formula-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.14);
+    }
+
+    /* ===== Main Workspace Split (Grid + Optional Chart Drawer) ===== */
+    .workspace-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      overflow: hidden;
+      background: var(--bg-surface);
+    }
+
+    .grid-viewport {
+      flex: 1;
+      min-width: 0;
+      overflow: auto;
+      position: relative;
+      background: #ffffff;
+    }
+
+    table.excel-table {
+      border-collapse: collapse;
+      table-layout: fixed;
+      width: max-content;
+      min-width: 100%;
+    }
+
+    table.excel-table th,
+    table.excel-table td {
+      border: 1px solid var(--border);
+      height: 32px;
+      padding: 0;
+      position: relative;
+      font-size: 13.5px;
+    }
+
+    table.excel-table thead th {
+      background: #f8fafc;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 2px solid var(--border-strong);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      user-select: none;
+    }
+
+    table.excel-table thead th.corner-header {
+      width: 52px;
+      min-width: 52px;
+      max-width: 52px;
+      right: 0;
+      z-index: 30;
+      background: #f1f5f9;
+    }
+
+    table.excel-table tbody th.row-header {
+      background: #f8fafc;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      width: 52px;
+      min-width: 52px;
+      max-width: 52px;
+      position: sticky;
+      right: 0;
+      z-index: 10;
+      border-left: 2px solid var(--border-strong);
+      user-select: none;
+      cursor: pointer;
+    }
+
+    .col-resizer {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      cursor: col-resize;
+      z-index: 25;
+    }
+    .col-resizer:hover {
+      background: rgba(5, 150, 105, 0.35);
+    }
+
+    .cell-input {
+      width: 100%;
+      height: 100%;
+      border: none;
+      outline: none;
+      padding: 4px 8px;
+      background: transparent;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-variant-numeric: tabular-nums;
+      text-overflow: ellipsis;
+    }
+
+    .cell-selected {
+      outline: 2px solid var(--accent) !important;
+      outline-offset: -2px;
+      background: #ecfdf5 !important;
+      z-index: 5;
+    }
+
+    .cell-search-hit {
+      background: #fef3c7 !important;
+    }
+
+    .cell-header-active {
+      background: #d1fae5 !important;
+      color: #065f46 !important;
+    }
+
+    .row-is-header td {
+      background: #f0fdf4;
+    }
+    .row-is-header .cell-input {
+      font-weight: 800;
+      color: #064e3b;
+    }
+
+    .cell-formula-badge {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #0284c7;
+      pointer-events: none;
+    }
+
+    /* ===== Chart Side Panel ===== */
+    .chart-drawer {
+      width: 380px;
+      max-width: 44vw;
+      border-right: 1px solid var(--border-strong);
+      background: var(--bg-canvas);
+      display: none;
+      flex-direction: column;
+      flex-shrink: 0;
+      overflow-y: auto;
+      padding: 14px;
+      gap: 12px;
+    }
+    .chart-drawer.open {
+      display: flex;
+    }
+
+    .chart-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    /* ===== Pagination Banner for Large Sheets ===== */
+    .pager-bar {
+      background: #fffbeb;
+      border-top: 1px solid #fde68a;
+      padding: 5px 14px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #92400e;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .pager-bar.visible { display: flex; }
+
+    /* ===== Bottom Sheet Tabs & Stats Footer ===== */
+    .bottom-footer {
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border-strong);
+      padding: 6px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .tabs-strip {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      max-width: 65%;
+    }
+
+    .sheet-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px 8px 0 0;
+      border: 1px solid transparent;
+      background: #e2e8f0;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sheet-tab.active {
+      background: #ffffff;
+      color: var(--accent-dark);
+      border-color: var(--border-strong);
+    }
+
+    .stats-strip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    /* ===== Modals ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-panel {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 640px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+      display: flex;
+      flex-direction: column;
+      max-height: 92vh;
+    }
+
+    .modal-header {
+      padding: 14px 18px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .modal-header h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .modal-close {
+      background: rgba(255, 255, 255, 0.16);
+      border: none;
+      color: #ffffff;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+    .modal-close:hover { background: rgba(255, 255, 255, 0.28); }
+
+    .modal-body {
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-footer {
+      padding: 12px 18px;
+      background: var(--bg-canvas);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .dropzone {
+      border: 2px dashed #a5b4fc;
+      background: #eef2ff;
+      border-radius: 12px;
+      padding: 22px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .dropzone.dragover {
+      border-color: #4f46e5;
+      background: #e0e7ff;
+    }
+
+    .field-input, .field-textarea {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--text-main);
+      outline: none;
+    }
+    .field-input:focus, .field-textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.14);
+    }
+
+    .option-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .processing-banner {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #eef2ff;
+      color: #3730a3;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .processing-banner.active { display: flex; }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid #c7d2fe;
+      border-top-color: #4f46e5;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .toast {
+      position: fixed;
+      bottom: 54px;
+      left: 16px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 80;
+      max-width: 420px;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .toast.error { background: #991b1b; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="brand-group">
+        <img
+          src="/src/assets/images/excel_pro_icon_1797337506324.jpg"
+          alt="إكسل برو الذكي"
+          class="brand-icon"
+          onerror="this.style.display='none'"
+        />
+        <div>
+          <div class="file-title-wrap">
+            <input
+              type="text"
+              id="workbookNameInput"
+              value="ملف_بيانات_جديد"
+              class="file-title-input"
+              aria-label="اسم ملف الإكسل"
+              onchange="updateWorkbookName(this.value)"
+            />
+            <span class="ext-badge">.xlsx</span>
+          </div>
+          <div class="brand-subtitle">فتح وتحرير وإنشاء ملفات Excel حقيقية واستخراج الجداول والرسوم من الصور والنصوص</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-glass" onclick="confirmNewWorkbook()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+          <span>ملف جديد</span>
+        </button>
+
+        <label class="btn btn-glass" style="cursor:pointer;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          <span>فتح ملف إكسل</span>
+          <input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv" style="display:none;" onchange="handleExcelImport(event)" />
+        </label>
+
+        <button type="button" class="btn btn-vision" onclick="openModal('imageModal')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span>استخراج من صورة</span>
+        </button>
+
+        <button type="button" class="btn btn-text-ai" onclick="openModal('textModal')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>لصق نص وتحويله</span>
+        </button>
+
+        <button type="button" class="btn btn-glass" onclick="exportCsvFile()" title="تصدير الورقة الحالية بصيغة CSV">
+          <span>CSV</span>
+        </button>
+
+        <button type="button" id="exportExcelBtn" class="btn btn-export" onclick="exportRealExcel()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>حفظ كـ Excel (.xlsx)</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Secondary Toolbar -->
+    <div class="toolbar">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+        <div class="toolbar-group">
+          <button type="button" id="undoBtn" class="tool-btn" onclick="undoLastAction()" disabled title="تراجع (Ctrl+Z)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+            <span>تراجع</span>
+          </button>
+        </div>
+
+        <div class="toolbar-group">
+          <button type="button" class="tool-btn" onclick="addRow()">+ صف</button>
+          <button type="button" class="tool-btn" onclick="addColumn()">+ عمود</button>
+          <button type="button" class="tool-btn danger" onclick="deleteSelectedRow()">حذف صف</button>
+          <button type="button" class="tool-btn danger" onclick="deleteSelectedCol()">حذف عمود</button>
+        </div>
+
+        <div class="toolbar-group">
+          <button type="button" id="headerToggleBtn" class="tool-btn active" onclick="toggleFirstRowHeader()">
+            <span>ترويسة الصف الأول</span>
+          </button>
+          <button type="button" class="tool-btn" onclick="insertColumnSumFormula()" title="إدراج دالة مجموع تلقائي SUM للعمود">
+            <span>Σ مجموع تلقائي</span>
+          </button>
+          <button type="button" class="tool-btn" onclick="autoFitColumns()" title="ضبط عرض الأعمدة تلقائياً">
+            <span>احتواء الأعمدة</span>
+          </button>
+          <button type="button" id="chartToggleBtn" class="tool-btn" onclick="toggleChartDrawer()" title="توليد / معاينة رسم بياني لبيانات الورقة">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span>رسم بياني</span>
+          </button>
+          <button type="button" class="tool-btn danger" onclick="confirmClearSheet()">مسح الورقة</button>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <svg style="width:14px;height:14px;color:#64748b;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="sheetSearchInput" placeholder="بحث داخل الورقة..." oninput="runSheetSearch(this.value)" onkeydown="if(event.key==='Enter') jumpNextSearchMatch()" />
+        <span id="searchMatchCount" style="font-size:11px;color:#64748b;font-variant-numeric:tabular-nums;"></span>
+        <button type="button" class="search-nav-btn" onclick="jumpNextSearchMatch()" title="النتيجة التالية">▼</button>
+      </div>
+    </div>
+
+    <!-- Formula Bar -->
+    <div class="formula-bar">
+      <div id="selectedCellAddress" class="cell-address-box">A1</div>
+      <div class="fx-label">fx</div>
+      <input
+        type="text"
+        id="formulaBarInput"
+        class="formula-input"
+        placeholder="محتوى الخلية المحددة (يمكنك كتابة قيمة أو صيغة مثل =SUM(B2:B5))..."
+        oninput="handleFormulaBarInput(this.value)"
+        onkeydown="if(event.key==='Enter'){ event.preventDefault(); moveSelectionBy(1,0); }"
+      />
+    </div>
+
+    <!-- Large File Pagination Bar -->
+    <div id="pagerBar" class="pager-bar">
+      <span id="pagerInfo">عرض الصفوف 1 – 150</span>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button type="button" class="tool-btn" onclick="changeRowPage(-1)">الصفحة السابقة</button>
+        <button type="button" class="tool-btn" onclick="changeRowPage(1)">الصفحة التالية</button>
+        <button type="button" class="tool-btn" onclick="toggleShowAllRows()" id="showAllRowsBtn">عرض الكل</button>
+      </div>
+    </div>
+
+    <!-- Main Workspace (Grid + Chart Drawer) -->
+    <div class="workspace-body">
+      <main class="grid-viewport" id="gridViewport">
+        <table class="excel-table" id="excelTable">
+          <thead id="tableHead"></thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </main>
+
+      <aside class="chart-drawer" id="chartDrawer">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <strong style="font-size:14px;color:#065f46;">معاينة الرسم البياني</strong>
+          <button type="button" class="tool-btn" onclick="toggleChartDrawer()">إغلاق</button>
+        </div>
+
+        <div class="chart-card" style="display:flex;flex-direction:column;gap:8px;">
+          <label style="font-size:12px;font-weight:700;color:#475569;">نوع الرسم البياني (يُضمّن تلقائياً في ملف Excel عند التصدير)</label>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="tool-btn active" id="chartTypeBar" onclick="setActiveChartType('bar')">أعمدة</button>
+            <button type="button" class="tool-btn" id="chartTypeLine" onclick="setActiveChartType('line')">خطي</button>
+            <button type="button" class="tool-btn" id="chartTypePie" onclick="setActiveChartType('pie')">دائري</button>
+            <button type="button" class="tool-btn" style="margin-right:auto;color:#059669;" onclick="buildChartFromCurrentSheet()">تحديث من الجدول</button>
+          </div>
+          <div id="chartPreviewBox" style="min-height:220px;display:flex;align-items:center;justify-content:center;"></div>
+          <button type="button" class="tool-btn danger" onclick="clearSheetChart()">إزالة الرسم البياني من هذه الورقة</button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Bottom Sheet Tabs & Stats -->
+    <footer class="bottom-footer">
+      <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:0;">
+        <div class="tabs-strip" id="sheetTabsContainer"></div>
+        <button type="button" class="tool-btn" style="background:#fff;border-color:#cbd5e1;color:#065f46;" onclick="addNewSheet()">+ ورقة جديدة</button>
+        <button type="button" class="tool-btn" style="background:#fff;border-color:#cbd5e1;" onclick="openRenameSheetModal()">إعادة تسمية</button>
+        <button type="button" class="tool-btn danger" style="background:#fff;border-color:#cbd5e1;" onclick="deleteCurrentSheet()">حذف الورقة</button>
+      </div>
+
+      <div class="stats-strip" id="sheetStats">
+        الصفوف: 25 · الأعمدة: 10
+      </div>
+    </footer>
+  </div>
+
+  <!-- ================= Modal 1: Extract Image -> Excel ================= -->
+  <div id="imageModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('imageModal')">
+    <div class="modal-panel">
+      <div class="modal-header" style="background:linear-gradient(135deg,#4f46e5,#4338ca);">
+        <h3>استخراج محتوى الصورة وتطبيقه في ملف Excel</h3>
+        <button type="button" class="modal-close" onclick="closeModal('imageModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0;font-size:13px;color:#475569;line-height:1.6;">
+          ارفع أو اسحب أو الصق (Ctrl+V) أي صورة تحتوي على <strong>جدول، فاتورة، كشف، نص، أو رسم بياني</strong>. سيستخرج الخادم البيانات بدقة وينسخها إلى صفوف وأعمدة حقيقية مع توليد الرسم البياني إن وجد.
+        </p>
+
+        <div id="imageDropZone" class="dropzone" onclick="document.getElementById('imageUploadInput').click()">
+          <input type="file" id="imageUploadInput" accept="image/*" style="display:none;" onchange="handleImageFile(event.target.files[0])" />
+          <div id="imagePlaceholder">
+            <div style="font-weight:800;color:#312e81;margin-bottom:4px;">انقر لاختيار صورة أو اسحبها وأفلتها هنا</div>
+            <div style="font-size:12px;color:#64748b;">يدعم PNG, JPG, WEBP كما يمكنك لصق لقطة شاشة مباشرة بـ Ctrl+V</div>
+          </div>
+          <div id="imagePreviewBox" style="display:none;flex-direction:column;align-items:center;gap:8px;">
+            <img id="imagePreviewImg" src="" alt="معاينة الصورة" style="max-height:200px;border-radius:8px;border:1px solid #cbd5e1;object-fit:contain;" />
+            <span id="imageFileLabel" style="font-size:12px;font-weight:700;color:#4338ca;"></span>
+          </div>
+        </div>
+
+        <input type="text" id="imageHintInput" class="field-input" placeholder="ملاحظة اختيارية لتوجيه الاستخراج (مثال: استخرج جدول الدرجات فقط)..." />
+
+        <div class="option-row">
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="radio" name="imageTargetMode" value="new_sheet" checked />
+            <span>إنشاء في ورقة جديدة</span>
+          </label>
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="radio" name="imageTargetMode" value="current_sheet" />
+            <span>استبدال الورقة الحالية</span>
+          </label>
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" id="includeSourceImgChk" />
+            <span>إرفاق الصورة الأصلية داخل ملف Excel</span>
+          </label>
+        </div>
+
+        <div id="imageStatusBanner" class="processing-banner">
+          <div class="spinner"></div>
+          <span>جاري تحليل الصورة واستخراج الجداول والنصوص والرسوم بدقة...</span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="tool-btn" onclick="closeModal('imageModal')">إلغاء</button>
+        <button type="button" id="applyImageBtn" class="btn btn-vision" disabled onclick="submitImageToExcel()">
+          <span>تطبيق محتوى الصورة في الملف</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= Modal 2: Text -> Excel ================= -->
+  <div id="textModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('textModal')">
+    <div class="modal-panel">
+      <div class="modal-header" style="background:linear-gradient(135deg,#d97706,#b45309);">
+        <h3>تحويل نص كتابي إلى ملف إكسل</h3>
+        <button type="button" class="modal-close" onclick="closeModal('textModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0;font-size:13px;color:#475569;line-height:1.6;">
+          ألصق أي نص كتابي (فقرة وصفية، بيانات عملاء، قائمة مهام، رسائل منسوخة، أو جدول غير منسّق) وحوّله فوراً إلى جدول إكسل منظم.
+        </p>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <label style="font-size:12px;font-weight:800;color:#334155;">النص المراد تحويله:</label>
+          <button type="button" class="tool-btn" style="color:#b45309;" onclick="fillSampleText()">إدراج نص تجريبي للاختبار</button>
+        </div>
+        <textarea
+          id="rawTextInput"
+          rows="7"
+          class="field-textarea"
+          placeholder="مثال:&#10;المنتج: لابتوب برو 15 | الكمية: 12 | السعر: 4500&#10;أو أي فقرة نصية أو بيانات منسوخة..."
+        ></textarea>
+
+        <div class="option-row">
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="radio" name="textTargetMode" value="new_sheet" checked />
+            <span>إنشاء في ورقة جديدة</span>
+          </label>
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="radio" name="textTargetMode" value="current_sheet" />
+            <span>تطبيق في الورقة الحالية</span>
+          </label>
+        </div>
+
+        <div id="textStatusBanner" class="processing-banner" style="background:#fffbeb;color:#92400e;">
+          <div class="spinner" style="border-color:#fde68a;border-top-color:#d97706;"></div>
+          <span>جاري تحليل النص وهيكلة الأعمدة والصفوف...</span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="tool-btn" onclick="closeModal('textModal')">إلغاء</button>
+        <button type="button" class="btn btn-glass" style="background:#f1f5f9;color:#0f172a;border-color:#cbd5e1;" onclick="applyLocalTextParse()">
+          <span>تنسيق سريع محلي (فواصل / أسطر)</span>
+        </button>
+        <button type="button" id="applyTextAiBtn" class="btn btn-text-ai" onclick="submitTextToExcelAi()">
+          <span>تحليل ذكي وإنشاء في إكسل (AI)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= Modal 3: Rename Sheet / Confirm Dialog ================= -->
+  <div id="dialogModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('dialogModal')">
+    <div class="modal-panel" style="max-width:420px;">
+      <div class="modal-header" style="background:#065f46;">
+        <h3 id="dialogTitle">تأكيد</h3>
+        <button type="button" class="modal-close" onclick="closeModal('dialogModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="dialogMessage" style="margin:0;font-size:13.5px;color:#334155;"></p>
+        <input type="text" id="dialogInput" class="field-input" style="display:none;" maxlength="31" />
+        <p id="dialogError" style="margin:0;font-size:12px;color:#dc2626;display:none;"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="tool-btn" onclick="closeModal('dialogModal')">إلغاء</button>
+        <button type="button" id="dialogConfirmBtn" class="btn btn-export" style="background:#059669;color:#fff;">موافق</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const DRAFT_STORAGE_KEY = 'excel_pro_workspace_v1';
+    const PAGE_ROW_LIMIT = 150;
+
+    function createEmptyGrid(rows, cols) {
+      return Array.from({ length: rows }, () => Array(cols).fill(''));
+    }
+
+    let workbookState = {
+      fileName: 'ملف_بيانات_جديد',
+      sheets: [
+        {
+          name: 'ورقة1',
+          data: createEmptyGrid(25, 10),
+          hasHeader: true,
+          colWidths: [],
+          merges: [],
+          chart: null,
+          sourceImageBase64: null,
+          sourceImageMimeType: null,
+          includeSourceImage: false,
+        },
+      ],
+      activeSheetIndex: 0,
+    };
+
+    let undoStack = [];
+    let selectedCell = { row: 0, col: 0 };
+    let currentRowPage = 0;
+    let showAllRows = false;
+    let searchMatches = [];
+    let searchCursor = -1;
+    let uploadedImageBase64 = null;
+    let uploadedImageMimeType = 'image/png';
+    let dialogConfirmHandler = null;
+
+    // ===== Persistence Draft =====
+    function saveDraftToStorage() {
+      try {
+        const slimSheets = workbookState.sheets.map((s) => ({
+          ...s,
+          sourceImageBase64: null, // skip heavy base64 in localStorage
+        }));
+        localStorage.setItem(
+          DRAFT_STORAGE_KEY,
+          JSON.stringify({
+            fileName: workbookState.fileName,
+            activeSheetIndex: workbookState.activeSheetIndex,
+            sheets: slimSheets,
+          })
+        );
+      } catch {}
+    }
+
+    function loadDraftFromStorage() {
+      try {
+        const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.sheets) && parsed.sheets.length > 0) {
+          workbookState = {
+            fileName: parsed.fileName || 'ملف_بيانات_جديد',
+            activeSheetIndex: Math.min(parsed.activeSheetIndex || 0, parsed.sheets.length - 1),
+            sheets: parsed.sheets.map((s) => ({
+              name: String(s.name || 'ورقة1'),
+              data: Array.isArray(s.data) && s.data.length ? s.data : createEmptyGrid(25, 10),
+              hasHeader: s.hasHeader !== false,
+              colWidths: Array.isArray(s.colWidths) ? s.colWidths : [],
+              merges: Array.isArray(s.merges) ? s.merges : [],
+              chart: s.chart || null,
+              sourceImageBase64: null,
+              sourceImageMimeType: null,
+              includeSourceImage: false,
+            })),
+          };
+          document.getElementById('workbookNameInput').value = workbookState.fileName;
+        }
+      } catch {}
+    }
+
+    function pushUndoSnapshot() {
+      undoStack.push(JSON.stringify(workbookState));
+      if (undoStack.length > 30) undoStack.shift();
+      document.getElementById('undoBtn').disabled = undoStack.length === 0;
+    }
+
+    function undoLastAction() {
+      if (undoStack.length === 0) return;
+      try {
+        workbookState = JSON.parse(undoStack.pop());
+        document.getElementById('workbookNameInput').value = workbookState.fileName;
+        document.getElementById('undoBtn').disabled = undoStack.length === 0;
+        renderAll();
+        saveDraftToStorage();
+        showToast('تم التراجع عن آخر تعديل');
+      } catch {}
+    }
+
+    // ===== Helpers =====
+    function getColumnLabel(index) {
+      let label = '';
+      let t = index;
+      while (t >= 0) {
+        label = String.fromCharCode((t % 26) + 65) + label;
+        t = Math.floor(t / 26) - 1;
+      }
+      return label;
+    }
+
+    function colLabelToIndex(label) {
+      let idx = 0;
+      const upper = label.toUpperCase();
+      for (let i = 0; i < upper.length; i++) {
+        idx = idx * 26 + (upper.charCodeAt(i) - 64);
+      }
+      return idx - 1;
+    }
+
+    function parseCellRef(ref) {
+      const m = /^([A-Z]+)(\d+)$/i.exec(ref.trim());
+      if (!m) return null;
+      return { col: colLabelToIndex(m[1]), row: parseInt(m[2], 10) - 1 };
+    }
+
+    function evaluateFormula(rawValue, grid, visited = new Set()) {
+      const str = String(rawValue ?? '').trim();
+      if (!str.startsWith('=') || str.length < 2) return str;
+      const expr = str.slice(1).trim();
+
+      const resolveRangeValues = (rangeStr) => {
+        const parts = rangeStr.split(':');
+        if (parts.length !== 2) return [];
+        const start = parseCellRef(parts[0]);
+        const end = parseCellRef(parts[1]);
+        if (!start || !end) return [];
+        const r1 = Math.min(start.row, end.row);
+        const r2 = Math.max(start.row, end.row);
+        const c1 = Math.min(start.col, end.col);
+        const c2 = Math.max(start.col, end.col);
+        const nums = [];
+        for (let r = r1; r <= r2; r++) {
+          for (let c = c1; c <= c2; c++) {
+            const key = `${r},${c}`;
+            if (visited.has(key)) continue;
+            const raw = grid[r]?.[c];
+            if (raw === undefined || raw === '') continue;
+            const nextVisited = new Set(visited);
+            nextVisited.add(key);
+            const val = String(raw).trim().startsWith('=') ? evaluateFormula(raw, grid, nextVisited) : raw;
+            const n = Number(val);
+            if (!Number.isNaN(n) && String(val).trim() !== '') nums.push(n);
+          }
+        }
+        return nums;
+      };
+
+      try {
+        const fnMatch = /^(SUM|AVERAGE|AVG|COUNT|MIN|MAX)\(([^)]+)\)$/i.exec(expr);
+        if (fnMatch) {
+          const fn = fnMatch[1].toUpperCase();
+          const arg = fnMatch[2];
+          let vals = [];
+          arg.split(',').forEach((piece) => {
+            if (piece.includes(':')) {
+              vals = vals.concat(resolveRangeValues(piece));
+            } else {
+              const pos = parseCellRef(piece);
+              if (pos) {
+                const n = Number(evaluateFormula(grid[pos.row]?.[pos.col] ?? '', grid, visited));
+                if (!Number.isNaN(n)) vals.push(n);
+              } else {
+                const n = Number(piece.trim());
+                if (!Number.isNaN(n)) vals.push(n);
+              }
+            }
+          });
+          if (fn === 'COUNT') return String(vals.length);
+          if (vals.length === 0) return '0';
+          if (fn === 'SUM') return String(Number(vals.reduce((a, b) => a + b, 0).toFixed(4)));
+          if (fn === 'AVERAGE' || fn === 'AVG') return String(Number((vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(4)));
+          if (fn === 'MIN') return String(Math.min(...vals));
+          if (fn === 'MAX') return String(Math.max(...vals));
+        }
+
+        // Arithmetic expression with cell refs like A2+B2*2
+        const substituted = expr.replace(/\b([A-Z]+\d+)\b/gi, (match) => {
+          const pos = parseCellRef(match);
+          if (!pos) return '0';
+          const key = `${pos.row},${pos.col}`;
+          if (visited.has(key)) return '0';
+          const nextVisited = new Set(visited);
+          nextVisited.add(key);
+          const v = evaluateFormula(grid[pos.row]?.[pos.col] ?? '', grid, nextVisited);
+          const n = Number(v);
+          return Number.isNaN(n) ? '0' : String(n);
+        });
+        if (/^[0-9+\-*/().\s]+$/.test(substituted)) {
+          const out = Function(`"use strict"; return (${substituted});`)();
+          if (typeof out === 'number' && Number.isFinite(out)) {
+            return String(Number(out.toFixed(4)));
+          }
+        }
+      } catch {
+        return '#خطأ!';
+      }
+      return str;
+    }
+
+    function getUniqueSheetName(desiredName) {
+      const existing = new Set(workbookState.sheets.map((s) => s.name.toLowerCase()));
+      let clean = String(desiredName || 'ورقة')
+        .replace(/[\\/?*[\]:]/g, '_')
+        .trim()
+        .slice(0, 31);
+      if (!clean) clean = 'ورقة';
+      if (!existing.has(clean.toLowerCase())) return clean;
+      let i = 2;
+      while (true) {
+        const suffix = `_${i}`;
+        const cand = `${clean.slice(0, Math.max(1, 31 - suffix.length))}${suffix}`;
+        if (!existing.has(cand.toLowerCase())) return cand;
+        i++;
+      }
+    }
+
+    function currentSheet() {
+      return workbookState.sheets[workbookState.activeSheetIndex];
+    }
+
+    // ===== Render Sheet Tabs, Grid, Stats, Chart =====
+    function renderAll() {
+      renderSheetTabs();
+      renderGrid();
+      updateToolbarState();
+      renderChartIfOpen();
+    }
+
+    function renderSheetTabs() {
+      const container = document.getElementById('sheetTabsContainer');
+      container.innerHTML = '';
+      workbookState.sheets.forEach((sheet, idx) => {
+        const isActive = idx === workbookState.activeSheetIndex;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `sheet-tab ${isActive ? 'active' : ''}`;
+        const span = document.createElement('span');
+        span.textContent = sheet.name;
+        btn.appendChild(span);
+        btn.onclick = () => {
+          workbookState.activeSheetIndex = idx;
+          selectedCell = { row: 0, col: 0 };
+          currentRowPage = 0;
+          showAllRows = false;
+          renderAll();
+          saveDraftToStorage();
+        };
+        btn.ondblclick = () => openRenameSheetModal(idx);
+        container.appendChild(btn);
+      });
+    }
+
+    function renderGrid() {
+      const sheet = currentSheet();
+      const data = sheet.data;
+      const totalRows = Math.max(data.length, 15);
+      const totalCols = Math.max(data[0]?.length || 0, 8);
+
+      for (let r = 0; r < totalRows; r++) {
+        if (!data[r]) data[r] = Array(totalCols).fill('');
+        while (data[r].length < totalCols) data[r].push('');
+      }
+      if (!Array.isArray(sheet.colWidths)) sheet.colWidths = [];
+      while (sheet.colWidths.length < totalCols) sheet.colWidths.push(132);
+
+      // Pagination check for large workbooks
+      const pagerBar = document.getElementById('pagerBar');
+      let startRow = 0;
+      let endRow = totalRows;
+      if (totalRows > 200 && !showAllRows) {
+        const totalPages = Math.ceil(totalRows / PAGE_ROW_LIMIT);
+        currentRowPage = Math.max(0, Math.min(currentRowPage, totalPages - 1));
+        startRow = currentRowPage * PAGE_ROW_LIMIT;
+        endRow = Math.min(totalRows, startRow + PAGE_ROW_LIMIT);
+        pagerBar.classList.add('visible');
+        document.getElementById('pagerInfo').textContent = `ملف كبير (${totalRows} صف) — عرض الصفوف ${startRow + 1} إلى ${endRow}`;
+        document.getElementById('showAllRowsBtn').textContent = 'عرض الكل';
+      } else if (totalRows > 200 && showAllRows) {
+        pagerBar.classList.add('visible');
+        document.getElementById('pagerInfo').textContent = `عرض جميع الصفوف (${totalRows} صف)`;
+        document.getElementById('showAllRowsBtn').textContent = 'تقسيم الصفوف';
+      } else {
+        pagerBar.classList.remove('visible');
+      }
+
+      const thead = document.getElementById('tableHead');
+      const tbody = document.getElementById('tableBody');
+      thead.innerHTML = '';
+      tbody.innerHTML = '';
+
+      // Column headers
+      const hRow = document.createElement('tr');
+      const corner = document.createElement('th');
+      corner.className = 'corner-header';
+      corner.textContent = '#';
+      hRow.appendChild(corner);
+
+      for (let c = 0; c < totalCols; c++) {
+        const th = document.createElement('th');
+        th.id = `col-header-${c}`;
+        th.style.width = `${sheet.colWidths[c]}px`;
+        th.style.minWidth = `${sheet.colWidths[c]}px`;
+        th.textContent = getColumnLabel(c);
+        if (c === selectedCell.col) th.classList.add('cell-header-active');
+
+        const resizer = document.createElement('div');
+        resizer.className = 'col-resizer';
+        resizer.title = 'اسحب لتغيير عرض العمود';
+        resizer.addEventListener('mousedown', (ev) => startColResize(ev, c));
+        th.appendChild(resizer);
+        hRow.appendChild(th);
+      }
+      thead.appendChild(hRow);
+
+      const hitSet = new Set(searchMatches.map((m) => `${m.r},${m.c}`));
+
+      for (let r = startRow; r < endRow; r++) {
+        const tr = document.createElement('tr');
+        if (r === 0 && sheet.hasHeader) tr.classList.add('row-is-header');
+
+        const rowTh = document.createElement('th');
+        rowTh.className = 'row-header';
+        rowTh.id = `row-header-${r}`;
+        rowTh.textContent = r + 1;
+        if (r === selectedCell.row) rowTh.classList.add('cell-header-active');
+        rowTh.onclick = () => selectCell(r, 0, true);
+        tr.appendChild(rowTh);
+
+        for (let c = 0; c < totalCols; c++) {
+          const td = document.createElement('td');
+          td.id = `cell-${r}-${c}`;
+          td.style.width = `${sheet.colWidths[c]}px`;
+          if (r === selectedCell.row && c === selectedCell.col) td.classList.add('cell-selected');
+          if (hitSet.has(`${r},${c}`)) td.classList.add('cell-search-hit');
+
+          const rawVal = data[r][c] !== undefined && data[r][c] !== null ? String(data[r][c]) : '';
+          const isFormula = rawVal.trim().startsWith('=');
+          if (isFormula) {
+            const dot = document.createElement('span');
+            dot.className = 'cell-formula-badge';
+            dot.title = rawVal;
+            td.appendChild(dot);
+          }
+
+          const input = document.createElement('input');
+          input.type = 'text';
+          input.className = 'cell-input';
+          input.value = isFormula && !(r === selectedCell.row && c === selectedCell.col)
+            ? evaluateFormula(rawVal, data)
+            : rawVal;
+
+          input.addEventListener('focus', () => {
+            selectCell(r, c, false);
+            input.value = data[r][c] ?? '';
+          });
+          input.addEventListener('blur', () => {
+            const curRaw = String(data[r][c] ?? '');
+            if (curRaw.trim().startsWith('=')) {
+              input.value = evaluateFormula(curRaw, data);
+            }
+          });
+          input.addEventListener('input', (e) => {
+            if (!input.dataset.pushedUndo) {
+              pushUndoSnapshot();
+              input.dataset.pushedUndo = '1';
+            }
+            data[r][c] = e.target.value;
+            document.getElementById('formulaBarInput').value = e.target.value;
+            updateStatsDisplay();
+            saveDraftToStorage();
+          });
+          input.addEventListener('change', () => {
+            delete input.dataset.pushedUndo;
+            // Re-evaluate visible formulas on sheet after edit
+            refreshFormulaCellsInDom(startRow, endRow, totalCols);
+          });
+          input.addEventListener('keydown', (e) => handleCellKeydown(e, r, c, input));
+          input.addEventListener('paste', (e) => handleGridPaste(e, r, c));
+
+          td.appendChild(input);
+          tr.appendChild(td);
+        }
+        tbody.appendChild(tr);
+      }
+
+      updateSelectedCellDisplay();
+      updateStatsDisplay();
+    }
+
+    function refreshFormulaCellsInDom(startRow, endRow, totalCols) {
+      const data = currentSheet().data;
+      for (let r = startRow; r < endRow; r++) {
+        for (let c = 0; c < totalCols; c++) {
+          const raw = String(data[r]?.[c] ?? '');
+          if (raw.trim().startsWith('=') && !(r === selectedCell.row && c === selectedCell.col)) {
+            const inp = document.querySelector(`#cell-${r}-${c} input`);
+            if (inp) inp.value = evaluateFormula(raw, data);
+          }
+        }
+      }
+    }
+
+    function selectCell(r, c, focusInput = false) {
+      const prevCell = document.getElementById(`cell-${selectedCell.row}-${selectedCell.col}`);
+      if (prevCell) prevCell.classList.remove('cell-selected');
+      const prevColH = document.getElementById(`col-header-${selectedCell.col}`);
+      if (prevColH) prevColH.classList.remove('cell-header-active');
+      const prevRowH = document.getElementById(`row-header-${selectedCell.row}`);
+      if (prevRowH) prevRowH.classList.remove('cell-header-active');
+
+      selectedCell = { row: r, col: c };
+
+      const currCell = document.getElementById(`cell-${r}-${c}`);
+      if (currCell) currCell.classList.add('cell-selected');
+      const currColH = document.getElementById(`col-header-${c}`);
+      if (currColH) currColH.classList.add('cell-header-active');
+      const currRowH = document.getElementById(`row-header-${r}`);
+      if (currRowH) currRowH.classList.add('cell-header-active');
+
+      updateSelectedCellDisplay();
+      updateStatsDisplay();
+
+      if (focusInput) {
+        const inp = document.querySelector(`#cell-${r}-${c} input`);
+        if (inp) inp.focus();
+      }
+    }
+
+    function updateSelectedCellDisplay() {
+      const sheet = currentSheet();
+      const val = sheet.data[selectedCell.row]?.[selectedCell.col] || '';
+      document.getElementById('selectedCellAddress').textContent = `${getColumnLabel(selectedCell.col)}${selectedCell.row + 1}`;
+      document.getElementById('formulaBarInput').value = val;
+    }
+
+    function handleFormulaBarInput(val) {
+      const sheet = currentSheet();
+      if (!sheet.data[selectedCell.row]) return;
+      sheet.data[selectedCell.row][selectedCell.col] = val;
+      const inp = document.querySelector(`#cell-${selectedCell.row}-${selectedCell.col} input`);
+      if (inp) inp.value = val;
+      updateStatsDisplay();
+      saveDraftToStorage();
+    }
+
+    function moveSelectionBy(dRow, dCol) {
+      const sheet = currentSheet();
+      const maxR = sheet.data.length - 1;
+      const maxC = (sheet.data[0]?.length || 1) - 1;
+      const nr = Math.max(0, Math.min(maxR, selectedCell.row + dRow));
+      const nc = Math.max(0, Math.min(maxC, selectedCell.col + dCol));
+
+      if (nr >= (currentRowPage + 1) * PAGE_ROW_LIMIT && sheet.data.length > 200 && !showAllRows) {
+        currentRowPage++;
+        selectedCell = { row: nr, col: nc };
+        renderGrid();
+        selectCell(nr, nc, true);
+        return;
+      }
+      if (nr < currentRowPage * PAGE_ROW_LIMIT && sheet.data.length > 200 && !showAllRows) {
+        currentRowPage = Math.max(0, currentRowPage - 1);
+        selectedCell = { row: nr, col: nc };
+        renderGrid();
+        selectCell(nr, nc, true);
+        return;
+      }
+      selectCell(nr, nc, true);
+    }
+
+    function handleCellKeydown(e, r, c, input) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        moveSelectionBy(1, 0);
+      } else if (e.key === 'Tab') {
+        e.preventDefault();
+        moveSelectionBy(0, e.shiftKey ? -1 : 1);
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        moveSelectionBy(1, 0);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        moveSelectionBy(-1, 0);
+      } else if (e.key === 'ArrowLeft') {
+        // In RTL grid, left goes to next column (c+1) when at text end or Alt held
+        if (e.altKey || input.selectionStart === input.value.length) {
+          e.preventDefault();
+          moveSelectionBy(0, 1);
+        }
+      } else if (e.key === 'ArrowRight') {
+        if (e.altKey || input.selectionStart === 0) {
+          e.preventDefault();
+          moveSelectionBy(0, -1);
+        }
+      }
+    }
+
+    // Multi-cell TSV/Excel paste directly into grid
+    function handleGridPaste(e, startR, startC) {
+      const text = e.clipboardData?.getData('text/plain');
+      if (!text || (!text.includes('\t') && !text.includes('\n'))) return;
+      e.preventDefault();
+      pushUndoSnapshot();
+      const sheet = currentSheet();
+      const rows = text.replace(/\r\n/g, '\n').split('\n').filter((l, i, arr) => i < arr.length - 1 || l !== '');
+      const parsed = rows.map((line) => line.split('\t'));
+      const neededRows = startR + parsed.length;
+      const neededCols = startC + Math.max(...parsed.map((r) => r.length));
+      const curCols = sheet.data[0]?.length || 8;
+      const finalCols = Math.max(curCols, neededCols);
+      while (sheet.data.length < neededRows) sheet.data.push(Array(finalCols).fill(''));
+      sheet.data.forEach((row) => {
+        while (row.length < finalCols) row.push('');
+      });
+      parsed.forEach((pRow, rOff) => {
+        pRow.forEach((val, cOff) => {
+          sheet.data[startR + rOff][startC + cOff] = val.trim();
+        });
+      });
+      renderGrid();
+      saveDraftToStorage();
+      showToast(`تم لصق ${parsed.length} صفوف في الجدول`);
+    }
+
+    // Column Resizer
+    function startColResize(e, colIdx) {
+      e.preventDefault();
+      e.stopPropagation();
+      const sheet = currentSheet();
+      const startX = e.clientX;
+      const startWidth = sheet.colWidths[colIdx] || 132;
+      const onMove = (ev) => {
+        // RTL: dragging left increases width
+        const delta = startX - ev.clientX;
+        const nextW = Math.max(60, Math.min(420, startWidth + delta));
+        sheet.colWidths[colIdx] = nextW;
+        const th = document.getElementById(`col-header-${colIdx}`);
+        if (th) {
+          th.style.width = `${nextW}px`;
+          th.style.minWidth = `${nextW}px`;
+        }
+        for (let r = 0; r < sheet.data.length; r++) {
+          const td = document.getElementById(`cell-${r}-${colIdx}`);
+          if (td) td.style.width = `${nextW}px`;
+        }
+      };
+      const onUp = () => {
+        window.removeEventListener('mousemove', onMove);
+        window.removeEventListener('mouseup', onUp);
+        saveDraftToStorage();
+      };
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onUp);
+    }
+
+    function autoFitColumns() {
+      const sheet = currentSheet();
+      const cols = sheet.data[0]?.length || 8;
+      for (let c = 0; c < cols; c++) {
+        let maxLen = 8;
+        for (let r = 0; r < Math.min(sheet.data.length, 300); r++) {
+          const len = String(sheet.data[r]?.[c] ?? '').length;
+          if (len > maxLen) maxLen = len;
+        }
+        sheet.colWidths[c] = Math.max(96, Math.min(340, maxLen * 9 + 24));
+      }
+      renderGrid();
+      saveDraftToStorage();
+      showToast('تم ضبط عرض الأعمدة تلقائياً');
+    }
+
+    function updateStatsDisplay() {
+      const sheet = currentSheet();
+      const numRows = sheet.data.length;
+      const numCols = sheet.data[0]?.length || 0;
+      const startIdx = sheet.hasHeader ? 1 : 0;
+      const colNums = [];
+      for (let r = startIdx; r < numRows; r++) {
+        const raw = sheet.data[r]?.[selectedCell.col];
+        if (raw === undefined || raw === '') continue;
+        const val = String(raw).trim().startsWith('=') ? evaluateFormula(raw, sheet.data) : raw;
+        const n = Number(val);
+        if (!Number.isNaN(n) && String(val).trim() !== '') colNums.push(n);
+      }
+      let extra = '';
+      if (colNums.length > 0) {
+        const sum = colNums.reduce((a, b) => a + b, 0);
+        const avg = sum / colNums.length;
+        extra = ` · عمود ${getColumnLabel(selectedCell.col)}: العدد ${colNums.length} | المجموع ${Number(sum.toFixed(2))} | المتوسط ${Number(avg.toFixed(2))}`;
+      }
+      document.getElementById('sheetStats').textContent = `الصفوف: ${numRows} · الأعمدة: ${numCols}${extra}`;
+    }
+
+    // ===== Grid & Sheet Operations =====
+    function updateWorkbookName(val) {
+      workbookState.fileName = String(val || 'ملف_بيانات_جديد').trim() || 'ملف_بيانات_جديد';
+      saveDraftToStorage();
+    }
+
+    function addRow() {
+      pushUndoSnapshot();
+      const s = currentSheet();
+      s.data.push(Array(s.data[0]?.length || 10).fill(''));
+      renderGrid();
+      saveDraftToStorage();
+    }
+
+    function addColumn() {
+      pushUndoSnapshot();
+      const s = currentSheet();
+      s.data.forEach((r) => r.push(''));
+      s.colWidths.push(132);
+      renderGrid();
+      saveDraftToStorage();
+    }
+
+    function deleteSelectedRow() {
+      const s = currentSheet();
+      if (s.data.length <= 1) return showToast('لا يمكن حذف الصف الوحيد المتبقي', true);
+      pushUndoSnapshot();
+      s.data.splice(selectedCell.row, 1);
+      selectedCell.row = Math.max(0, Math.min(selectedCell.row, s.data.length - 1));
+      renderGrid();
+      saveDraftToStorage();
+    }
+
+    function deleteSelectedCol() {
+      const s = currentSheet();
+      if ((s.data[0]?.length || 0) <= 1) return showToast('لا يمكن حذف العمود الوحيد المتبقي', true);
+      pushUndoSnapshot();
+      s.data.forEach((r) => r.splice(selectedCell.col, 1));
+      s.colWidths.splice(selectedCell.col, 1);
+      selectedCell.col = Math.max(0, Math.min(selectedCell.col, s.data[0].length - 1));
+      renderGrid();
+      saveDraftToStorage();
+    }
+
+    function toggleFirstRowHeader() {
+      pushUndoSnapshot();
+      currentSheet().hasHeader = !currentSheet().hasHeader;
+      updateToolbarState();
+      renderGrid();
+      saveDraftToStorage();
+    }
+
+    function updateToolbarState() {
+      document.getElementById('headerToggleBtn').classList.toggle('active', !!currentSheet().hasHeader);
+    }
+
+    function insertColumnSumFormula() {
+      const s = currentSheet();
+      const col = selectedCell.col;
+      let targetRow = selectedCell.row;
+      if (targetRow === 0) {
+        let lastNonEmpty = 0;
+        for (let r = 0; r < s.data.length; r++) {
+          if (String(s.data[r]?.[col] ?? '').trim() !== '') lastNonEmpty = r;
+        }
+        targetRow = Math.min(lastNonEmpty + 1, s.data.length - 1);
+      }
+      const startRowNum = s.hasHeader ? 2 : 1;
+      const endRowNum = Math.max(startRowNum, targetRow);
+      const colLetter = getColumnLabel(col);
+      pushUndoSnapshot();
+      s.data[targetRow][col] = `=SUM(${colLetter}${startRowNum}:${colLetter}${endRowNum})`;
+      selectedCell = { row: targetRow, col };
+      renderGrid();
+      saveDraftToStorage();
+      showToast(`تم إدراج دالة المجموع التلقائي في ${colLetter}${targetRow + 1}`);
+    }
+
+    function addNewSheet() {
+      pushUndoSnapshot();
+      const name = getUniqueSheetName(`ورقة${workbookState.sheets.length + 1}`);
+      workbookState.sheets.push({
+        name,
+        data: createEmptyGrid(25, 10),
+        hasHeader: true,
+        colWidths: Array(10).fill(132),
+        merges: [],
+        chart: null,
+        sourceImageBase64: null,
+        sourceImageMimeType: null,
+        includeSourceImage: false,
+      });
+      workbookState.activeSheetIndex = workbookState.sheets.length - 1;
+      selectedCell = { row: 0, col: 0 };
+      currentRowPage = 0;
+      renderAll();
+      saveDraftToStorage();
+    }
+
+    function deleteCurrentSheet() {
+      if (workbookState.sheets.length <= 1) return showToast('يجب بقاء ورقة عمل واحدة على الأقل', true);
+      openConfirmDialog('حذف الورقة الحالية', `هل تريد حذف الورقة «${currentSheet().name}»؟`, () => {
+        pushUndoSnapshot();
+        workbookState.sheets.splice(workbookState.activeSheetIndex, 1);
+        workbookState.activeSheetIndex = Math.max(0, workbookState.activeSheetIndex - 1);
+        selectedCell = { row: 0, col: 0 };
+        renderAll();
+        saveDraftToStorage();
+        showToast('تم حذف الورقة');
+      });
+    }
+
+    function confirmClearSheet() {
+      openConfirmDialog('تفريغ الورقة الحالية', `هل تريد مسح جميع بيانات الورقة «${currentSheet().name}»؟`, () => {
+        pushUndoSnapshot();
+        currentSheet().data = createEmptyGrid(25, 10);
+        currentSheet().chart = null;
+        selectedCell = { row: 0, col: 0 };
+        renderAll();
+        saveDraftToStorage();
+        showToast('تم مسح بيانات الورقة');
+      });
+    }
+
+    function confirmNewWorkbook() {
+      openConfirmDialog('إنشاء ملف جديد', 'سيتم فتح مصنف إكسل جديد فارغ. هل تريد المتابعة؟', () => {
+        pushUndoSnapshot();
+        workbookState = {
+          fileName: 'ملف_بيانات_جديد',
+          activeSheetIndex: 0,
+          sheets: [
+            {
+              name: 'ورقة1',
+              data: createEmptyGrid(25, 10),
+              hasHeader: true,
+              colWidths: Array(10).fill(132),
+              merges: [],
+              chart: null,
+              sourceImageBase64: null,
+              sourceImageMimeType: null,
+              includeSourceImage: false,
+            },
+          ],
+        };
+        document.getElementById('workbookNameInput').value = workbookState.fileName;
+        selectedCell = { row: 0, col: 0 };
+        currentRowPage = 0;
+        renderAll();
+        saveDraftToStorage();
+        showToast('تم إنشاء مصنف إكسل جديد');
+      });
+    }
+
+    function openRenameSheetModal(idx = workbookState.activeSheetIndex) {
+      const sheet = workbookState.sheets[idx];
+      const errEl = document.getElementById('dialogError');
+      const inp = document.getElementById('dialogInput');
+      errEl.style.display = 'none';
+      inp.style.display = 'block';
+      inp.value = sheet.name;
+      document.getElementById('dialogTitle').textContent = 'إعادة تسمية ورقة العمل';
+      document.getElementById('dialogMessage').textContent = 'أدخل الاسم الجديد (بحد أقصى 31 حرفاً بدون الرموز \\ / ? * [ ] :)';
+      dialogConfirmHandler = () => {
+        const next = inp.value.trim();
+        if (!next) {
+          errEl.textContent = 'اسم الورقة لا يمكن أن يكون فارغاً';
+          errEl.style.display = 'block';
+          return false;
+        }
+        if (/[\\/?*[\]:]/.test(next)) {
+          errEl.textContent = 'لا يمكن استخدام الرموز \\ / ? * [ ] : في اسم ورقة Excel';
+          errEl.style.display = 'block';
+          return false;
+        }
+        const dup = workbookState.sheets.some((s, i) => i !== idx && s.name.toLowerCase() === next.toLowerCase());
+        if (dup) {
+          errEl.textContent = 'يوجد ورقة أخرى بنفس الاسم';
+          errEl.style.display = 'block';
+          return false;
+        }
+        pushUndoSnapshot();
+        sheet.name = next.slice(0, 31);
+        renderSheetTabs();
+        saveDraftToStorage();
+        return true;
+      };
+      openModal('dialogModal');
+      setTimeout(() => inp.focus(), 50);
+    }
+
+    function openConfirmDialog(title, message, onConfirm) {
+      document.getElementById('dialogError').style.display = 'none';
+      document.getElementById('dialogInput').style.display = 'none';
+      document.getElementById('dialogTitle').textContent = title;
+      document.getElementById('dialogMessage').textContent = message;
+      dialogConfirmHandler = () => {
+        onConfirm();
+        return true;
+      };
+      openModal('dialogModal');
+    }
+
+    document.getElementById('dialogConfirmBtn').onclick = () => {
+      if (dialogConfirmHandler && dialogConfirmHandler() !== false) {
+        closeModal('dialogModal');
+      }
+    };
+
+    // ===== Search & Pagination =====
+    function changeRowPage(delta) {
+      const totalPages = Math.ceil(currentSheet().data.length / PAGE_ROW_LIMIT);
+      currentRowPage = Math.max(0, Math.min(totalPages - 1, currentRowPage + delta));
+      renderGrid();
+    }
+
+    function toggleShowAllRows() {
+      showAllRows = !showAllRows;
+      renderGrid();
+    }
+
+    function runSheetSearch(query) {
+      const q = query.trim().toLowerCase();
+      searchMatches = [];
+      searchCursor = -1;
+      if (!q) {
+        document.getElementById('searchMatchCount').textContent = '';
+        renderGrid();
+        return;
+      }
+      const data = currentSheet().data;
+      for (let r = 0; r < data.length; r++) {
+        for (let c = 0; c < (data[r]?.length || 0); c++) {
+          const v = String(data[r][c] ?? '').toLowerCase();
+          if (v.includes(q)) searchMatches.push({ r, c });
+        }
+      }
+      document.getElementById('searchMatchCount').textContent = searchMatches.length ? `${searchMatches.length}` : '0';
+      if (searchMatches.length > 0) jumpNextSearchMatch();
+      else renderGrid();
+    }
+
+    function jumpNextSearchMatch() {
+      if (!searchMatches.length) return;
+      searchCursor = (searchCursor + 1) % searchMatches.length;
+      const hit = searchMatches[searchCursor];
+      if (currentSheet().data.length > 200 && !showAllRows) {
+        currentRowPage = Math.floor(hit.r / PAGE_ROW_LIMIT);
+      }
+      selectedCell = { row: hit.r, col: hit.c };
+      renderGrid();
+      const cellEl = document.getElementById(`cell-${hit.r}-${hit.c}`);
+      if (cellEl) cellEl.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+    }
+
+    // ===== Real Excel Import (.xlsx, .xls, .csv) via Server ExcelJS =====
+    async function handleExcelImport(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const formData = new FormData();
+      formData.append('file', file);
+
+      try {
+        showToast('جاري فتح وقراءة ملف الإكسل...');
+        const res = await fetch('/api/excel/import', { method: 'POST', body: formData });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          throw new Error(data.error || 'تعذر قراءة الملف');
+        }
+        pushUndoSnapshot();
+        workbookState = {
+          fileName: data.fileName || file.name.replace(/\.[^/.]+$/, ''),
+          activeSheetIndex: 0,
+          sheets: data.sheets.map((s) => ({
+            name: s.name,
+            data: s.rows,
+            hasHeader: s.hasHeader !== false,
+            colWidths: s.colWidths || [],
+            merges: s.merges || [],
+            chart: null,
+            sourceImageBase64: null,
+            sourceImageMimeType: null,
+            includeSourceImage: false,
+          })),
+        };
+        document.getElementById('workbookNameInput').value = workbookState.fileName;
+        selectedCell = { row: 0, col: 0 };
+        currentRowPage = 0;
+        showAllRows = false;
+        renderAll();
+        saveDraftToStorage();
+        showToast(`تم فتح «${file.name}» (${workbookState.sheets.length} أوراق)`);
+      } catch (err) {
+        showToast(err.message || 'خطأ في قراءة الملف', true);
+      } finally {
+        event.target.value = '';
+      }
+    }
+
+    // ===== Real Styled Excel Export (.xlsx) via Server ExcelJS =====
+    async function exportRealExcel() {
+      const btn = document.getElementById('exportExcelBtn');
+      const fileName = document.getElementById('workbookNameInput').value.trim() || 'ملف_بيانات';
+      btn.disabled = true;
+      try {
+        showToast('جاري تجهيز وتصدير ملف .xlsx المنسّق...');
+        const payload = {
+          fileName,
+          sheets: workbookState.sheets.map((s) => ({
+            name: s.name,
+            rows: s.data,
+            hasHeader: s.hasHeader,
+            colWidths: s.colWidths,
+            merges: s.merges,
+            chart: s.chart,
+            sourceImageBase64: s.includeSourceImage ? s.sourceImageBase64 : null,
+            sourceImageMimeType: s.sourceImageMimeType,
+            includeSourceImage: !!s.includeSourceImage,
+          })),
+        };
+        const res = await fetch('/api/excel/export', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) {
+          const errJson = await res.json().catch(() => ({}));
+          throw new Error(errJson.error || 'فشل تصدير ملف الإكسل');
+        }
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${fileName}.xlsx`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        showToast(`تم حفظ وتنزيل «${fileName}.xlsx» بنجاح`);
+      } catch (err) {
+        showToast(err.message || 'حدث خطأ أثناء تصدير Excel', true);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function exportCsvFile() {
+      const s = currentSheet();
+      const lines = [];
+      let maxR = 0;
+      let maxC = 0;
+      s.data.forEach((row, r) => row.forEach((val, c) => {
+        if (String(val ?? '').trim() !== '') {
+          if (r > maxR) maxR = r;
+          if (c > maxC) maxC = c;
+        }
+      }));
+      for (let r = 0; r <= maxR; r++) {
+        const cols = [];
+        for (let c = 0; c <= maxC; c++) {
+          const raw = String(s.data[r]?.[c] ?? '');
+          const val = raw.trim().startsWith('=') ? evaluateFormula(raw, s.data) : raw;
+          cols.push(`"${val.replace(/"/g, '""')}"`);
+        }
+        lines.push(cols.join(','));
+      }
+      const csvBlob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(csvBlob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${s.name}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(`تم تصدير «${s.name}.csv»`);
+    }
+
+    // ===== Image Upload (Click + Drag/Drop + Paste) & AI Extraction =====
+    const dropZone = document.getElementById('imageDropZone');
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.classList.add('dragover');
+    });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('dragover');
+      const file = e.dataTransfer?.files?.[0];
+      if (file && file.type.startsWith('image/')) handleImageFile(file);
+    });
+
+    // Support Ctrl+V image paste inside imageModal
+    window.addEventListener('paste', (e) => {
+      if (!document.getElementById('imageModal').classList.contains('open')) return;
+      const items = e.clipboardData?.items || [];
+      for (const item of items) {
+        if (item.type.startsWith('image/')) {
+          const file = item.getAsFile();
+          if (file) handleImageFile(file);
+          break;
+        }
+      }
+    });
+
+    function handleImageFile(file) {
+      if (!file) return;
+      uploadedImageMimeType = file.type || 'image/png';
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const dataUrl = ev.target.result;
+        uploadedImageBase64 = dataUrl.split(',')[1];
+        document.getElementById('imagePreviewImg').src = dataUrl;
+        document.getElementById('imageFileLabel').textContent = file.name || 'صورة ملصوقة';
+        document.getElementById('imagePlaceholder').style.display = 'none';
+        document.getElementById('imagePreviewBox').style.display = 'flex';
+        document.getElementById('applyImageBtn').disabled = false;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function submitImageToExcel() {
+      if (!uploadedImageBase64) return;
+      const banner = document.getElementById('imageStatusBanner');
+      const btn = document.getElementById('applyImageBtn');
+      const targetMode = document.querySelector('input[name="imageTargetMode"]:checked').value;
+      const includeSourceImage = document.getElementById('includeSourceImgChk').checked;
+      const hint = document.getElementById('imageHintInput').value.trim();
+
+      banner.classList.add('active');
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/excel/extract_image', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            imageBase64: uploadedImageBase64,
+            mimeType: uploadedImageMimeType,
+            hint,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          throw new Error(data.error || 'تعذر تحليل الصورة');
+        }
+        applyExtractedResult({
+          extracted: data,
+          targetMode,
+          sourceImageBase64: includeSourceImage ? uploadedImageBase64 : null,
+          sourceImageMimeType: includeSourceImage ? uploadedImageMimeType : null,
+          includeSourceImage,
+        });
+        closeModal('imageModal');
+        showToast(data.summaryNotes || 'تم استخراج محتوى الصورة وتطبيقه في ملف الإكسل بنجاح!');
+      } catch (err) {
+        showToast(err.message || 'فشل تحليل الصورة', true);
+      } finally {
+        banner.classList.remove('active');
+        btn.disabled = false;
+      }
+    }
+
+    // ===== Text -> Excel (AI + Upgraded Local Parser) =====
+    function fillSampleText() {
+      document.getElementById('rawTextInput').value =
+        'تقرير مبيعات الربع الأول:\n' +
+        'المنتج: لابتوب برو 15 | الكمية: 12 | السعر الإفرادي: 1200 | الإجمالي: 14400\n' +
+        'المنتج: شاشة دقة 4K | الكمية: 25 | السعر الإفرادي: 350 | الإجمالي: 8750\n' +
+        'المنتج: لوحة مفاتيح ميكانيكية | الكمية: 40 | السعر الإفرادي: 85 | الإجمالي: 3400\n' +
+        'المنتج: فأرة لاسلكية | الكمية: 55 | السعر الإفرادي: 45 | الإجمالي: 2475';
+    }
+
+    async function submitTextToExcelAi() {
+      const rawText = document.getElementById('rawTextInput').value.trim();
+      if (!rawText) return showToast('يرجى لصق النص أولاً', true);
+
+      const banner = document.getElementById('textStatusBanner');
+      const btn = document.getElementById('applyTextAiBtn');
+      const targetMode = document.querySelector('input[name="textTargetMode"]:checked').value;
+
+      banner.classList.add('active');
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/excel/extract_text', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text: rawText }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          throw new Error(data.error || 'تعذر تحليل النص بالذكاء الاصطناعي');
+        }
+        applyExtractedResult({ extracted: data, targetMode });
+        closeModal('textModal');
+        showToast(data.summaryNotes || 'تم تحليل النص وإنشاء الجدول بنجاح!');
+      } catch (err) {
+        showToast(err.message || 'فشل التحليل الذكي — يمكنك استخدام زر التنسيق السريع المحلي', true);
+      } finally {
+        banner.classList.remove('active');
+        btn.disabled = false;
+      }
+    }
+
+    function applyLocalTextParse() {
+      const rawText = document.getElementById('rawTextInput').value.trim();
+      if (!rawText) return showToast('يرجى لصق النص أولاً', true);
+      const targetMode = document.querySelector('input[name="textTargetMode"]:checked').value;
+      const rows = parseTextLocally(rawText);
+      applyExtractedResult({
+        extracted: {
+          sheetName: 'بيانات_النص',
+          hasHeader: true,
+          rows,
+          summaryNotes: 'تم تنسيق النص محلياً وتطبيقه في ملف الإكسل',
+        },
+        targetMode,
+      });
+      closeModal('textModal');
+      showToast('تم تنظيم النص محلياً وإدراجه في الإكسل');
+    }
+
+    function parseTextLocally(text) {
+      const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      if (!lines.length) return [['']];
+
+      const delimiters = ['\t', '|', ';', '،', ','];
+      let bestDel = null;
+      let bestScore = 0;
+
+      // Scan ALL lines (not just lines[0]) to accurately detect table delimiters
+      for (const del of delimiters) {
+        const escaped = del === '|' ? '\\|' : del === '\t' ? '\\t' : del;
+        const regex = new RegExp(escaped, 'g');
+        let lineHits = 0;
+        let totalHits = 0;
+        for (const line of lines) {
+          const count = (line.match(regex) || []).length;
+          if (count > 0) {
+            lineHits++;
+            totalHits += count;
+          }
+        }
+        if (lineHits >= 1 && totalHits > bestScore) {
+          bestScore = totalHits;
+          bestDel = del;
+        }
+      }
+
+      if (bestDel) {
+        // Filter out title-only lines lacking delimiter if most lines have it
+        const splitLines = lines.filter((l) => l.includes(bestDel));
+        const activeLines = splitLines.length >= 2 ? splitLines : lines;
+
+        // Detect Key: Value pattern inside delimited cells (e.g. "المنتج: لابتوب | الكمية: 12")
+        const parsedCells = activeLines.map((l) => l.split(bestDel).map((c) => c.trim()));
+        const hasKvPairs = parsedCells.every((row) => row.every((cell) => /^[^:：]{1,30}[:：]\s*.+$/.test(cell)));
+        if (hasKvPairs && parsedCells.length > 0) {
+          const headers = parsedCells[0].map((cell) => cell.split(/[:：]/)[0].trim());
+          const body = parsedCells.map((row) => row.map((cell) => cell.replace(/^[^:：]+[:：]\s*/, '').trim()));
+          return [headers, ...body];
+        }
+        return parsedCells;
+      }
+
+      // Check Key: Value per line list
+      const kvLines = lines.filter((l) => /^[^:：]{1,30}[:：]\s*.+$/.test(l));
+      if (kvLines.length >= Math.max(2, lines.length * 0.6)) {
+        return [['البند', 'القيمة'], ...kvLines.map((l) => {
+          const idx = l.search(/[:：]/);
+          return [l.slice(0, idx).trim(), l.slice(idx + 1).trim()];
+        })];
+      }
+
+      return [['البيانات النصية'], ...lines.map((l) => [l])];
+    }
+
+    function applyExtractedResult({
+      extracted,
+      targetMode,
+      sourceImageBase64 = null,
+      sourceImageMimeType = null,
+      includeSourceImage = false,
+    }) {
+      pushUndoSnapshot();
+      const rawRows = Array.isArray(extracted.rows) && extracted.rows.length ? extracted.rows : [['']];
+      const rowsCount = Math.max(rawRows.length + 5, 20);
+      const maxCols = Math.max(8, rawRows.reduce((m, r) => Math.max(m, r.length), 0) + 1);
+      const grid = Array.from({ length: rowsCount }, (_, rIdx) => {
+        const src = rawRows[rIdx] || [];
+        return Array.from({ length: maxCols }, (_, cIdx) =>
+          src[cIdx] !== undefined && src[cIdx] !== null ? String(src[cIdx]) : ''
+        );
+      });
+
+      const chart = extracted.chart && extracted.chart.hasChart ? extracted.chart : null;
+
+      if (targetMode === 'new_sheet') {
+        const uniqueName = getUniqueSheetName(extracted.sheetName || `ورقة_${workbookState.sheets.length + 1}`);
+        workbookState.sheets.push({
+          name: uniqueName,
+          data: grid,
+          hasHeader: extracted.hasHeader !== false,
+          colWidths: Array(maxCols).fill(140),
+          merges: [],
+          chart,
+          sourceImageBase64,
+          sourceImageMimeType,
+          includeSourceImage,
+        });
+        workbookState.activeSheetIndex = workbookState.sheets.length - 1;
+      } else {
+        const s = currentSheet();
+        s.data = grid;
+        s.hasHeader = extracted.hasHeader !== false;
+        s.colWidths = Array(maxCols).fill(140);
+        s.chart = chart;
+        s.sourceImageBase64 = sourceImageBase64;
+        s.sourceImageMimeType = sourceImageMimeType;
+        s.includeSourceImage = includeSourceImage;
+      }
+
+      selectedCell = { row: 0, col: 0 };
+      currentRowPage = 0;
+      showAllRows = false;
+      renderAll();
+      autoFitColumns();
+      if (chart) {
+        document.getElementById('chartDrawer').classList.add('open');
+        document.getElementById('chartToggleBtn').classList.add('active');
+        renderChartIfOpen();
+      }
+      saveDraftToStorage();
+    }
+
+    // ===== Interactive SVG Chart Drawer =====
+    function toggleChartDrawer() {
+      const drawer = document.getElementById('chartDrawer');
+      const btn = document.getElementById('chartToggleBtn');
+      const willOpen = !drawer.classList.contains('open');
+      drawer.classList.toggle('open', willOpen);
+      btn.classList.toggle('active', willOpen);
+      if (willOpen) {
+        if (!currentSheet().chart) buildChartFromCurrentSheet(true);
+        else renderChartIfOpen();
+      }
+    }
+
+    function setActiveChartType(type) {
+      if (!currentSheet().chart) buildChartFromCurrentSheet(true);
+      if (currentSheet().chart) {
+        currentSheet().chart.chartType = type;
+        renderChartIfOpen();
+        saveDraftToStorage();
+      }
+    }
+
+    function clearSheetChart() {
+      currentSheet().chart = null;
+      document.getElementById('chartDrawer').classList.remove('open');
+      document.getElementById('chartToggleBtn').classList.remove('active');
+      saveDraftToStorage();
+      showToast('تمت إزالة الرسم البياني');
+    }
+
+    function buildChartFromCurrentSheet(silent = false) {
+      const s = currentSheet();
+      const rows = s.data.filter((r) => r.some((c) => String(c ?? '').trim() !== ''));
+      if (rows.length < 2) {
+        if (!silent) showToast('أدخل صفين على الأقل لبناء رسم بياني', true);
+        renderChartIfOpen();
+        return;
+      }
+      const startIdx = s.hasHeader ? 1 : 0;
+      const headers = rows[0] || [];
+      const dataRows = rows.slice(startIdx, startIdx + 14);
+      const labelCol = 0;
+      const numericCols = [];
+      const maxCols = Math.max(...rows.map((r) => r.length));
+      for (let c = 1; c < maxCols; c++) {
+        const hasNum = dataRows.some((r) => {
+          const raw = r[c];
+          const val = String(raw ?? '').trim().startsWith('=') ? evaluateFormula(raw, s.data) : raw;
+          return val !== '' && !Number.isNaN(Number(val));
+        });
+        if (hasNum) numericCols.push(c);
+      }
+      if (!numericCols.length) {
+        if (!silent) showToast('لم يتم العثور على أعمدة رقمية لبناء الرسم البياني', true);
+        renderChartIfOpen();
+        return;
+      }
+
+      s.chart = {
+        hasChart: true,
+        chartType: s.chart?.chartType || 'bar',
+        title: s.name,
+        labels: dataRows.map((r, i) => String(r[labelCol] || `بند ${i + 1}`)),
+        series: numericCols.slice(0, 3).map((c) => ({
+          name: String(headers[c] || getColumnLabel(c)),
+          values: dataRows.map((r) => {
+            const raw = r[c];
+            const val = String(raw ?? '').trim().startsWith('=') ? evaluateFormula(raw, s.data) : raw;
+            return Number(val) || 0;
+          }),
+        })),
+      };
+      renderChartIfOpen();
+      saveDraftToStorage();
+    }
+
+    function renderChartIfOpen() {
+      const drawer = document.getElementById('chartDrawer');
+      if (!drawer.classList.contains('open')) return;
+      const box = document.getElementById('chartPreviewBox');
+      const chart = currentSheet().chart;
+
+      ['chartTypeBar', 'chartTypeLine', 'chartTypePie'].forEach((id) => document.getElementById(id).classList.remove('active'));
+      if (chart?.chartType === 'line') document.getElementById('chartTypeLine').classList.add('active');
+      else if (chart?.chartType === 'pie') document.getElementById('chartTypePie').classList.add('active');
+      else document.getElementById('chartTypeBar').classList.add('active');
+
+      if (!chart || !chart.labels?.length || !chart.series?.length) {
+        box.innerHTML = '<div style="text-align:center;color:#64748b;font-size:12px;">لا توجد بيانات رقمية جاهزة للرسم حالياً. أدخل أرقاماً في الجدول ثم اضغط «تحديث من الجدول».</div>';
+        return;
+      }
+
+      const W = 330, H = 220;
+      const palette = ['#059669', '#0284c7', '#d97706', '#7c3aed', '#dc2626'];
+      const labels = chart.labels.slice(0, 10);
+      const series = chart.series.slice(0, 3);
+
+      if (chart.chartType === 'pie') {
+        const vals = series[0].values.slice(0, labels.length).map((v) => Math.max(0, Number(v) || 0));
+        const total = vals.reduce((a, b) => a + b, 0) || 1;
+        let angle = -Math.PI / 2;
+        const paths = vals.map((v, idx) => {
+          const slice = (v / total) * Math.PI * 2;
+          const x1 = 90 + 70 * Math.cos(angle);
+          const y1 = 110 + 70 * Math.sin(angle);
+          const x2 = 90 + 70 * Math.cos(angle + slice);
+          const y2 = 110 + 70 * Math.sin(angle + slice);
+          const large = slice > Math.PI ? 1 : 0;
+          angle += slice;
+          return `<path d="M90,110 L${x1},${y1} A70,70 0 ${large},1 ${x2},${y2} Z" fill="${palette[idx % palette.length]}" stroke="#fff" stroke-width="1.5"/>`;
+        }).join('');
+        const legend = labels.map((l, idx) => {
+          const pct = Math.round(((vals[idx] || 0) / total) * 100);
+          return `<div style="display:flex;align-items:center;gap:5px;font-size:11px;"><span style="width:10px;height:10px;border-radius:2px;background:${palette[idx % palette.length]};flex-shrink:0;"></span><span>${escapeHtml(l)} (${pct}%)</span></div>`;
+        }).join('');
+        box.innerHTML = `<div style="display:flex;align-items:center;gap:10px;width:100%;"><svg width="180" height="210" viewBox="0 0 180 210">${paths}</svg><div style="display:flex;flex-direction:column;gap:4px;overflow:hidden;">${legend}</div></div>`;
+        return;
+      }
+
+      const maxVal = Math.max(10, ...series.flatMap((s) => s.values.slice(0, labels.length).map((v) => Number(v) || 0)));
+      const padL = 32, padB = 34, padT = 16, plotW = W - padL - 10, plotH = H - padT - padB;
+      const gW = plotW / Math.max(1, labels.length);
+      let shapes = '';
+
+      if (chart.chartType === 'line') {
+        series.forEach((s, si) => {
+          const pts = labels.map((_, i) => {
+            const x = padL + gW * i + gW / 2;
+            const y = padT + plotH - (Math.max(0, Number(s.values[i]) || 0) / maxVal) * plotH;
+            return `${x},${y}`;
+          }).join(' ');
+          shapes += `<polyline fill="none" stroke="${palette[si % palette.length]}" stroke-width="2.5" points="${pts}"/>`;
+        });
+      } else {
+        const bw = Math.max(6, Math.min(28, (gW * 0.7) / series.length));
+        series.forEach((s, si) => {
+          labels.forEach((_, i) => {
+            const v = Math.max(0, Number(s.values[i]) || 0);
+            const bh = (v / maxVal) * plotH;
+            const x = padL + gW * i + (gW - bw * series.length) / 2 + si * bw;
+            const y = padT + plotH - bh;
+            shapes += `<rect x="${x}" y="${y}" width="${Math.max(4, bw - 1)}" height="${bh}" rx="2" fill="${palette[si % palette.length]}"/>`;
+          });
+        });
+      }
+
+      const xTexts = labels.map((l, i) => {
+        const x = padL + gW * i + gW / 2;
+        const short = l.length > 7 ? l.slice(0, 6) + '..' : l;
+        return `<text x="${x}" y="${H - 12}" text-anchor="middle" font-size="9.5" fill="#475569">${escapeHtml(short)}</text>`;
+      }).join('');
+
+      box.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="#cbd5e1"/><line x1="${padL}" y1="${padT + plotH}" x2="${W - 8}" y2="${padT + plotH}" stroke="#cbd5e1"/>${shapes}${xTexts}</svg>`;
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    // ===== Modals, Shortcuts & Toasts =====
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    let toastTimer;
+    function showToast(msg, isError = false) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = `toast show ${isError ? 'error' : ''}`;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 3600);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && document.activeElement?.tagName !== 'TEXTAREA') {
+        if (undoStack.length > 0 && document.activeElement?.className !== 'cell-input') {
+          e.preventDefault();
+          undoLastAction();
+        }
+      }
+      if (e.key === 'Escape') {
+        ['imageModal', 'textModal', 'dialogModal'].forEach(closeModal);
+      }
+    });
+
+    // Boot
+    loadDraftFromStorage();
+    renderAll();
+  </script>
+</body>
+</html>

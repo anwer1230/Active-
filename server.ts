@@ -38,6 +38,12 @@ import {
   saveUploadedStudioAudio,
   startHtmlToVideoRender,
 } from './server/studio_engine.ts';
+import {
+  buildStyledExcelBuffer,
+  extractExcelFromImage,
+  extractExcelFromText,
+  importExcelBuffer,
+} from './server/excel_pro_engine.ts';
 import { mountSlideforgeRoutes } from './server/slideforge_mount.ts';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -964,6 +970,7 @@ async function startServer() {
   app.get(['/custom_reports', '/custom_reports/'], serveEduHtml('custom_reports.html'));
   app.get(['/activities_portfolio', '/activities_portfolio/', '/school_activities_cards', '/school_activities_cards/'], serveEduHtml('activities_portfolio.html'));
   app.get(['/presentation_studio', '/presentation_studio/'], serveEduHtml('presentation_studio.html'));
+  app.get(['/excel_pro', '/excel_pro/'], serveEduHtml('excel_pro.html'));
 
   // ================= API: Canva Studio & Cached Proxy (Educational Services) =================
   app.all('/api/edu/canva/browse', async (req, res) => {
@@ -2741,6 +2748,82 @@ async function startServer() {
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
       res.status(500).json({ error: msg });
+    }
+  });
+
+  // ================= API: Excel Pro Studio (Real Import, Styled XLSX Export, Vision/Text AI) =================
+  app.post('/api/excel/extract_image', async (req, res) => {
+    const body = req.body || {};
+    const imageBase64 = String(body.imageBase64 || '').trim();
+    const mimeType = String(body.mimeType || 'image/png').trim();
+    const hint = String(body.hint || '').trim();
+    if (!imageBase64) {
+      res.status(400).json({ error: 'يرجى إرفاق صورة أولاً' });
+      return;
+    }
+    try {
+      const result = await extractExcelFromImage({ imageBase64, mimeType, hint });
+      res.json({ success: true, ...result });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      const status = /غير مهيأ|API_KEY|PERMISSION_DENIED/i.test(msg) ? 403 : 500;
+      res.status(status).json({ error: msg });
+    }
+  });
+
+  app.post('/api/excel/extract_text', async (req, res) => {
+    const body = req.body || {};
+    const text = String(body.text || '').trim();
+    const hint = String(body.hint || '').trim();
+    if (!text) {
+      res.status(400).json({ error: 'يرجى لصق النص أولاً' });
+      return;
+    }
+    try {
+      const result = await extractExcelFromText({ text, hint });
+      res.json({ success: true, ...result });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      const status = /غير مهيأ|API_KEY|PERMISSION_DENIED/i.test(msg) ? 403 : 500;
+      res.status(status).json({ error: msg });
+    }
+  });
+
+  app.post('/api/excel/import', upload.single('file'), async (req, res) => {
+    const file = req.file;
+    if (!file) {
+      res.status(400).json({ error: 'يرجى اختيار ملف إكسل (.xlsx, .xls, .csv)' });
+      return;
+    }
+    try {
+      const parsed = await importExcelBuffer({
+        buffer: file.buffer,
+        filename: file.originalname || 'workbook.xlsx',
+      });
+      res.json({ success: true, ...parsed });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      res.status(500).json({ error: `تعذر قراءة ملف الإكسل: ${msg}` });
+    }
+  });
+
+  app.post('/api/excel/export', async (req, res) => {
+    const body = req.body || {};
+    const fileName = String(body.fileName || 'ملف_إكسل').trim();
+    const sheets = Array.isArray(body.sheets) ? body.sheets : [];
+    try {
+      const { buffer, safeFileName } = await buildStyledExcelBuffer({ fileName, sheets });
+      const asciiFallback = safeFileName.replace(/[^\x20-\x7E]/g, '_') || 'excel_export';
+      const encodedName = encodeURIComponent(`${safeFileName}.xlsx`);
+      res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+      res.setHeader(
+        'Content-Disposition',
+        `attachment; filename="${asciiFallback}.xlsx"; filename*=UTF-8''${encodedName}`
+      );
+      res.send(buffer);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      res.status(500).json({ error: `فشل إنشاء ملف الإكسل: ${msg}` });
     }
   });
 
