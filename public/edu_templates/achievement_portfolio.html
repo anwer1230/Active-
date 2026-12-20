@@ -32,8 +32,9 @@
     --ach-text: #1a2420;
   }
 
-  * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  * { box-sizing: border-box; letter-spacing: 0; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
   html, body { -webkit-text-size-adjust: 100% !important; text-size-adjust: 100% !important; }
+  .en-track { direction: ltr; unicode-bidi: isolate; display: inline-block; letter-spacing: 1.8px !important; }
   body {
     font-family: 'Cairo', sans-serif;
     background: #e5e1d6;
@@ -62,13 +63,13 @@
     flex-direction: column;
   }
 
-  h1, h2, h3 { font-family: 'Amiri', serif; }
+  h1, h2, h3 { font-family: 'Amiri', serif; letter-spacing: 0 !important; }
 
   /* زخارف الزوايا الأكاديمية الموحدة */
   .acad-corner {
     position: absolute;
-    width: 66px;
-    height: 66px;
+    width: 54px;
+    height: 54px;
     pointer-events: none;
     z-index: 4;
     color: var(--ach-gold-soft);
@@ -113,19 +114,20 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding: 0 38px 10px;
-    border-bottom: 1.5px solid rgba(176, 138, 46, 0.5);
+    gap: 14px;
+    padding: 4px 50px 12px;
+    border-bottom: 1.5px solid rgba(176, 138, 46, 0.55);
     margin-bottom: 16px;
     flex-shrink: 0;
     position: relative;
     z-index: 5;
   }
   .acad-masthead-label {
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 800;
     color: var(--ach-green-mid);
-    letter-spacing: 0.3px;
+    letter-spacing: 0 !important;
+    line-height: 1.5;
   }
   .acad-masthead-year {
     font-size: 11.5px;
@@ -133,14 +135,17 @@
     color: var(--ach-gold);
     background: var(--ach-ivory);
     border: 1px solid rgba(176, 138, 46, 0.55);
-    padding: 2px 12px;
-    border-radius: 2px;
+    padding: 3px 12px;
+    border-radius: 3px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    letter-spacing: 0 !important;
   }
 
   .acad-folio-footer {
     margin-top: auto;
-    padding: 10px 38px 0;
-    border-top: 1.5px solid rgba(176, 138, 46, 0.45);
+    padding: 10px 50px 2px;
+    border-top: 1.5px solid rgba(176, 138, 46, 0.5);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -151,109 +156,192 @@
     flex-shrink: 0;
     position: relative;
     z-index: 5;
+    letter-spacing: 0 !important;
   }
   .acad-folio-num {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-width: 58px;
-    padding: 2px 12px;
+    padding: 3px 12px;
     border: 1px solid var(--ach-gold-soft);
     background: var(--ach-ivory);
     color: var(--ach-green-dark);
     font-weight: 800;
     font-size: 11.5px;
-    border-radius: 2px;
+    border-radius: 3px;
+    letter-spacing: 0 !important;
   }
 
-  /* ===== 1. الغلاف الأكاديمي الفاخر ===== */
+  /* ===== 1. الغلاف الأكاديمي الملكي الفاخر ===== */
   .page.cover {
     background:
-      radial-gradient(circle at 0% 0%, rgba(176, 138, 46, 0.14) 0%, transparent 34%),
-      radial-gradient(circle at 100% 100%, rgba(8, 62, 40, 0.12) 0%, transparent 36%),
-      linear-gradient(165deg, #fdfcf8 0%, #f5f2e8 52%, #edf3ee 100%);
+      radial-gradient(circle at 12% 8%, rgba(201, 166, 76, 0.24) 0%, transparent 32%),
+      radial-gradient(circle at 88% 92%, rgba(8, 62, 40, 0.22) 0%, transparent 36%),
+      linear-gradient(155deg, #f9f3e2 0%, #ede6d1 50%, #e1ece5 100%);
+  }
+  .page.cover .monograph-outer {
+    border: 5px solid #063320;
+    background: linear-gradient(145deg, #e7d4a0 0%, #c79f43 50%, #a87f24 100%);
+    padding: 7px;
+    border-radius: 8px;
+    box-shadow: inset 0 0 0 2px #fff8e6, 0 12px 28px rgba(4, 30, 19, 0.24);
   }
   .page.cover .monograph-inner {
     align-items: center;
     justify-content: space-between;
     text-align: center;
-    padding: 26px 34px 22px;
+    padding: 0;
+    border: 2.5px solid #063320;
+    border-radius: 4px;
     background:
-      radial-gradient(circle at 50% 42%, rgba(244, 234, 208, 0.35) 0%, transparent 56%),
-      repeating-linear-gradient(-45deg, transparent 0 32px, rgba(8, 62, 40, 0.018) 32px 33px),
-      #ffffff;
+      radial-gradient(circle at 50% 48%, rgba(244, 231, 195, 0.52) 0%, transparent 60%),
+      repeating-linear-gradient(45deg, transparent 0 30px, rgba(168, 127, 36, 0.045) 30px 31px),
+      linear-gradient(180deg, #fffdf8 0%, #faf6ea 55%, #f4f7f3 100%);
+    box-shadow: inset 0 0 0 5px #fffdf8, inset 0 0 0 6.5px rgba(184, 141, 46, 0.55);
   }
-  .cover-top-band {
+  .page.cover .acad-corner {
+    width: 50px;
+    height: 50px;
+    z-index: 6;
+  }
+  .page.cover .acad-corner.tl,
+  .page.cover .acad-corner.tr {
+    color: #e6c66d;
+    top: 10px;
+  }
+  .page.cover .acad-corner.tl { left: 10px; }
+  .page.cover .acad-corner.tr { right: 10px; }
+  .page.cover .acad-corner.bl,
+  .page.cover .acad-corner.br {
+    color: #b48b2c;
+    bottom: 10px;
+  }
+  .page.cover .acad-corner.bl { left: 10px; }
+  .page.cover .acad-corner.br { right: 10px; }
+
+  .cover-hero-band {
     width: 100%;
     position: relative;
     z-index: 5;
-    padding: 0 30px 14px;
-    border-bottom: 1.5px solid rgba(176, 138, 46, 0.55);
+    padding: 28px 66px 56px;
+    background:
+      radial-gradient(circle at 50% 100%, rgba(214, 178, 86, 0.24) 0%, transparent 56%),
+      repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.03) 0 18px, transparent 18px 36px),
+      linear-gradient(155deg, #031e13 0%, #094930 52%, #052b1c 100%);
+    border-bottom: 4px solid #c9a242;
+    box-shadow: 0 8px 22px rgba(4, 28, 18, 0.25), inset 0 -2px 0 rgba(255, 240, 194, 0.45);
   }
   .cover-ministry-line {
-    font-size: 14.5px;
+    font-size: 16.5px;
     font-weight: 800;
-    color: var(--ach-green-dark);
-    line-height: 1.9;
+    color: #fff6dc;
+    line-height: 1.85;
+    letter-spacing: 0 !important;
   }
   .cover-ministry-sub {
-    font-size: 13px;
+    font-size: 13.5px;
     font-weight: 700;
-    color: var(--ach-muted);
-    margin-top: 2px;
+    color: #d8c287;
+    margin-top: 4px;
+    line-height: 1.7;
+    letter-spacing: 0 !important;
   }
-  .cover-crest-wrap {
-    position: relative;
-    z-index: 5;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin: 18px 0 8px;
-  }
-  .cover-emblem {
-    width: 96px;
-    height: 96px;
-    border-radius: 50%;
-    background: linear-gradient(145deg, var(--ach-green-mid) 0%, var(--ach-green-dark) 100%);
-    border: 3px solid var(--ach-gold-soft);
-    box-shadow:
-      0 0 0 4px #ffffff,
-      0 0 0 6px var(--ach-gold-soft),
-      0 12px 26px rgba(8, 62, 40, 0.24);
+  .cover-gold-trim {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--ach-gold-light);
-    font-size: 40px;
+    gap: 10px;
+    width: 58%;
+    margin: 12px auto 0;
+    color: #e6c66d;
+    font-size: 11px;
+  }
+  .cover-gold-trim span.bar {
+    flex: 1;
+    height: 1.2px;
+    background: linear-gradient(90deg, transparent, #e6c66d, transparent);
+  }
+
+  .cover-body-stage {
+    flex: 1 1 auto;
+    width: 100%;
+    padding: 0 38px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 5;
+  }
+  .cover-crest-wrap {
+    position: relative;
+    z-index: 6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: -42px;
+    margin-bottom: 6px;
+  }
+  .cover-emblem {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, #fff3c7 0%, #d4ae4f 52%, #9a701a 100%);
+    border: 3px solid #052b1c;
+    box-shadow:
+      0 0 0 4px #fffdf8,
+      0 0 0 6.5px #c9a242,
+      0 12px 24px rgba(5, 43, 28, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #052b1c;
+    font-size: 36px;
+    line-height: 1;
   }
   .cover-edition-tag {
     margin-top: 16px;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 800;
-    color: var(--ach-gold);
-    letter-spacing: 0.8px;
-    padding: 4px 20px;
-    border-top: 1px solid rgba(176, 138, 46, 0.55);
-    border-bottom: 1px solid rgba(176, 138, 46, 0.55);
-    background: rgba(252, 250, 244, 0.85);
+    color: #6d4d0e;
+    letter-spacing: 0 !important;
+    padding: 6px 26px;
+    border-radius: 3px;
+    border: 1.5px solid #c9a242;
+    border-right: 4px solid #073a25;
+    border-left: 4px solid #073a25;
+    background: linear-gradient(180deg, #fffdf5 0%, #f7edd0 100%);
+    box-shadow: 0 3px 10px rgba(138, 102, 24, 0.12);
+    line-height: 1.5;
+  }
+  .cover-title-showcase {
+    width: 100%;
+    max-width: 92%;
+    margin: 10px auto 4px;
+    padding: 16px 24px 18px;
+    border-radius: 5px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(250, 242, 220, 0.65) 100%);
+    border: 1.5px solid rgba(190, 149, 52, 0.6);
+    box-shadow: 0 8px 22px rgba(7, 45, 29, 0.08);
   }
   .cover h1 {
     font-family: 'Amiri', serif;
-    font-size: 52px;
+    font-size: 54px;
     font-weight: 700;
-    color: var(--ach-green-dark);
-    margin: 14px 0 8px;
-    line-height: 1.25;
-    position: relative;
-    z-index: 5;
+    color: #052b1c;
+    margin: 0 0 8px;
+    line-height: 1.28;
+    letter-spacing: 0 !important;
+    text-shadow: 0 2px 0 rgba(201, 162, 66, 0.25);
   }
   .cover-lead {
     font-size: 16px;
     font-weight: 700;
-    color: var(--ach-muted);
-    margin: 0 0 18px;
-    position: relative;
-    z-index: 5;
+    color: #364d42;
+    margin: 0 auto 14px;
+    line-height: 1.7;
+    letter-spacing: 0 !important;
   }
   .cover-ornament-rule {
     display: flex;
@@ -261,73 +349,86 @@
     justify-content: center;
     gap: 12px;
     width: 72%;
-    margin: 0 auto 18px;
-    color: var(--ach-gold);
+    margin: 0 auto 16px;
+    color: #a87f24;
     font-size: 14px;
-    position: relative;
-    z-index: 5;
   }
   .cover-ornament-rule span.bar {
     flex: 1;
-    height: 1.5px;
-    background: linear-gradient(90deg, transparent, var(--ach-gold-soft), var(--ach-gold), var(--ach-gold-soft), transparent);
+    height: 1.8px;
+    background: linear-gradient(90deg, transparent, #d4ae4f, #8f6717, #d4ae4f, transparent);
   }
   .cover .year {
     display: inline-block;
-    font-size: 21px;
+    font-size: 20px;
     font-weight: 800;
-    color: #ffffff;
-    background: linear-gradient(135deg, var(--ach-green-mid) 0%, var(--ach-green-dark) 100%);
-    border: 2px solid var(--ach-gold-soft);
-    padding: 7px 34px;
-    border-radius: 3px;
-    box-shadow: 0 6px 18px rgba(8, 62, 40, 0.18);
-    margin-bottom: 24px;
-    position: relative;
-    z-index: 5;
+    color: #fff6dc;
+    background: linear-gradient(135deg, #0b5437 0%, #042518 100%);
+    border: 2px solid #d4ae4f;
+    padding: 8px 34px;
+    border-radius: 4px;
+    box-shadow: inset 0 0 0 2px rgba(255, 240, 194, 0.28), 0 8px 18px rgba(5, 43, 28, 0.22);
+    line-height: 1.45;
+    letter-spacing: 0 !important;
   }
   .cover .meta {
-    width: 88%;
-    margin: 0 auto;
-    background: linear-gradient(180deg, #fcfaf4 0%, #ffffff 100%);
-    border: 1.5px solid rgba(176, 138, 46, 0.65);
-    border-top: 4px solid var(--ach-green);
-    border-radius: 4px;
-    padding: 18px 26px;
-    position: relative;
-    z-index: 5;
-    box-shadow: 0 8px 22px rgba(8, 62, 40, 0.07);
+    width: 96%;
+    margin: 12px auto 0;
+    background: #fffefb;
+    border: 1.5px solid #c9a242;
+    border-top: 5px solid #073a25;
+    border-radius: 5px;
+    padding: 18px 26px 16px;
+    box-shadow: 0 10px 26px rgba(5, 43, 28, 0.1);
     text-align: right;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px 22px;
+    gap: 12px 26px;
   }
   .cover-meta-item {
-    border-bottom: 1px dashed rgba(176, 138, 46, 0.5);
-    padding-bottom: 8px;
+    border-bottom: 1px dashed rgba(176, 138, 46, 0.55);
+    padding-bottom: 9px;
   }
   .cover-meta-item.full {
     grid-column: 1 / -1;
     border-bottom: none;
-    padding-bottom: 0;
+    padding-bottom: 2px;
+    text-align: center;
+    background: linear-gradient(90deg, transparent, #f8f0d8 20%, #f8f0d8 80%, transparent);
+    border-radius: 3px;
+    padding-top: 7px;
   }
   .cover-meta-label {
-    font-size: 11.5px;
+    font-size: 11.8px;
     font-weight: 800;
-    color: var(--ach-gold);
+    color: #936a16;
     margin-bottom: 2px;
+    letter-spacing: 0 !important;
+    line-height: 1.5;
   }
   .cover-meta-value {
     font-size: 16.5px;
     font-weight: 800;
-    color: var(--ach-green-dark);
-    line-height: 1.45;
+    color: #06301f;
+    line-height: 1.5;
+    letter-spacing: 0 !important;
+  }
+  .cover-bottom-bar {
+    width: 100%;
+    padding: 12px 58px 18px;
+    border-top: 1.5px solid rgba(184, 141, 46, 0.55);
+    background: linear-gradient(180deg, rgba(247, 239, 214, 0.48) 0%, rgba(235, 243, 238, 0.65) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    z-index: 5;
   }
   .vision-badge {
-    width: 210px;
-    height: 76px;
-    margin: 24px auto 8px;
-    background: linear-gradient(135deg, var(--ach-green-dark) 0%, var(--ach-green-mid) 100%);
+    min-width: 224px;
+    padding: 10px 26px;
+    background: linear-gradient(135deg, #042518 0%, #0b5437 100%);
     color: #ffffff;
     display: flex;
     flex-direction: column;
@@ -335,31 +436,34 @@
     justify-content: center;
     font-weight: 900;
     font-size: 20px;
+    line-height: 1.3;
     border-radius: 4px;
-    border: 2px solid var(--ach-gold-soft);
-    letter-spacing: 1.5px;
-    box-shadow: 0 8px 18px rgba(8, 62, 40, 0.18);
-    position: relative;
-    z-index: 5;
+    border: 2px solid #d4ae4f;
+    box-shadow: inset 0 0 0 2px rgba(255, 240, 194, 0.25), 0 8px 18px rgba(5, 43, 28, 0.2);
   }
   .vision-badge small {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 2.2px;
-    color: var(--ach-gold-light);
-    margin-top: 2px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #f4df9d;
+    margin-top: 3px;
+    letter-spacing: 0 !important;
+    line-height: 1.4;
   }
   .cover-footer {
     width: 100%;
     text-align: center;
-    font-size: 11.5px;
-    color: var(--ach-muted);
-    border-top: 1.5px solid rgba(176, 138, 46, 0.5);
-    padding: 10px 30px 0;
+    font-size: 12px;
+    color: #214033;
     font-weight: 800;
-    letter-spacing: 0.4px;
-    position: relative;
-    z-index: 5;
+    line-height: 1.75;
+    letter-spacing: 0 !important;
+  }
+  .cover-footer-en {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #8f6717;
+    margin-top: 1px;
   }
 
   /* ===== 2. المقدمة الأكاديمية ===== */
@@ -1019,8 +1123,8 @@
   /* زخارف الزوايا الأربعة الذهبية */
   .cs-corner {
     position: absolute;
-    width: 66px;
-    height: 66px;
+    width: 54px;
+    height: 54px;
     pointer-events: none;
     z-index: 4;
     color: var(--cs-gold);
@@ -1036,14 +1140,15 @@
     z-index: 5;
     width: 100%;
     flex-shrink: 0;
-    padding: 0 44px 10px;
+    padding: 2px 52px 10px;
     border-bottom: 1.5px solid var(--cs-gold-55);
   }
   .cs-org-line {
     font-size: 12px;
     font-weight: 800;
     color: var(--cs-dark);
-    letter-spacing: 0.3px;
+    letter-spacing: 0 !important;
+    line-height: 1.6;
     margin-bottom: 9px;
   }
   .cs-title-crest {
@@ -1175,7 +1280,7 @@
     justify-content: space-between;
     gap: 14px;
     border-top: 1.5px solid var(--cs-gold-55);
-    padding: 10px 42px 0;
+    padding: 10px 52px 2px;
   }
   .cs-footer-note {
     flex: 1;
@@ -1807,58 +1912,63 @@
   <section class="page cover">
     <div class="monograph-outer">
       <div class="monograph-inner">
-        <svg class="acad-corner tl" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 60V12C4 7.5 7.5 4 12 4H60"/><path d="M12 52V18C12 14.7 14.7 12 18 12H52" stroke-opacity="0.72"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 24C20 24 24 20 24 12" stroke-width="1.6"/><path d="M4 34C10 34 14 30 14 24M34 4C34 10 30 14 24 14" stroke-opacity="0.75"/></svg>
-        <svg class="acad-corner tr" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 60V12C4 7.5 7.5 4 12 4H60"/><path d="M12 52V18C12 14.7 14.7 12 18 12H52" stroke-opacity="0.72"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 24C20 24 24 20 24 12" stroke-width="1.6"/><path d="M4 34C10 34 14 30 14 24M34 4C34 10 30 14 24 14" stroke-opacity="0.75"/></svg>
-        <svg class="acad-corner bl" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 60V12C4 7.5 7.5 4 12 4H60"/><path d="M12 52V18C12 14.7 14.7 12 18 12H52" stroke-opacity="0.72"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 24C20 24 24 20 24 12" stroke-width="1.6"/><path d="M4 34C10 34 14 30 14 24M34 4C34 10 30 14 24 14" stroke-opacity="0.75"/></svg>
-        <svg class="acad-corner br" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 60V12C4 7.5 7.5 4 12 4H60"/><path d="M12 52V18C12 14.7 14.7 12 18 12H52" stroke-opacity="0.72"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 24C20 24 24 20 24 12" stroke-width="1.6"/><path d="M4 34C10 34 14 30 14 24M34 4C34 10 30 14 24 14" stroke-opacity="0.75"/></svg>
+        <svg class="acad-corner tl" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 60V12C4 7.5 7.5 4 12 4H60"/><path d="M12 52V18C12 14.7 14.7 12 18 12H52" stroke-opacity="0.72"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 24C20 24 24 20 24 12" stroke-width="1.6"/></svg>
+        <svg class="acad-corner tr" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 60V12C4 7.5 7.5 4 12 4H60"/><path d="M12 52V18C12 14.7 14.7 12 18 12H52" stroke-opacity="0.72"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 24C20 24 24 20 24 12" stroke-width="1.6"/></svg>
+        <svg class="acad-corner bl" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 60V12C4 7.5 7.5 4 12 4H60"/><path d="M12 52V18C12 14.7 14.7 12 18 12H52" stroke-opacity="0.72"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 24C20 24 24 20 24 12" stroke-width="1.6"/></svg>
+        <svg class="acad-corner br" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 60V12C4 7.5 7.5 4 12 4H60"/><path d="M12 52V18C12 14.7 14.7 12 18 12H52" stroke-opacity="0.72"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 24C20 24 24 20 24 12" stroke-width="1.6"/></svg>
 
-        <div class="cover-top-band editable-area" contenteditable="true">
+        <div class="cover-hero-band editable-area" contenteditable="true">
           <div class="cover-ministry-line">المملكة العربية السعودية &bull; وزارة التعليم</div>
           <div class="cover-ministry-sub">الإدارة العامة للتعليم بمنطقة نجران &bull; مدرسة آمنة بنت عفان للطفولة المبكرة</div>
+          <div class="cover-gold-trim"><span class="bar"></span><span>❖</span><span class="bar"></span></div>
         </div>
 
-        <div class="cover-crest-wrap">
-          <div class="cover-emblem">✦</div>
-          <div class="cover-edition-tag editable-area" contenteditable="true">الوثيقة الرسمية المعتمدة للتوثيق المهني</div>
+        <div class="cover-body-stage">
+          <div class="cover-crest-wrap">
+            <div class="cover-emblem">✦</div>
+            <div class="cover-edition-tag editable-area" contenteditable="true">الوثيقة الرسمية المعتمدة للتوثيق المهني</div>
+          </div>
+
+          <div class="cover-title-showcase">
+            <h1 class="editable-area" contenteditable="true">ملف الإنجاز المهني</h1>
+            <p class="cover-lead editable-area" contenteditable="true">توثيق الرخصة المهنية، والشهادات المعتمدة، وشواهد التميّز التربوي</p>
+            <div class="cover-ornament-rule"><span class="bar"></span><span>❖</span><span class="bar"></span></div>
+            <div class="year editable-area" contenteditable="true">العام الدراسي ١٤٤٧ – ١٤٤٨ هـ</div>
+          </div>
+
+          <div class="meta editable-area" contenteditable="true">
+            <div class="cover-meta-item">
+              <div class="cover-meta-label">إعداد المعلمة</div>
+              <div class="cover-meta-value">أ. أسماء ياسين شامي الخيري</div>
+            </div>
+            <div class="cover-meta-item">
+              <div class="cover-meta-label">التخصص والرتبة</div>
+              <div class="cover-meta-value">اللغة العربية &bull; معلم ممارس</div>
+            </div>
+            <div class="cover-meta-item">
+              <div class="cover-meta-label">مديرة المدرسة</div>
+              <div class="cover-meta-value">أ. البتول آل دويس</div>
+            </div>
+            <div class="cover-meta-item">
+              <div class="cover-meta-label">الجهة التعليمية</div>
+              <div class="cover-meta-value">تعليم نجران &bull; آمنة بنت عفان</div>
+            </div>
+            <div class="cover-meta-item full">
+              <div class="cover-meta-label">مرجعية التوثيق</div>
+              <div class="cover-meta-value">متوافق مع معايير الجودة التربوية ومستهدفات رؤية المملكة ٢٠٣٠</div>
+            </div>
+          </div>
         </div>
 
-        <div>
-          <h1 class="editable-area" contenteditable="true">ملف الإنجاز المهني</h1>
-          <p class="cover-lead editable-area" contenteditable="true">توثيق الرخصة المهنية، والشهادات المعتمدة، وشواهد التميّز التربوي</p>
-          <div class="cover-ornament-rule"><span class="bar"></span><span>❖</span><span class="bar"></span></div>
-          <div class="year editable-area" contenteditable="true">العام الدراسي ١٤٤٧ – ١٤٤٨ هـ</div>
-        </div>
-
-        <div class="meta editable-area" contenteditable="true">
-          <div class="cover-meta-item">
-            <div class="cover-meta-label">إعداد المعلمة</div>
-            <div class="cover-meta-value">أ. أسماء ياسين شامي الخيري</div>
+        <div class="cover-bottom-bar">
+          <div class="vision-badge">
+            <span class="en-track" dir="ltr">VISION 2030</span>
+            <small>رؤية السعودية</small>
           </div>
-          <div class="cover-meta-item">
-            <div class="cover-meta-label">التخصص والرتبة</div>
-            <div class="cover-meta-value">اللغة العربية &bull; معلم ممارس</div>
+          <div class="cover-footer editable-area" contenteditable="true">
+            المملكة العربية السعودية — وزارة التعليم
+            <span class="cover-footer-en en-track" dir="ltr">MINISTRY OF EDUCATION</span>
           </div>
-          <div class="cover-meta-item">
-            <div class="cover-meta-label">مديرة المدرسة</div>
-            <div class="cover-meta-value">أ. البتول آل دويس</div>
-          </div>
-          <div class="cover-meta-item">
-            <div class="cover-meta-label">الجهة التعليمية</div>
-            <div class="cover-meta-value">تعليم نجران &bull; آمنة بنت عفان</div>
-          </div>
-          <div class="cover-meta-item full">
-            <div class="cover-meta-label">مرجعية التوثيق</div>
-            <div class="cover-meta-value">متوافق مع معايير الجودة التربوية ومستهدفات رؤية المملكة ٢٠٣٠</div>
-          </div>
-        </div>
-
-        <div class="vision-badge">
-          <span>VISION 2030</span>
-          <small>رؤية السعودية</small>
-        </div>
-
-        <div class="cover-footer editable-area" contenteditable="true">
-          المملكة العربية السعودية — وزارة التعليم &nbsp;|&nbsp; MINISTRY OF EDUCATION
         </div>
       </div>
     </div>
@@ -2316,7 +2426,7 @@
 
 <script>
 const ACHIEVEMENT_STORAGE_KEY = 'achievement_portfolio_data_v1';
-const DEFAULT_CONTENT_VERSION = '2026-12-20-v4';
+const DEFAULT_CONTENT_VERSION = '2026-12-20-v5';
 const CANVA_SELECTED_STORAGE_KEY = 'edu_canva_selected_achievement_v1';
 const CANVA_ACTIVE_STORAGE_KEY = 'edu_canva_active_achievement_v1';
 const CANVA_CATALOG_CACHE_KEY = 'edu_canva_catalog_cache_v2';
