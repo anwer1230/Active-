@@ -33,6 +33,7 @@ import {
 type EduToolId =
   | 'performance_portfolio'
   | 'performance_witnesses'
+  | 'achievement_portfolio'
   | 'school_reports'
   | 'custom_reports'
   | 'exam_editor'
@@ -124,6 +125,17 @@ const EDU_TOOLS: EduToolConfig[] = [
     headerGradient: 'linear-gradient(135deg, #6d5ca0, #8b7cb5)',
     supportsPrintActions: true,
     icon: Award,
+  },
+  {
+    id: 'achievement_portfolio',
+    title: 'ملف الإنجاز المهني',
+    shortTitle: 'ملف الإنجاز',
+    description: 'ملف الإنجاز المهني المتكامل قابل للتعديل وإضافة الصور والشواهد وباركود QR وتصدير PDF والطباعة',
+    path: '/achievement_portfolio',
+    accentHex: '#0b6b3a',
+    headerGradient: 'linear-gradient(135deg, #0b6b3a, #8a6a1f)',
+    supportsPrintActions: true,
+    icon: Sparkles,
   },
   {
     id: 'school_reports',
@@ -1312,7 +1324,7 @@ export default function App() {
                     </>
                   )}
 
-                  {activeTool.id === 'performance_portfolio' && (
+                  {(activeTool.id === 'performance_portfolio' || activeTool.id === 'achievement_portfolio') && (
                     <button
                       type="button"
                       onClick={() => callFrameAction('openModelUploadModal')}

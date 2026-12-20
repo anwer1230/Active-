@@ -966,6 +966,7 @@ async function startServer() {
 
   app.get(['/performance_portfolio', '/performance_portfolio/'], serveEduHtml('performance_portfolio.html'));
   app.get(['/performance_witnesses', '/performance_witnesses/'], serveEduHtml('performance_witnesses.html'));
+  app.get(['/achievement_portfolio', '/achievement_portfolio/'], serveEduHtml('achievement_portfolio.html'));
   app.get(['/school_reports', '/school_reports/'], serveEduHtml('school_reports.html'));
   app.get(['/custom_reports', '/custom_reports/'], serveEduHtml('custom_reports.html'));
   app.get(['/activities_portfolio', '/activities_portfolio/', '/school_activities_cards', '/school_activities_cards/'], serveEduHtml('activities_portfolio.html'));

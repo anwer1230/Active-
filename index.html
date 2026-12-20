@@ -296,6 +296,7 @@
             <nav class="sp-nav-links" aria-label="التنقل السريع للأدوات">
               <button type="button" class="sp-nav-btn" onclick="spOpenTool('performance_portfolio')">ملف الأداء</button>
               <button type="button" class="sp-nav-btn" onclick="spOpenTool('performance_witnesses')">شواهد الأداء</button>
+              <button type="button" class="sp-nav-btn" onclick="spOpenTool('achievement_portfolio')">ملف الإنجاز</button>
               <button type="button" class="sp-nav-btn" onclick="spOpenTool('school_reports')">التقارير والشواهد</button>
               <button type="button" class="sp-nav-btn" onclick="spOpenTool('exam_editor')">محرر الاختبارات</button>
               <button type="button" class="sp-nav-btn" onclick="spOpenTool('activities_portfolio')">الأنشطة والتنفيذ</button>
@@ -459,6 +460,15 @@
             icon: '🏅',
             actions: true,
           },
+          achievement_portfolio: {
+            title: 'ملف الإنجاز',
+            desc: 'ملف الإنجاز المهني المتكامل قابل للتعديل وإضافة الصور والشواهد وباركود QR وتصدير PDF والطباعة',
+            path: '/achievement_portfolio',
+            color: '#0b6b3a',
+            grad: 'linear-gradient(135deg,#0b6b3a,#8a6a1f)',
+            icon: '🌟',
+            actions: true,
+          },
           school_reports: {
             title: 'ملف التقارير والبرامج التربوية والأنشطة المدرسية',
             desc: 'تقارير البرامج والأنشطة بالصور وباركود QR وإدارة الصفحات وتصدير PDF',
@@ -605,7 +615,7 @@
           const grid = document.getElementById('spEduToolsGrid');
           const modalGrid = document.getElementById('spAllModalGrid');
           if (!grid) return;
-          const eduKeys = ['performance_portfolio', 'performance_witnesses', 'school_reports', 'exam_editor', 'activities_portfolio'];
+          const eduKeys = ['performance_portfolio', 'performance_witnesses', 'achievement_portfolio', 'school_reports', 'exam_editor', 'activities_portfolio'];
           grid.innerHTML = eduKeys.map((k) => {
             const t = TOOLS[k];
             return `<div class="sp-tool-card">

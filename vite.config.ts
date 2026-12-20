@@ -29,6 +29,7 @@ export default defineConfig(() => {
           const templateRoutes: Array<[string, string]> = [
             ['performance_portfolio', 'edu_templates/performance_portfolio.html'],
             ['performance_witnesses', 'edu_templates/performance_witnesses.html'],
+            ['achievement_portfolio', 'edu_templates/achievement_portfolio.html'],
             ['school_reports', 'edu_templates/school_reports.html'],
             ['activities_portfolio', 'edu_templates/activities_portfolio.html'],
             ['school_activities_cards', 'edu_templates/activities_portfolio.html'],

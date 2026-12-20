@@ -1946,6 +1946,7 @@ def dispatch_api(method: str, path: str, body: Dict[str, Any], query: Dict[str, 
     edu_routes = {
         "/performance_portfolio": "performance_portfolio.html",
         "/performance_witnesses": "performance_witnesses.html",
+        "/achievement_portfolio": "achievement_portfolio.html",
         "/school_reports": "school_reports.html",
         "/activities_portfolio": "activities_portfolio.html",
         "/school_activities_cards": "activities_portfolio.html",
