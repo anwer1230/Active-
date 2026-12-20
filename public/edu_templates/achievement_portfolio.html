@@ -1007,332 +1007,239 @@
   .uploaded-model-page.full-bleed-model { padding: 0; margin: -18mm; }
   .uploaded-model-page.full-bleed-model .uploaded-model-frame { border: none; border-radius: 0; padding: 0; }
 
-  /* ===== صفحات عرض الشهادات الرسمية المزخرفة (طراز أكاديمي ملكي موحّد) ===== */
+  /* ===== صفحات عرض الشهادات بتصميم الورد والرقّ الفاخر (مطابق لصفحة الخاتمة) ===== */
   .page.cert-showcase {
-    padding: 11mm;
+    padding: 0 !important;
+    width: 210mm;
     height: 297mm;
     min-height: 297mm;
-    --cs-primary: #083e28;
-    --cs-dark: #05291a;
-    --cs-gold: #b58f31;
-    --cs-gold-light: #f4e8c5;
-    --cs-tint: #f8f6ef;
-    --cs-gold-18: rgba(181, 143, 49, 0.14);
-    --cs-gold-45: rgba(181, 143, 49, 0.45);
-    --cs-gold-55: rgba(181, 143, 49, 0.58);
-    --cs-gold-32: rgba(181, 143, 49, 0.30);
-    --cs-gold-04: rgba(181, 143, 49, 0.032);
-    --cs-primary-13: rgba(8, 62, 40, 0.10);
-    --cs-primary-30: rgba(8, 62, 40, 0.24);
-    --cs-primary-45: rgba(8, 62, 40, 0.42);
-    background:
-      radial-gradient(circle at 0% 0%, var(--cs-gold-18) 0%, transparent 32%),
-      radial-gradient(circle at 100% 0%, var(--cs-primary-13) 0%, transparent 30%),
-      radial-gradient(circle at 0% 100%, var(--cs-primary-13) 0%, transparent 30%),
-      radial-gradient(circle at 100% 100%, var(--cs-gold-18) 0%, transparent 32%),
-      linear-gradient(165deg, #fdfcf8 0%, var(--cs-tint) 50%, #fdfcf8 100%);
+    max-height: 297mm;
+    position: relative;
+    overflow: hidden;
+    background: #f5ebd1;
+    display: block;
   }
-  .page.cert-showcase.theme-etec {
-    --cs-primary: #0b4f5c;
-    --cs-dark: #07333d;
-    --cs-tint: #f3f7f7;
-    --cs-primary-13: rgba(11, 79, 92, 0.10);
-    --cs-primary-30: rgba(11, 79, 92, 0.24);
-    --cs-primary-45: rgba(11, 79, 92, 0.42);
-  }
-  .page.cert-showcase.theme-emerald {
-    --cs-primary: #083e28;
-    --cs-dark: #05291a;
-    --cs-tint: #f4f7f3;
-    --cs-primary-13: rgba(8, 62, 40, 0.10);
-    --cs-primary-30: rgba(8, 62, 40, 0.24);
-    --cs-primary-45: rgba(8, 62, 40, 0.42);
-  }
-  .page.cert-showcase.theme-rose {
-    --cs-primary: #6d1f3c;
-    --cs-dark: #491227;
-    --cs-tint: #f9f4f5;
-    --cs-primary-13: rgba(109, 31, 60, 0.09);
-    --cs-primary-30: rgba(109, 31, 60, 0.24);
-    --cs-primary-45: rgba(109, 31, 60, 0.42);
-  }
-  .page.cert-showcase.theme-royal {
-    --cs-primary: #162b5c;
-    --cs-dark: #0d1a3a;
-    --cs-tint: #f3f5f9;
-    --cs-primary-13: rgba(22, 43, 92, 0.10);
-    --cs-primary-30: rgba(22, 43, 92, 0.25);
-    --cs-primary-45: rgba(22, 43, 92, 0.42);
-  }
-  .page.cert-showcase.theme-orchid {
-    --cs-primary: #4c1d5e;
-    --cs-dark: #31103f;
-    --cs-tint: #f7f4f8;
-    --cs-primary-13: rgba(76, 29, 94, 0.09);
-    --cs-primary-30: rgba(76, 29, 94, 0.24);
-    --cs-primary-45: rgba(76, 29, 94, 0.42);
-  }
-  .page.cert-showcase.theme-amber {
-    --cs-primary: #6b3410;
-    --cs-dark: #472108;
-    --cs-tint: #faf6f0;
-    --cs-primary-13: rgba(107, 52, 16, 0.09);
-    --cs-primary-30: rgba(107, 52, 16, 0.24);
-    --cs-primary-45: rgba(107, 52, 16, 0.42);
-  }
-  .page.cert-showcase.theme-plum {
-    --cs-primary: #5e1738;
-    --cs-dark: #3c0c23;
-    --cs-tint: #f8f3f5;
-    --cs-primary-13: rgba(94, 23, 56, 0.09);
-    --cs-primary-30: rgba(94, 23, 56, 0.24);
-    --cs-primary-45: rgba(94, 23, 56, 0.42);
+  .cs-bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    z-index: 0;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
   }
 
-  .cs-outer-frame {
-    position: relative;
-    flex: 1 1 auto;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    padding: 7px;
-    border-radius: 6px;
-    border: 4px solid var(--cs-primary);
-    background: #fcfaf4;
-    box-shadow: inset 0 0 0 2px var(--cs-gold-light);
-  }
-  .cs-inner-frame {
-    position: relative;
-    flex: 1 1 auto;
-    width: 100%;
-    height: 100%;
+  /* طبقة اسم الشهادة فوق شريط الرقّ (تغطي كلمة الخاتمة فقط وتُبقي أطراف الرقّ والورود الأصلية) */
+  .cs-scroll-patch {
+    position: absolute;
+    top: 15.1%;
+    left: 29.8%;
+    width: 40.4%;
+    height: 11.4%;
+    z-index: 3;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    padding: 18px 24px 16px;
-    border-radius: 3px;
-    border: 2px solid var(--cs-gold);
-    background:
-      repeating-linear-gradient(45deg, transparent 0 28px, var(--cs-gold-04) 28px 29px),
-      #ffffff;
-    box-shadow: inset 0 0 0 4px #ffffff, inset 0 0 0 5px var(--cs-gold-45);
-    overflow: hidden;
-  }
-
-  /* زخارف الزوايا الأربعة الذهبية */
-  .cs-corner {
-    position: absolute;
-    width: 54px;
-    height: 54px;
-    pointer-events: none;
-    z-index: 4;
-    color: var(--cs-gold);
-  }
-  .cs-corner.tr { top: 6px; right: 6px; transform: scaleX(-1); }
-  .cs-corner.tl { top: 6px; left: 6px; }
-  .cs-corner.br { bottom: 6px; right: 6px; transform: scale(-1, -1); }
-  .cs-corner.bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
-
-  .cs-top-header {
-    text-align: center;
-    position: relative;
-    z-index: 5;
-    width: 100%;
-    flex-shrink: 0;
-    padding: 2px 52px 10px;
-    border-bottom: 1.5px solid var(--cs-gold-55);
-  }
-  .cs-org-line {
-    font-size: 12px;
-    font-weight: 800;
-    color: var(--cs-dark);
-    letter-spacing: 0 !important;
-    line-height: 1.6;
-    margin-bottom: 9px;
-  }
-  .cs-title-crest {
-    display: inline-flex;
-    align-items: center;
     justify-content: center;
-    gap: 12px;
-    padding: 8px 30px;
-    border-radius: 3px;
-    background: linear-gradient(135deg, var(--cs-primary) 0%, var(--cs-dark) 100%);
-    color: #ffffff;
-    border: 2px solid var(--cs-gold);
-    box-shadow: inset 0 0 0 2px rgba(244, 232, 197, 0.35), 0 6px 16px var(--cs-primary-30);
-    margin: 2px auto 9px;
-    max-width: 96%;
-  }
-  .cs-title-crest .cs-star {
-    color: var(--cs-gold-light);
-    font-size: 13px;
-    flex-shrink: 0;
+    text-align: center;
+    padding: 4px 10px;
+    background: linear-gradient(180deg, #eedcb8 0%, #f8f0da 20%, #fcf6e5 52%, #f5e9cc 84%, #ead4ae 100%);
+    border-radius: 6px;
+    box-shadow: 0 0 7px 4px #f5ebd2;
   }
   .cs-title-text {
     font-family: 'Amiri', serif;
     font-size: 24px;
     font-weight: 700;
-    line-height: 1.35;
+    line-height: 1.32;
     margin: 0;
-    color: #ffffff;
+    color: #543214;
+    letter-spacing: 0 !important;
+    text-shadow: 0 1px 0 rgba(255, 250, 236, 0.9);
   }
-  .cs-subtitle-pill {
-    display: inline-block;
-    margin-top: 3px;
-    font-size: 12.2px;
-    font-weight: 700;
-    color: var(--cs-dark);
-    background: #fcfaf4;
-    border-top: 1px solid var(--cs-gold);
-    border-bottom: 1px solid var(--cs-gold);
-    border-right: 3px solid var(--cs-primary);
-    border-left: 3px solid var(--cs-primary);
-    border-radius: 2px;
-    padding: 4px 20px;
+  .cs-title-text.compact {
+    font-size: 21px;
+    line-height: 1.28;
   }
 
-  /* إطار العرض المتحفي المزدوج */
-  .cs-art-stage {
-    flex: 1 1 auto;
-    width: 100%;
-    min-height: 168mm;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px 8px;
-    position: relative;
-    z-index: 5;
+  /* السطر التوضيحي الأنيق أسفل الرقّ مباشرة */
+  .cs-caption-strip {
+    position: absolute;
+    top: 28.4%;
+    left: 11%;
+    right: 11%;
+    z-index: 4;
+    text-align: center;
+    pointer-events: auto;
   }
-  .cs-ornate-mat {
-    position: relative;
-    max-width: 100%;
-    padding: 11px;
-    border-radius: 4px;
-    background: linear-gradient(145deg, #fdfbf4 0%, #f3e6c4 48%, #d8bc73 100%);
-    border: 2.5px solid var(--cs-gold);
+  .cs-caption-pill {
+    display: inline-block;
+    font-family: 'Cairo', sans-serif;
+    font-size: 11.2px;
+    font-weight: 800;
+    color: #5b3a1a;
+    background: #fcf7e8;
+    border-top: 1px solid #c3a579;
+    border-bottom: 1px solid #c3a579;
+    border-right: 3px solid #9d5b61;
+    border-left: 3px solid #9d5b61;
+    border-radius: 2px;
+    padding: 2px 16px;
+    line-height: 1.5;
+    letter-spacing: 0 !important;
+    box-shadow: 0 2px 6px rgba(92, 58, 26, 0.08);
+  }
+
+  /* الإطار المزخرف للشهادة المكبّرة (بدلاً من مربع شكراً لطيب المتابعة) */
+  .cs-cartouche {
+    position: absolute;
+    z-index: 4;
+    background: linear-gradient(180deg, #fffdf8 0%, #fcf6e8 100%);
+    border: 2.5px solid #9a794c;
+    border-radius: 10px;
+    padding: 8px;
     box-shadow:
-      0 14px 32px rgba(10, 22, 18, 0.22),
-      0 0 0 4px #ffffff,
-      0 0 0 6.5px var(--cs-primary),
-      inset 0 2px 5px rgba(255, 255, 255, 0.85);
+      0 10px 26px rgba(72, 44, 18, 0.2),
+      inset 0 0 0 4px #fffdf8,
+      inset 0 0 0 5.5px #cdb387;
     display: flex;
     align-items: center;
     justify-content: center;
   }
-  .cs-ornate-mat::before,
-  .cs-ornate-mat::after {
+  .cs-cartouche::before,
+  .cs-cartouche::after {
     content: '❖';
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
-    background: #ffffff;
-    color: var(--cs-gold);
-    border: 1.5px solid var(--cs-gold);
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
-    width: 22px;
-    height: 22px;
+    background: #fffdf8;
+    border: 1.8px solid #9a794c;
+    color: #8c6432;
     font-size: 11px;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
-    z-index: 3;
+    box-shadow: 0 2px 5px rgba(72, 44, 18, 0.14);
+    z-index: 5;
   }
-  .cs-ornate-mat::before { top: -12px; }
-  .cs-ornate-mat::after { bottom: -12px; }
+  .cs-cartouche::before { top: -13px; }
+  .cs-cartouche::after { bottom: -13px; }
 
-  .cs-mat-inner {
+  .cs-cartouche.is-landscape {
+    top: 32.8%;
+    left: 7.5%;
+    right: 7.5%;
+    height: 31.2%;
+  }
+  .cs-cartouche.is-portrait {
+    top: 32.4%;
+    left: 16%;
+    right: 16%;
+    height: 58.6%;
+  }
+
+  .cs-cartouche-inner {
+    width: 100%;
+    height: 100%;
     background: #ffffff;
-    padding: 6px;
-    border-radius: 2px;
-    border: 1.5px solid var(--cs-primary-45);
+    border: 1px solid #d4bf98;
+    border-radius: 5px;
+    padding: 4px;
     display: flex;
     align-items: center;
     justify-content: center;
-    max-width: 100%;
+    overflow: hidden;
   }
   .cs-cert-img {
     display: block;
+    max-width: 100%;
+    max-height: 100%;
     width: auto;
     height: auto;
-    max-width: 100%;
-    max-height: 194mm;
     object-fit: contain;
-    border-radius: 2px;
+    border-radius: 3px;
     cursor: zoom-in;
   }
-  .cs-cert-img.landscape {
+  .cs-cartouche.is-landscape .cs-cert-img {
     width: 100%;
-    max-width: 162mm;
-    height: auto;
-    max-height: 168mm;
+    height: 100%;
+    object-fit: contain;
+  }
+  .cs-cartouche.is-portrait .cs-cert-img {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
   }
 
-  .cs-footer {
-    width: 100%;
-    flex-shrink: 0;
-    position: relative;
+  /* رقم الصفحة الهادئ أسفل الوسط بين باقات الورد */
+  .cs-folio-tag {
+    position: absolute;
+    bottom: 2.2%;
+    left: 50%;
+    transform: translateX(-50%);
     z-index: 5;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    border-top: 1.5px solid var(--cs-gold-55);
-    padding: 10px 52px 2px;
-  }
-  .cs-footer-note {
-    flex: 1;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--ach-muted);
-    line-height: 1.65;
-    text-align: center;
-  }
-  .cs-seal-badge {
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    flex-shrink: 0;
-    border: 2.5px double var(--cs-gold);
-    background: radial-gradient(circle at 30% 30%, #fffdf5, var(--cs-gold-light) 65%, var(--cs-gold) 100%);
-    color: var(--cs-dark);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: 9.5px;
-    font-weight: 900;
-    line-height: 1.2;
-    box-shadow: 0 3px 10px var(--cs-gold-32);
-  }
-  .cs-page-folio {
-    min-width: 54px;
-    padding: 3px 10px;
-    text-align: center;
-    font-size: 11.5px;
-    font-weight: 800;
-    color: var(--cs-dark);
-    background: #fcfaf4;
-    border: 1px solid var(--cs-gold);
-    border-radius: 2px;
-    flex-shrink: 0;
-  }
-  .cs-ornament-divider {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    color: var(--cs-gold);
+    padding: 2px 14px;
+    border-radius: 3px;
+    background: #fcf6e5;
+    border: 1.5px solid #b59162;
+    color: #543214;
+    font-family: 'Cairo', sans-serif;
     font-size: 11px;
-    margin: 2px 0 3px;
+    font-weight: 800;
+    line-height: 1.45;
+    letter-spacing: 0 !important;
+    box-shadow: 0 2px 6px rgba(72, 44, 18, 0.14);
+    white-space: nowrap;
   }
-  .cs-ornament-divider span.line {
-    height: 1px;
-    width: 68px;
-    background: linear-gradient(90deg, transparent, var(--cs-gold), transparent);
-    display: inline-block;
+
+  /* ===== 12. صفحة الخاتمة الكاملة ===== */
+  .page.closing-page {
+    padding: 0 !important;
+    width: 210mm;
+    height: 297mm;
+    min-height: 297mm;
+    max-height: 297mm;
+    position: relative;
+    overflow: hidden;
+    background: #f5ebd1;
+    display: block;
+  }
+  .closing-full-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    cursor: zoom-in;
+  }
+  .closing-folio-tag {
+    position: absolute;
+    bottom: 2.2%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    padding: 2px 14px;
+    border-radius: 3px;
+    background: #fcf6e5;
+    border: 1.5px solid #b59162;
+    color: #543214;
+    font-family: 'Cairo', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.45;
+    letter-spacing: 0 !important;
+    box-shadow: 0 2px 6px rgba(72, 44, 18, 0.14);
+    white-space: nowrap;
   }
 
   /* ===== شريط الأدوات الرئيسي ===== */
@@ -1594,7 +1501,15 @@
   body.pdf-exporting .pages-wrap { width: 794px !important; margin: 0 !important; padding: 0 !important; }
   body.pdf-exporting .page {
     width: 794px !important; min-width: 794px !important; max-width: 794px !important;
-    height: 1123px !important; min-height: 1123px !important; box-shadow: none !important; margin: 0 !important; transform: none !important;
+    height: 1123px !important; min-height: 1123px !important; max-height: 1123px !important;
+    box-shadow: none !important; margin: 0 !important; transform: none !important;
+    overflow: hidden !important;
+  }
+  body.pdf-exporting .page.cert-showcase,
+  body.pdf-exporting .page.closing-page {
+    padding: 0 !important;
+    display: block !important;
+    position: relative !important;
   }
   body.pdf-exporting .edit-only,
   body.pdf-exporting .page-tools-bar,
@@ -1607,8 +1522,13 @@
   body.pdf-exporting .editable-area, body.pdf-exporting [contenteditable] { box-shadow: none !important; outline: none !important; }
 
   @media print {
+    *, *::before, *::after {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      color-adjust: exact !important;
+    }
     html, body {
-      width: 210mm !important; min-width: 210mm !important;
+      width: 210mm !important; min-width: 210mm !important; max-width: 210mm !important;
       background: #fff !important; padding: 0 !important; margin: 0 !important;
     }
     .toolbar, .preview-bar, .preview-page-badge, .pdf-overlay, .pdf-ready-banner,
@@ -1618,11 +1538,27 @@
     .page {
       margin: 0 !important; box-shadow: none !important;
       width: 210mm !important; min-width: 210mm !important; max-width: 210mm !important;
-      height: 296mm !important; min-height: 296mm !important; page-break-after: always; break-after: page; transform: none !important;
+      height: 297mm !important; min-height: 297mm !important; max-height: 297mm !important;
+      page-break-after: always !important; break-after: page !important;
+      page-break-inside: avoid !important; break-inside: avoid !important;
+      overflow: hidden !important; transform: none !important;
+    }
+    .page.cert-showcase, .page.closing-page {
+      padding: 0 !important;
+      display: block !important;
+      position: relative !important;
+    }
+    .cs-bg-img, .closing-full-img {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      display: block !important;
+      visibility: visible !important;
     }
     .page:last-child { page-break-after: auto !important; break-after: auto !important; }
     .editable-area, [contenteditable] { outline: none !important; box-shadow: none !important; }
-    @page { size: A4; margin: 0; }
+    @page { size: A4 portrait; margin: 0; }
   }
 
   html.embedded-mode .toolbar { display: none !important; }
@@ -1663,7 +1599,7 @@
   <button type="button" onclick="printDocument()">🖨️ طباعة مباشرة</button>
   <button type="button" id="btnZoomFit" class="zoom-btn active" onclick="setPreviewZoom('fit')">🔍 ملائمة للشاشة</button>
   <button type="button" id="btnZoomFull" class="zoom-btn" onclick="setPreviewZoom('full')">🔍 100% A4</button>
-  <span class="page-counter" id="previewPageCounter">إجمالي الصفحات: 11 صفحة A4</span>
+  <span class="page-counter" id="previewPageCounter">إجمالي الصفحات: 12 صفحة A4</span>
 </div>
 
 <!-- شاشة تقدم تصدير PDF -->
@@ -2018,7 +1954,7 @@
 
         <div class="acad-folio-footer">
           <span class="editable-area" contenteditable="true">الإدارة العامة للتعليم بمنطقة نجران</span>
-          <span class="acad-folio-num">٢ / ١١</span>
+          <span class="acad-folio-num">٢ / ١٢</span>
         </div>
       </div>
     </div>
@@ -2117,7 +2053,7 @@
 
         <div class="acad-folio-footer">
           <span class="editable-area" contenteditable="true">مدرسة آمنة بنت عفان للطفولة المبكرة</span>
-          <span class="acad-folio-num">٣ / ١١</span>
+          <span class="acad-folio-num">٣ / ١٢</span>
         </div>
       </div>
     </div>
@@ -2157,276 +2093,142 @@
 
         <div class="acad-folio-footer">
           <span class="editable-area" contenteditable="true">وزارة التعليم &bull; المملكة العربية السعودية</span>
-          <span class="acad-folio-num">٤ / ١١</span>
+          <span class="acad-folio-num">٤ / ١٢</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 5. الرخصة المهنية التعليمية (صفحة كاملة مزخرفة) -->
-  <section class="page cert-showcase theme-etec">
-    <div class="cs-outer-frame">
-      <div class="cs-inner-frame">
-        <svg class="cs-corner tl" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 60V12C4 7.5 7.5 4 12 4H60"/><path d="M12 52V18C12 14.7 14.7 12 18 12H52" stroke-opacity="0.72"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 24C20 24 24 20 24 12" stroke-width="1.6"/><path d="M4 34C10 34 14 30 14 24M34 4C34 10 30 14 24 14" stroke-opacity="0.75"/></svg>
-        <svg class="cs-corner tr" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 60V12C4 7.5 7.5 4 12 4H60"/><path d="M12 52V18C12 14.7 14.7 12 18 12H52" stroke-opacity="0.72"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 24C20 24 24 20 24 12" stroke-width="1.6"/><path d="M4 34C10 34 14 30 14 24M34 4C34 10 30 14 24 14" stroke-opacity="0.75"/></svg>
-        <svg class="cs-corner bl" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 60V12C4 7.5 7.5 4 12 4H60"/><path d="M12 52V18C12 14.7 14.7 12 18 12H52" stroke-opacity="0.72"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 24C20 24 24 20 24 12" stroke-width="1.6"/><path d="M4 34C10 34 14 30 14 24M34 4C34 10 30 14 24 14" stroke-opacity="0.75"/></svg>
-        <svg class="cs-corner br" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 60V12C4 7.5 7.5 4 12 4H60"/><path d="M12 52V18C12 14.7 14.7 12 18 12H52" stroke-opacity="0.72"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 24C20 24 24 20 24 12" stroke-width="1.6"/><path d="M4 34C10 34 14 30 14 24M34 4C34 10 30 14 24 14" stroke-opacity="0.75"/></svg>
-
-        <div class="cs-top-header">
-          <div class="cs-org-line editable-area" contenteditable="true">المملكة العربية السعودية &bull; هيئة تقويم التعليم والتدريب &bull; وزارة التعليم</div>
-          <div class="cs-title-crest">
-            <span class="cs-star">✦</span>
-            <h2 class="cs-title-text editable-area" contenteditable="true">الرخصة المهنية التعليمية (معلم ممارس)</h2>
-            <span class="cs-star">✦</span>
-          </div>
-          <div class="cs-ornament-divider"><span class="line"></span><span>❖</span><span class="line"></span></div>
-          <div class="cs-subtitle-pill editable-area" contenteditable="true">الأستاذة: أسماء ياسين شامي الخيري &bull; التخصص: اللغة العربية &bull; صالحة حتى ٢٠٢٨/٠٦/٠١ م</div>
-        </div>
-
-        <div class="cs-art-stage">
-          <div class="cs-ornate-mat">
-            <div class="cs-mat-inner">
-              <img class="cs-cert-img landscape" loading="eager" decoding="sync" src="/assets/aistudio/IMG-20261219-WA0071_1ac83d88.jpg" alt="الرخصة المهنية التعليمية - أسماء ياسين شامي الخيري" onclick="openImageLightbox(this.src)">
-            </div>
-          </div>
-        </div>
-
-        <div class="cs-footer">
-          <div class="cs-seal-badge"><span>★</span><span>وثيقة</span><span>معتمدة</span></div>
-          <div class="cs-footer-note editable-area" contenteditable="true">رقم الرخصة: 21100202039304 &bull; صادرة وفق ضوابط هيئة تقويم التعليم والتدريب (ETEC) وموثقة ضمن ملف الإنجاز المهني.</div>
-          <div class="cs-page-folio">٥ / ١١</div>
-        </div>
+  <!-- 5. الرخصة المهنية التعليمية -->
+  <section class="page cert-showcase">
+    <img class="cs-bg-img" loading="eager" decoding="sync" src="/assets/aistudio/1797763653860_3448d8fa.jpg" alt="">
+    <div class="cs-scroll-patch">
+      <h2 class="cs-title-text editable-area" contenteditable="true">الرخصة المهنية<br>التعليمية</h2>
+    </div>
+    <div class="cs-caption-strip">
+      <div class="cs-caption-pill editable-area" contenteditable="true">معلم ممارس &bull; اللغة العربية &bull; رقم الرخصة: 21100202039304 &bull; صالحة حتى ٢٠٢٨/٠٦/٠١ م</div>
+    </div>
+    <div class="cs-cartouche is-landscape">
+      <div class="cs-cartouche-inner">
+        <img class="cs-cert-img" loading="eager" decoding="sync" src="/assets/aistudio/IMG-20261219-WA0071_1ac83d88.jpg" alt="الرخصة المهنية التعليمية - أسماء ياسين شامي الخيري" onclick="openImageLightbox(this.src)">
       </div>
     </div>
+    <div class="cs-folio-tag">٥ / ١٢</div>
   </section>
 
   <!-- 6. شهادة حضور الدرس التطبيقي «الإحسان إلى الحيوان» -->
-  <section class="page cert-showcase theme-emerald">
-    <div class="cs-outer-frame">
-      <div class="cs-inner-frame">
-        <svg class="cs-corner tl" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 60V12C4 7.5 7.5 4 12 4H60"/><path d="M12 52V18C12 14.7 14.7 12 18 12H52" stroke-opacity="0.72"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 24C20 24 24 20 24 12" stroke-width="1.6"/><path d="M4 34C10 34 14 30 14 24M34 4C34 10 30 14 24 14" stroke-opacity="0.75"/></svg>
-        <svg class="cs-corner tr" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 60V12C4 7.5 7.5 4 12 4H60"/><path d="M12 52V18C12 14.7 14.7 12 18 12H52" stroke-opacity="0.72"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 24C20 24 24 20 24 12" stroke-width="1.6"/><path d="M4 34C10 34 14 30 14 24M34 4C34 10 30 14 24 14" stroke-opacity="0.75"/></svg>
-        <svg class="cs-corner bl" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 60V12C4 7.5 7.5 4 12 4H60"/><path d="M12 52V18C12 14.7 14.7 12 18 12H52" stroke-opacity="0.72"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 24C20 24 24 20 24 12" stroke-width="1.6"/><path d="M4 34C10 34 14 30 14 24M34 4C34 10 30 14 24 14" stroke-opacity="0.75"/></svg>
-        <svg class="cs-corner br" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 60V12C4 7.5 7.5 4 12 4H60"/><path d="M12 52V18C12 14.7 14.7 12 18 12H52" stroke-opacity="0.72"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 24C20 24 24 20 24 12" stroke-width="1.6"/><path d="M4 34C10 34 14 30 14 24M34 4C34 10 30 14 24 14" stroke-opacity="0.75"/></svg>
-
-        <div class="cs-top-header">
-          <div class="cs-org-line editable-area" contenteditable="true">مدرسة آمنة بنت عفان للطفولة المبكرة &bull; شهادة شكر وتقدير</div>
-          <div class="cs-title-crest">
-            <span class="cs-star">✦</span>
-            <h2 class="cs-title-text editable-area" contenteditable="true">شهادة حضور الدرس التطبيقي «الإحسان إلى الحيوان»</h2>
-            <span class="cs-star">✦</span>
-          </div>
-          <div class="cs-ornament-divider"><span class="line"></span><span>❖</span><span class="line"></span></div>
-          <div class="cs-subtitle-pill editable-area" contenteditable="true">مادة الدراسات الإسلامية &bull; تقديم المعلمة: أحلام يحيى حنتول &bull; الخميس ١٤٤٨/٧/١ هـ</div>
-        </div>
-
-        <div class="cs-art-stage">
-          <div class="cs-ornate-mat">
-            <div class="cs-mat-inner">
-              <img class="cs-cert-img landscape" loading="eager" decoding="sync" src="/assets/aistudio/w26_wa0003_cert_animals.jpg" onerror="this.onerror=null;this.src='/assets/aistudio/Screenshot_20261220-125907-433_12135a25.png';" alt="شهادة شكر وتقدير - الدرس التطبيقي الإحسان إلى الحيوان" onclick="openImageLightbox(this.src)">
-            </div>
-          </div>
-        </div>
-
-        <div class="cs-footer">
-          <div class="cs-seal-badge"><span>★</span><span>شهادة</span><span>تقدير</span></div>
-          <div class="cs-footer-note editable-area" contenteditable="true">بإشراف مديرة المدرسة: البتول آل دويس &bull; موثقة ضمن شواهد التطوير المهني وتبادل الخبرات في ملف الإنجاز.</div>
-          <div class="cs-page-folio">٦ / ١١</div>
-        </div>
+  <section class="page cert-showcase">
+    <img class="cs-bg-img" loading="eager" decoding="sync" src="/assets/aistudio/1797763653860_3448d8fa.jpg" alt="">
+    <div class="cs-scroll-patch">
+      <h2 class="cs-title-text compact editable-area" contenteditable="true">شهادة الدرس التطبيقي<br>«الإحسان إلى الحيوان»</h2>
+    </div>
+    <div class="cs-caption-strip">
+      <div class="cs-caption-pill editable-area" contenteditable="true">مادة الدراسات الإسلامية &bull; تقديم: أ. أحلام يحيى حنتول &bull; الخميس ١٤٤٨/٧/١ هـ</div>
+    </div>
+    <div class="cs-cartouche is-landscape">
+      <div class="cs-cartouche-inner">
+        <img class="cs-cert-img" loading="eager" decoding="sync" src="/assets/aistudio/w26_wa0003_cert_animals.jpg" onerror="this.onerror=null;this.src='/assets/aistudio/Screenshot_20261220-125907-433_12135a25.png';" alt="شهادة شكر وتقدير - الدرس التطبيقي الإحسان إلى الحيوان" onclick="openImageLightbox(this.src)">
       </div>
     </div>
+    <div class="cs-folio-tag">٦ / ١٢</div>
   </section>
 
   <!-- 7. شهادة حضور الدرس التطبيقي لحرف (ش) -->
-  <section class="page cert-showcase theme-rose">
-    <div class="cs-outer-frame">
-      <div class="cs-inner-frame">
-        <svg class="cs-corner tl" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 60V12C4 7.5 7.5 4 12 4H60"/><path d="M12 52V18C12 14.7 14.7 12 18 12H52" stroke-opacity="0.72"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 24C20 24 24 20 24 12" stroke-width="1.6"/><path d="M4 34C10 34 14 30 14 24M34 4C34 10 30 14 24 14" stroke-opacity="0.75"/></svg>
-        <svg class="cs-corner tr" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 60V12C4 7.5 7.5 4 12 4H60"/><path d="M12 52V18C12 14.7 14.7 12 18 12H52" stroke-opacity="0.72"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 24C20 24 24 20 24 12" stroke-width="1.6"/><path d="M4 34C10 34 14 30 14 24M34 4C34 10 30 14 24 14" stroke-opacity="0.75"/></svg>
-        <svg class="cs-corner bl" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 60V12C4 7.5 7.5 4 12 4H60"/><path d="M12 52V18C12 14.7 14.7 12 18 12H52" stroke-opacity="0.72"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 24C20 24 24 20 24 12" stroke-width="1.6"/><path d="M4 34C10 34 14 30 14 24M34 4C34 10 30 14 24 14" stroke-opacity="0.75"/></svg>
-        <svg class="cs-corner br" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 60V12C4 7.5 7.5 4 12 4H60"/><path d="M12 52V18C12 14.7 14.7 12 18 12H52" stroke-opacity="0.72"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 24C20 24 24 20 24 12" stroke-width="1.6"/><path d="M4 34C10 34 14 30 14 24M34 4C34 10 30 14 24 14" stroke-opacity="0.75"/></svg>
-
-        <div class="cs-top-header">
-          <div class="cs-org-line editable-area" contenteditable="true">مدرسة آمنة بنت عفان &bull; وزارة التعليم &bull; شهادة شكر وتقدير</div>
-          <div class="cs-title-crest">
-            <span class="cs-star">✦</span>
-            <h2 class="cs-title-text editable-area" contenteditable="true">شهادة حضور الدرس التطبيقي لحرف (ش)</h2>
-            <span class="cs-star">✦</span>
-          </div>
-          <div class="cs-ornament-divider"><span class="line"></span><span>❖</span><span class="line"></span></div>
-          <div class="cs-subtitle-pill editable-area" contenteditable="true">مادة لغتي الجميلة &bull; الصف الأول الابتدائي &bull; المعلمة المنفذة: عائشة معشي</div>
-        </div>
-
-        <div class="cs-art-stage">
-          <div class="cs-ornate-mat">
-            <div class="cs-mat-inner">
-              <img class="cs-cert-img landscape" loading="eager" decoding="sync" src="/assets/aistudio/w26_wa0032_cert_sheen.jpg" onerror="this.onerror=null;this.src='/assets/aistudio/IMG-20261215-WA0032_d7bc3d79.jpg';" alt="شهادة شكر وتقدير - الدرس التطبيقي لحرف ش" onclick="openImageLightbox(this.src)">
-            </div>
-          </div>
-        </div>
-
-        <div class="cs-footer">
-          <div class="cs-seal-badge"><span>★</span><span>شهادة</span><span>تقدير</span></div>
-          <div class="cs-footer-note editable-area" contenteditable="true">مديرة المدرسة: البتول آل دويس &bull; تقديراً لحضور ومشاركة المعلمة في تبادل الخبرات التربوية والتعليمية.</div>
-          <div class="cs-page-folio">٧ / ١١</div>
-        </div>
+  <section class="page cert-showcase">
+    <img class="cs-bg-img" loading="eager" decoding="sync" src="/assets/aistudio/1797763653860_3448d8fa.jpg" alt="">
+    <div class="cs-scroll-patch">
+      <h2 class="cs-title-text compact editable-area" contenteditable="true">شهادة الدرس التطبيقي<br>لحرف (ش)</h2>
+    </div>
+    <div class="cs-caption-strip">
+      <div class="cs-caption-pill editable-area" contenteditable="true">مادة لغتي الجميلة &bull; الصف الأول الابتدائي &bull; المنفذة: أ. عائشة معشي</div>
+    </div>
+    <div class="cs-cartouche is-landscape">
+      <div class="cs-cartouche-inner">
+        <img class="cs-cert-img" loading="eager" decoding="sync" src="/assets/aistudio/w26_wa0032_cert_sheen.jpg" onerror="this.onerror=null;this.src='/assets/aistudio/IMG-20261215-WA0032_d7bc3d79.jpg';" alt="شهادة شكر وتقدير - الدرس التطبيقي لحرف ش" onclick="openImageLightbox(this.src)">
       </div>
     </div>
+    <div class="cs-folio-tag">٧ / ١٢</div>
   </section>
 
   <!-- 8. شهادات شكر وتقدير — متفوقات الرياضيات والعلوم (الصف الخامس) -->
-  <section class="page cert-showcase theme-royal">
-    <div class="cs-outer-frame">
-      <div class="cs-inner-frame">
-        <svg class="cs-corner tl" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 60V12C4 7.5 7.5 4 12 4H60"/><path d="M12 52V18C12 14.7 14.7 12 18 12H52" stroke-opacity="0.72"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 24C20 24 24 20 24 12" stroke-width="1.6"/><path d="M4 34C10 34 14 30 14 24M34 4C34 10 30 14 24 14" stroke-opacity="0.75"/></svg>
-        <svg class="cs-corner tr" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 60V12C4 7.5 7.5 4 12 4H60"/><path d="M12 52V18C12 14.7 14.7 12 18 12H52" stroke-opacity="0.72"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 24C20 24 24 20 24 12" stroke-width="1.6"/><path d="M4 34C10 34 14 30 14 24M34 4C34 10 30 14 24 14" stroke-opacity="0.75"/></svg>
-        <svg class="cs-corner bl" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 60V12C4 7.5 7.5 4 12 4H60"/><path d="M12 52V18C12 14.7 14.7 12 18 12H52" stroke-opacity="0.72"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 24C20 24 24 20 24 12" stroke-width="1.6"/><path d="M4 34C10 34 14 30 14 24M34 4C34 10 30 14 24 14" stroke-opacity="0.75"/></svg>
-        <svg class="cs-corner br" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 60V12C4 7.5 7.5 4 12 4H60"/><path d="M12 52V18C12 14.7 14.7 12 18 12H52" stroke-opacity="0.72"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 24C20 24 24 20 24 12" stroke-width="1.6"/><path d="M4 34C10 34 14 30 14 24M34 4C34 10 30 14 24 14" stroke-opacity="0.75"/></svg>
-
-        <div class="cs-top-header">
-          <div class="cs-org-line editable-area" contenteditable="true">شواهد التحفيز والتكريم &bull; أميرات الصف الخامس الابتدائي</div>
-          <div class="cs-title-crest">
-            <span class="cs-star">✦</span>
-            <h2 class="cs-title-text editable-area" contenteditable="true">شهادات شكر وتقدير — متفوقات الرياضيات والعلوم</h2>
-            <span class="cs-star">✦</span>
-          </div>
-          <div class="cs-ornament-divider"><span class="line"></span><span>❖</span><span class="line"></span></div>
-          <div class="cs-subtitle-pill editable-area" contenteditable="true">تكريم الطالبات الحاصلات على الدرجة الكاملة (٢٠/٢٠) في الرياضيات وتفوق مادة العلوم — الفترة الأولى</div>
-        </div>
-
-        <div class="cs-art-stage">
-          <div class="cs-ornate-mat">
-            <div class="cs-mat-inner">
-              <img class="cs-cert-img" loading="eager" decoding="sync" src="/assets/aistudio/IMG-20261206-WA0013_d1207550.jpg" alt="شهادات شكر وتقدير - طالبات الصف الخامس الابتدائي" onclick="openImageLightbox(this.src)">
-            </div>
-          </div>
-        </div>
-
-        <div class="cs-footer">
-          <div class="cs-seal-badge"><span>★</span><span>تكريم</span><span>وتميز</span></div>
-          <div class="cs-footer-note editable-area" contenteditable="true">توثيق الاحتفاء بالمتفوقات وإشراك أولياء الأمور عبر مجموعة الصف الخامس &bull; بإشراف مديرة المدرسة البتول آل دويس.</div>
-          <div class="cs-page-folio">٨ / ١١</div>
-        </div>
+  <section class="page cert-showcase">
+    <img class="cs-bg-img" loading="eager" decoding="sync" src="/assets/aistudio/1797763653860_3448d8fa.jpg" alt="">
+    <div class="cs-scroll-patch">
+      <h2 class="cs-title-text compact editable-area" contenteditable="true">شهادات متفوقات<br>الرياضيات والعلوم</h2>
+    </div>
+    <div class="cs-caption-strip">
+      <div class="cs-caption-pill editable-area" contenteditable="true">أميرات الصف الخامس الابتدائي &bull; الدرجة الكاملة ٢٠/٢٠ — الفترة الأولى</div>
+    </div>
+    <div class="cs-cartouche is-portrait">
+      <div class="cs-cartouche-inner">
+        <img class="cs-cert-img" loading="eager" decoding="sync" src="/assets/aistudio/IMG-20261206-WA0013_d1207550.jpg" alt="شهادات شكر وتقدير - طالبات الصف الخامس الابتدائي" onclick="openImageLightbox(this.src)">
       </div>
     </div>
+    <div class="cs-folio-tag">٨ / ١٢</div>
   </section>
 
   <!-- 9. شهادات مبدعات الصف السادس — الدراسات الاجتماعية -->
-  <section class="page cert-showcase theme-orchid">
-    <div class="cs-outer-frame">
-      <div class="cs-inner-frame">
-        <svg class="cs-corner tl" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 60V12C4 7.5 7.5 4 12 4H60"/><path d="M12 52V18C12 14.7 14.7 12 18 12H52" stroke-opacity="0.72"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 24C20 24 24 20 24 12" stroke-width="1.6"/><path d="M4 34C10 34 14 30 14 24M34 4C34 10 30 14 24 14" stroke-opacity="0.75"/></svg>
-        <svg class="cs-corner tr" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 60V12C4 7.5 7.5 4 12 4H60"/><path d="M12 52V18C12 14.7 14.7 12 18 12H52" stroke-opacity="0.72"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 24C20 24 24 20 24 12" stroke-width="1.6"/><path d="M4 34C10 34 14 30 14 24M34 4C34 10 30 14 24 14" stroke-opacity="0.75"/></svg>
-        <svg class="cs-corner bl" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 60V12C4 7.5 7.5 4 12 4H60"/><path d="M12 52V18C12 14.7 14.7 12 18 12H52" stroke-opacity="0.72"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 24C20 24 24 20 24 12" stroke-width="1.6"/><path d="M4 34C10 34 14 30 14 24M34 4C34 10 30 14 24 14" stroke-opacity="0.75"/></svg>
-        <svg class="cs-corner br" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 60V12C4 7.5 7.5 4 12 4H60"/><path d="M12 52V18C12 14.7 14.7 12 18 12H52" stroke-opacity="0.72"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 24C20 24 24 20 24 12" stroke-width="1.6"/><path d="M4 34C10 34 14 30 14 24M34 4C34 10 30 14 24 14" stroke-opacity="0.75"/></svg>
-
-        <div class="cs-top-header">
-          <div class="cs-org-line editable-area" contenteditable="true">شواهد التحفيز والتكريم &bull; مبدعات الصف السادس الابتدائي</div>
-          <div class="cs-title-crest">
-            <span class="cs-star">✦</span>
-            <h2 class="cs-title-text editable-area" contenteditable="true">شهادات مبدعات الصف السادس — الدراسات الاجتماعية</h2>
-            <span class="cs-star">✦</span>
-          </div>
-          <div class="cs-ornament-divider"><span class="line"></span><span>❖</span><span class="line"></span></div>
-          <div class="cs-subtitle-pill editable-area" contenteditable="true">تكريم: وئام &bull; ربى &bull; وسمية &bull; سارية &bull; شهد خالد | والمركز الأول: وئام وربى</div>
-        </div>
-
-        <div class="cs-art-stage">
-          <div class="cs-ornate-mat">
-            <div class="cs-mat-inner">
-              <img class="cs-cert-img" loading="eager" decoding="sync" src="/assets/aistudio/IMG-20261206-WA0015_d6334062.jpg" alt="شهادات شكر وتقدير - مبدعات الصف السادس" onclick="openImageLightbox(this.src)">
-            </div>
-          </div>
-        </div>
-
-        <div class="cs-footer">
-          <div class="cs-seal-badge"><span>★</span><span>المركز</span><span>الأول</span></div>
-          <div class="cs-footer-note editable-area" contenteditable="true">معلمة المادة: الأستاذة أسماء الخيري &bull; تكريم الطالبات المتميزات في المراجعة والمشاركة الفاعلة بالحصص.</div>
-          <div class="cs-page-folio">٩ / ١١</div>
-        </div>
+  <section class="page cert-showcase">
+    <img class="cs-bg-img" loading="eager" decoding="sync" src="/assets/aistudio/1797763653860_3448d8fa.jpg" alt="">
+    <div class="cs-scroll-patch">
+      <h2 class="cs-title-text compact editable-area" contenteditable="true">شهادات مبدعات<br>الدراسات الاجتماعية</h2>
+    </div>
+    <div class="cs-caption-strip">
+      <div class="cs-caption-pill editable-area" contenteditable="true">الصف السادس الابتدائي &bull; وئام &bull; ربى &bull; وسمية &bull; سارية &bull; شهد خالد</div>
+    </div>
+    <div class="cs-cartouche is-portrait">
+      <div class="cs-cartouche-inner">
+        <img class="cs-cert-img" loading="eager" decoding="sync" src="/assets/aistudio/IMG-20261206-WA0015_d6334062.jpg" alt="شهادات شكر وتقدير - مبدعات الصف السادس" onclick="openImageLightbox(this.src)">
       </div>
     </div>
+    <div class="cs-folio-tag">٩ / ١٢</div>
   </section>
 
   <!-- 10. شهادة المركز الأول — بطلة التميز «ملك علي» -->
-  <section class="page cert-showcase theme-amber">
-    <div class="cs-outer-frame">
-      <div class="cs-inner-frame">
-        <svg class="cs-corner tl" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 60V12C4 7.5 7.5 4 12 4H60"/><path d="M12 52V18C12 14.7 14.7 12 18 12H52" stroke-opacity="0.72"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 24C20 24 24 20 24 12" stroke-width="1.6"/><path d="M4 34C10 34 14 30 14 24M34 4C34 10 30 14 24 14" stroke-opacity="0.75"/></svg>
-        <svg class="cs-corner tr" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 60V12C4 7.5 7.5 4 12 4H60"/><path d="M12 52V18C12 14.7 14.7 12 18 12H52" stroke-opacity="0.72"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 24C20 24 24 20 24 12" stroke-width="1.6"/><path d="M4 34C10 34 14 30 14 24M34 4C34 10 30 14 24 14" stroke-opacity="0.75"/></svg>
-        <svg class="cs-corner bl" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 60V12C4 7.5 7.5 4 12 4H60"/><path d="M12 52V18C12 14.7 14.7 12 18 12H52" stroke-opacity="0.72"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 24C20 24 24 20 24 12" stroke-width="1.6"/><path d="M4 34C10 34 14 30 14 24M34 4C34 10 30 14 24 14" stroke-opacity="0.75"/></svg>
-        <svg class="cs-corner br" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 60V12C4 7.5 7.5 4 12 4H60"/><path d="M12 52V18C12 14.7 14.7 12 18 12H52" stroke-opacity="0.72"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 24C20 24 24 20 24 12" stroke-width="1.6"/><path d="M4 34C10 34 14 30 14 24M34 4C34 10 30 14 24 14" stroke-opacity="0.75"/></svg>
-
-        <div class="cs-top-header">
-          <div class="cs-org-line editable-area" contenteditable="true">شواهد التحفيز والتكريم &bull; نجمات الصف الرابع الابتدائي</div>
-          <div class="cs-title-crest">
-            <span class="cs-star">✦</span>
-            <h2 class="cs-title-text editable-area" contenteditable="true">شهادة المركز الأول — بطلة التميز «ملك علي»</h2>
-            <span class="cs-star">✦</span>
-          </div>
-          <div class="cs-ornament-divider"><span class="line"></span><span>❖</span><span class="line"></span></div>
-          <div class="cs-subtitle-pill editable-area" contenteditable="true">المركز الأول في التفاعل والمشاركة وحل الواجبات والمراجعة المستمرة</div>
-        </div>
-
-        <div class="cs-art-stage">
-          <div class="cs-ornate-mat">
-            <div class="cs-mat-inner">
-              <img class="cs-cert-img" loading="eager" decoding="sync" src="/assets/aistudio/IMG-20261206-WA0006_5ff6c371.jpg" alt="شهادة المركز الأول - بطلة التميز ملك علي" onclick="openImageLightbox(this.src)">
-            </div>
-          </div>
-        </div>
-
-        <div class="cs-footer">
-          <div class="cs-seal-badge"><span>★</span><span>بطلة</span><span>التميز</span></div>
-          <div class="cs-footer-note editable-area" contenteditable="true">معلمة المادة: الأستاذة أسماء الخيري &bull; تشجيعاً للتميز والمبادرة والحرص على الدروس السابقة.</div>
-          <div class="cs-page-folio">١٠ / ١١</div>
-        </div>
+  <section class="page cert-showcase">
+    <img class="cs-bg-img" loading="eager" decoding="sync" src="/assets/aistudio/1797763653860_3448d8fa.jpg" alt="">
+    <div class="cs-scroll-patch">
+      <h2 class="cs-title-text compact editable-area" contenteditable="true">شهادة المركز الأول<br>بطلة التميز «ملك علي»</h2>
+    </div>
+    <div class="cs-caption-strip">
+      <div class="cs-caption-pill editable-area" contenteditable="true">نجمات الصف الرابع الابتدائي &bull; التفاعل والمشاركة وحل الواجبات</div>
+    </div>
+    <div class="cs-cartouche is-portrait">
+      <div class="cs-cartouche-inner">
+        <img class="cs-cert-img" loading="eager" decoding="sync" src="/assets/aistudio/IMG-20261206-WA0006_5ff6c371.jpg" alt="شهادة المركز الأول - بطلة التميز ملك علي" onclick="openImageLightbox(this.src)">
       </div>
     </div>
+    <div class="cs-folio-tag">١٠ / ١٢</div>
   </section>
 
   <!-- 11. شهادة المركز الأول — الطالبتان «وئام وربى» -->
-  <section class="page cert-showcase theme-plum">
-    <div class="cs-outer-frame">
-      <div class="cs-inner-frame">
-        <svg class="cs-corner tl" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 60V12C4 7.5 7.5 4 12 4H60"/><path d="M12 52V18C12 14.7 14.7 12 18 12H52" stroke-opacity="0.72"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 24C20 24 24 20 24 12" stroke-width="1.6"/><path d="M4 34C10 34 14 30 14 24M34 4C34 10 30 14 24 14" stroke-opacity="0.75"/></svg>
-        <svg class="cs-corner tr" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 60V12C4 7.5 7.5 4 12 4H60"/><path d="M12 52V18C12 14.7 14.7 12 18 12H52" stroke-opacity="0.72"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 24C20 24 24 20 24 12" stroke-width="1.6"/><path d="M4 34C10 34 14 30 14 24M34 4C34 10 30 14 24 14" stroke-opacity="0.75"/></svg>
-        <svg class="cs-corner bl" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 60V12C4 7.5 7.5 4 12 4H60"/><path d="M12 52V18C12 14.7 14.7 12 18 12H52" stroke-opacity="0.72"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 24C20 24 24 20 24 12" stroke-width="1.6"/><path d="M4 34C10 34 14 30 14 24M34 4C34 10 30 14 24 14" stroke-opacity="0.75"/></svg>
-        <svg class="cs-corner br" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 60V12C4 7.5 7.5 4 12 4H60"/><path d="M12 52V18C12 14.7 14.7 12 18 12H52" stroke-opacity="0.72"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 24C20 24 24 20 24 12" stroke-width="1.6"/><path d="M4 34C10 34 14 30 14 24M34 4C34 10 30 14 24 14" stroke-opacity="0.75"/></svg>
-
-        <div class="cs-top-header">
-          <div class="cs-org-line editable-area" contenteditable="true">شواهد التحفيز والتكريم &bull; مبدعات الصف السادس الابتدائي</div>
-          <div class="cs-title-crest">
-            <span class="cs-star">✦</span>
-            <h2 class="cs-title-text editable-area" contenteditable="true">شهادة المركز الأول — الطالبتان «وئام وربى»</h2>
-            <span class="cs-star">✦</span>
-          </div>
-          <div class="cs-ornament-divider"><span class="line"></span><span>❖</span><span class="line"></span></div>
-          <div class="cs-subtitle-pill editable-area" contenteditable="true">مادة الدراسات الاجتماعية &bull; تكريم المتميزات في المشاركة والتفاعل وحل الواجبات</div>
-        </div>
-
-        <div class="cs-art-stage">
-          <div class="cs-ornate-mat">
-            <div class="cs-mat-inner">
-              <img class="cs-cert-img" loading="eager" decoding="sync" src="/assets/aistudio/IMG-20261206-WA0012_85fa4178.jpg" alt="شهادة شكر وتقدير - المركز الأول وئام وربى في الدراسات الاجتماعية" onclick="openImageLightbox(this.src)">
-            </div>
-          </div>
-        </div>
-
-        <div class="cs-footer">
-          <div class="cs-seal-badge"><span>★</span><span>المركز</span><span>الأول</span></div>
-          <div class="cs-footer-note editable-area" contenteditable="true">معلمة المادة: الأستاذة أسماء الخيري &bull; موثقة من سجل شواهد الأداء الوظيفي ضمن برنامج تحسين نتائج المتعلمين.</div>
-          <div class="cs-page-folio">١١ / ١١</div>
-        </div>
+  <section class="page cert-showcase">
+    <img class="cs-bg-img" loading="eager" decoding="sync" src="/assets/aistudio/1797763653860_3448d8fa.jpg" alt="">
+    <div class="cs-scroll-patch">
+      <h2 class="cs-title-text compact editable-area" contenteditable="true">شهادة المركز الأول<br>«وئام وربى»</h2>
+    </div>
+    <div class="cs-caption-strip">
+      <div class="cs-caption-pill editable-area" contenteditable="true">مبدعات الصف السادس الابتدائي &bull; الدراسات الاجتماعية</div>
+    </div>
+    <div class="cs-cartouche is-portrait">
+      <div class="cs-cartouche-inner">
+        <img class="cs-cert-img" loading="eager" decoding="sync" src="/assets/aistudio/IMG-20261206-WA0012_85fa4178.jpg" alt="شهادة شكر وتقدير - المركز الأول وئام وربى في الدراسات الاجتماعية" onclick="openImageLightbox(this.src)">
       </div>
     </div>
+    <div class="cs-folio-tag">١١ / ١٢</div>
+  </section>
+
+  <!-- 12. الخاتمة (صفحة كاملة بالصورة المرفقة) -->
+  <section class="page closing-page">
+    <img class="closing-full-img" loading="eager" decoding="sync" src="/assets/aistudio/1797763653860_3448d8fa.jpg" alt="الخاتمة - شكراً لطيب المتابعة وحسن الاطلاع" onclick="openImageLightbox(this.src)">
+    <div class="closing-folio-tag">١٢ / ١٢</div>
   </section>
 
 </div>
 
 <script>
 const ACHIEVEMENT_STORAGE_KEY = 'achievement_portfolio_data_v1';
-const DEFAULT_CONTENT_VERSION = '2026-12-20-v5';
+const DEFAULT_CONTENT_VERSION = '2026-12-20-v6';
 const CANVA_SELECTED_STORAGE_KEY = 'edu_canva_selected_achievement_v1';
 const CANVA_ACTIVE_STORAGE_KEY = 'edu_canva_active_achievement_v1';
 const CANVA_CATALOG_CACHE_KEY = 'edu_canva_catalog_cache_v2';
@@ -3046,9 +2848,16 @@ async function exportHTML() {
       canvaName: activeCanvaTemplate && activeCanvaTemplate.name ? activeCanvaTemplate.name : '',
       targetEl: pagesWrap,
       extraCss: `
-        body { padding: 18px 0 32px 0 !important; background: #f5e9f0 !important; }
+        * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; color-adjust: exact !important; letter-spacing: 0; }
+        body { padding: 18px 0 32px 0 !important; background: #e5e1d6 !important; }
         .pages-wrap { margin-top: 0 !important; }
-        @media print { body { padding: 0 !important; background: #ffffff !important; } }
+        @media print {
+          @page { size: A4 portrait; margin: 0; }
+          html, body { padding: 0 !important; margin: 0 !important; background: #ffffff !important; width: 210mm !important; }
+          .page { width: 210mm !important; height: 297mm !important; min-height: 297mm !important; max-height: 297mm !important; margin: 0 !important; box-shadow: none !important; overflow: hidden !important; page-break-after: always !important; break-after: page !important; }
+          .page.cert-showcase, .page.closing-page { padding: 0 !important; display: block !important; }
+          .page:last-child { page-break-after: auto !important; break-after: auto !important; }
+        }
       `,
       onAfterClone: (clone) => {
         clone.querySelectorAll('.edit-only, .page-tools-bar, .slot-actions, .slot-placeholder, .preview-page-badge').forEach(n => n.remove());
