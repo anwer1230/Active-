@@ -135,7 +135,7 @@
         body.hide-empty-witnesses tr.row-no-witness,
         body.hide-empty-witnesses .row-no-witness { display: none !important; }
         body:not(.hide-empty-witnesses) .empty-witness-print-note { display: inline-block !important; }
-        tr, .witness-subrow, .wr-signatures, .wr-info-table, .wr-eval-table, .wr-evidence-grid { break-inside: avoid; page-break-inside: avoid; }
+        tr, .witness-subrow, .witness-thumb, .witness-qr-item, .wr-signatures, .wr-info-table, .wr-eval-table, .wr-evidence-grid { break-inside: avoid; page-break-inside: avoid; }
     }
 
     /* ===== وضع معاينة قبل الطباعة ===== */
@@ -797,27 +797,46 @@
         color: var(--dark);
     }
     .witness-title {
-        background: linear-gradient(135deg, var(--purple), var(--lavender));
-        color: white; padding: 10px 18px; border-radius: 8px;
-        font-family: var(--font-academic); font-size: 21px; font-weight: 700;
-        margin-bottom: 6px; text-align: center;
+        background: linear-gradient(135deg, var(--dark) 0%, var(--purple) 62%, var(--lavender) 100%);
+        color: white; padding: 11px 20px; border-radius: 10px;
+        border-bottom: 3.5px solid var(--accent);
+        box-shadow: 0 4px 12px rgba(59, 105, 120, 0.16);
+        font-family: var(--font-academic); font-size: 21.5px; font-weight: 700;
+        letter-spacing: 0.2px;
+        margin-bottom: 8px; text-align: center;
     }
     .witness-weight {
-        text-align: center; color: var(--purple); font-weight: 900;
-        font-size: 14.5px; margin-bottom: 12px;
+        display: table;
+        margin: 0 auto 12px auto;
+        text-align: center; color: var(--dark); font-weight: 800;
+        font-size: 13.5px;
+        background: linear-gradient(135deg, #fbf9ff 0%, #f4efe4 100%);
+        border: 1.5px solid rgba(201, 168, 106, 0.72);
+        border-radius: 20px;
+        padding: 3px 18px;
+        box-shadow: 0 2px 6px rgba(201, 168, 106, 0.14);
     }
-    .witness-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    .witness-table {
+        width: 100%; border-collapse: collapse; table-layout: fixed;
+        border: 1.5px solid rgba(59, 105, 120, 0.45);
+        box-shadow: 0 3px 12px rgba(44, 44, 84, 0.06);
+    }
     .witness-table th {
-        background: var(--purple); color: white; padding: 10px 12px;
+        background: linear-gradient(135deg, var(--dark) 0%, var(--purple) 100%);
+        color: white; padding: 11px 13px;
         font-size: 15.5px; font-weight: 700; font-family: var(--font-academic);
+        border-bottom: 2.5px solid var(--accent);
     }
     .witness-table td {
-        border: 1px solid var(--border); padding: 9px 12px; text-align: center;
+        border: 1px solid rgba(59, 105, 120, 0.36); padding: 10px 13px; text-align: center;
         font-size: 14px; font-weight: 600; vertical-align: middle; line-height: 1.6;
         word-wrap: break-word; overflow-wrap: break-word;
     }
-    .witness-table tbody tr:not(.witness-subrow):nth-child(odd) { background: #fcfcfd; }
-    .witness-table tbody tr.has-subrow-witness:not(.witness-subrow) { background: #f6f3fc; }
+    .witness-table tbody tr:not(.witness-subrow):nth-child(odd) { background: #fbfbfd; }
+    .witness-table tbody tr.has-subrow-witness:not(.witness-subrow) {
+        background: linear-gradient(90deg, #faf8ff 0%, #f2eefc 100%);
+        border-right: 4px solid var(--dark);
+    }
     .witness-table td.col-witness { width: 70%; text-align: right; }
     .witness-table td.col-evidence { width: 30%; text-align: center; vertical-align: middle; }
     .witness-table th.col-witness-check,
@@ -866,29 +885,54 @@
     .witness-thumbnails {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 12px;
+        gap: 13px;
         width: 100%;
         justify-items: center;
         align-items: stretch;
+        counter-reset: witness-card;
     }
     .witness-thumbnails.cols-1 { grid-template-columns: 1fr; }
-    .witness-thumbnails.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .witness-thumbnails.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .witness-thumbnails.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+    .witness-thumbnails.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
     .witness-thumbnails.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .witness-subrow .witness-thumbnails.cols-3 .witness-thumb:last-child:nth-child(3n+1) {
+        grid-column: 2;
+    }
     .witness-thumb {
         position: relative;
         width: var(--thumb-w, 100%);
         max-width: 100%;
-        border-radius: 10px;
+        border-radius: 11px;
         overflow: hidden;
-        border: 1.5px solid var(--purple);
+        border: 1.5px solid rgba(139, 124, 181, 0.58);
         cursor: pointer;
-        background: #ffffff;
-        padding: 6px;
-        box-shadow: 0 3px 10px rgba(44, 44, 84, 0.08);
+        background: #fffdf9;
+        padding: 9px;
+        box-shadow: inset 0 0 0 3px #ffffff, inset 0 0 0 4px rgba(201, 168, 106, 0.5), 0 4px 12px rgba(44, 44, 84, 0.09);
         display: flex;
         flex-direction: column;
         justify-content: space-between;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+    .witness-subrow .witness-thumb {
+        counter-increment: witness-card;
+        padding: 29px 10px 10px 10px;
+    }
+    .witness-subrow .witness-thumb::before {
+        content: "شاهد " counter(witness-card, arabic-indic);
+        position: absolute;
+        top: 6px;
+        right: 10px;
+        font-size: 10px;
+        font-weight: 800;
+        color: var(--dark);
+        background: linear-gradient(135deg, #f3f0fa 0%, #f8f2e4 100%);
+        border: 1px solid rgba(201, 168, 106, 0.6);
+        border-radius: 999px;
+        padding: 1px 9px;
+        line-height: 1.45;
+        z-index: 2;
     }
     .witness-thumb img {
         width: 100%;
@@ -897,6 +941,7 @@
         display: block;
         object-fit: contain;
         border-radius: 6px;
+        border: 1px solid rgba(139, 124, 181, 0.24);
         background: #ffffff;
     }
     .witness-subrow .witness-thumbnails.cols-1 .witness-thumb img {
@@ -923,19 +968,19 @@
         font-size: 11.5px;
         font-weight: 700;
         line-height: 1.58;
-        color: var(--text);
+        color: #24303c;
         text-align: right;
-        background: #faf8ff;
-        border-top: 1px solid rgba(139, 124, 181, 0.35);
-        padding: 7px 9px;
-        margin-top: 6px;
+        background: linear-gradient(180deg, #faf8ff 0%, #fdfbf6 100%);
+        border-top: 1.5px solid rgba(201, 168, 106, 0.62);
+        padding: 7px 10px;
+        margin-top: 7px;
         border-radius: 0 0 6px 6px;
         width: 100%;
     }
     .witness-thumb .remove-thumb {
-        position: absolute; top: 6px; right: 6px;
+        position: absolute; top: 5px; left: 8px; right: auto;
         background: rgba(192, 57, 43, 0.92); color: white; border: none;
-        width: 22px; height: 22px; border-radius: 50%;
+        width: 21px; height: 21px; border-radius: 50%;
         font-size: 11px; cursor: pointer; line-height: 1;
         display: flex; align-items: center; justify-content: center;
         z-index: 3;
@@ -950,18 +995,47 @@
         justify-content: center;
     }
     .witness-subrow td.witness-subrow-cell {
-        background: #fcfbfe;
-        padding: 12px 14px;
-        border: 1px solid var(--border);
+        background: linear-gradient(180deg, #fcfbfe 0%, #f9f6fd 100%);
+        padding: 13px 15px;
+        border: 1px solid rgba(139, 124, 181, 0.42);
+        border-right: 4px solid var(--purple);
+        box-shadow: inset 0 0 0 1px rgba(201, 168, 106, 0.2);
         text-align: center;
+        break-inside: avoid;
+        page-break-inside: avoid;
     }
     .witness-subrow .witness-thumbnails {
         justify-content: center;
     }
     .witness-subrow .witness-qr + .witness-thumbnails {
-        margin-top: 12px;
+        margin-top: 13px;
         padding-top: 12px;
-        border-top: 1.5px dashed rgba(139, 124, 181, 0.38);
+        border-top: 1.5px dashed rgba(201, 168, 106, 0.72);
+    }
+    /* عناوين واضحة تفصل بين قسم الباركودات وقسم الصور داخل الصف الفرعي دون تغيير بنية DOM */
+    .witness-subrow td.witness-subrow-cell > .witness-qr::before,
+    .witness-subrow td.witness-subrow-cell > .witness-thumbnails::before {
+        grid-column: 1 / -1;
+        flex: 0 0 100%;
+        width: 100%;
+        display: block;
+        text-align: right;
+        font-size: 11px;
+        font-weight: 800;
+        color: var(--dark);
+        background: linear-gradient(90deg, rgba(255,255,255,0) 0%, #f3effa 65%, #efe9f8 100%);
+        border-right: 3px solid var(--accent);
+        border-radius: 4px;
+        padding: 3px 10px;
+        margin-bottom: 2px;
+        box-sizing: border-box;
+    }
+    .witness-subrow td.witness-subrow-cell > .witness-qr::before {
+        content: "باركودات وروابط التوثيق";
+    }
+    .witness-subrow td.witness-subrow-cell > .witness-thumbnails::before {
+        content: "صور الشواهد المرفقة";
+        border-right-color: var(--purple);
     }
     .witness-qr.witness-qr-mixed {
         display: flex !important;
@@ -1101,31 +1175,45 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 4px;
-        padding: 6px 5px;
-        border: 1px solid rgba(139, 124, 181, 0.38);
-        border-radius: 7px;
-        background: #faf9ff;
+        gap: 5px;
+        padding: 8px 7px;
+        border: 1.5px solid rgba(59, 105, 120, 0.34);
+        border-top: 3px solid var(--accent);
+        border-radius: 10px;
+        background: #ffffff;
+        box-shadow: 0 3px 10px rgba(59, 105, 120, 0.08);
         text-align: center;
+        break-inside: avoid;
+        page-break-inside: avoid;
     }
     .witness-qr-label {
         font-size: 10.5px;
         font-weight: 700;
         color: var(--dark);
         text-decoration: none;
-        line-height: 1.35;
+        line-height: 1.38;
         word-break: break-word;
     }
     .witness-qr-label:hover {
         text-decoration: underline;
     }
+    .witness-qr .qr-container {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 5px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+    }
     .witness-qr .qr-container canvas, .witness-qr .qr-container img {
-        width: 72px !important; height: 72px !important;
-        border: 1px solid #ddd; border-radius: 4px;
+        width: 76px !important; height: 76px !important;
+        border: none; border-radius: 3px;
+        display: block;
     }
     .witness-subrow .witness-qr .qr-container canvas,
     .witness-subrow .witness-qr .qr-container img {
-        width: 66px !important; height: 66px !important;
+        width: 82px !important; height: 82px !important;
     }
     .witness-qr .qr-url {
         display: none !important;
@@ -1187,17 +1275,21 @@
         margin-top: 2px;
     }
     .witness-qr-item.qr-only {
-        padding: 4px;
-        gap: 0;
-        border: 1px solid rgba(139, 124, 181, 0.35);
-        border-radius: 6px;
-        background: #fff;
+        padding: 7px;
+        gap: 4px;
+        border: 1.5px solid rgba(59, 105, 120, 0.34);
+        border-top: 3px solid var(--accent);
+        border-radius: 10px;
+        background: #ffffff;
+        box-shadow: 0 3px 9px rgba(59, 105, 120, 0.08);
         width: auto !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
     }
     .witness-qr-item.qr-only .qr-container canvas,
     .witness-qr-item.qr-only .qr-container img {
-        width: 68px !important;
-        height: 68px !important;
+        width: 80px !important;
+        height: 80px !important;
         border: none !important;
         display: block;
     }
@@ -1211,14 +1303,15 @@
         width: 100%;
     }
     .witness-qr-item.qr-with-desc {
-        padding: 8px 10px;
-        gap: 5px;
+        padding: 9px 11px;
+        gap: 6px;
         background: #ffffff;
-        border: 1.5px solid rgba(139, 124, 181, 0.45);
+        border: 1.5px solid rgba(59, 105, 120, 0.4);
+        border-top: 3px solid var(--accent);
     }
     .witness-qr-item.qr-only.has-video-badge {
-        gap: 3px;
-        padding: 5px;
+        gap: 4px;
+        padding: 7px;
     }
     .witness-qr-video-badge {
         display: inline-flex;
@@ -2250,6 +2343,317 @@
         }
     }
 </style>
+<style id="ornateAcademicThemeCss">
+    /* ===== الهوية البصرية الزخرفية الأكاديمية الشاملة لجميع الصفحات وإطارات الصور ===== */
+    :root {
+        /* نقش هندسي عربي أكاديمي متكرر (نجمة ثمانية + معينات وزخارف ذهبية وبنفسجية ناعمة) */
+        --ornate-bg-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M60 0 L120 60 L60 120 L0 60 Z' stroke='%23c9a86a' stroke-width='0.9' stroke-opacity='0.28'/%3E%3Cpath d='M60 12 L108 60 L60 108 L12 60 Z' stroke='%238b7cb5' stroke-width='0.65' stroke-opacity='0.20'/%3E%3Crect x='38' y='38' width='44' height='44' stroke='%23c9a86a' stroke-width='0.8' stroke-opacity='0.26'/%3E%3Crect x='38' y='38' width='44' height='44' transform='rotate(45 60 60)' stroke='%238b7cb5' stroke-width='0.8' stroke-opacity='0.24'/%3E%3Ccircle cx='60' cy='60' r='16' stroke='%23c9a86a' stroke-width='0.75' stroke-opacity='0.24'/%3E%3Cpath d='M60 46 Q66 54 74 60 Q66 66 60 74 Q54 66 46 60 Q54 54 60 46 Z' fill='%23c9a86a' fill-opacity='0.06' stroke='%233b6978' stroke-width='0.6' stroke-opacity='0.20'/%3E%3Ccircle cx='60' cy='60' r='2.5' fill='%23c9a86a' fill-opacity='0.34'/%3E%3Ccircle cx='0' cy='0' r='4' stroke='%238b7cb5' stroke-width='0.7' stroke-opacity='0.22'/%3E%3Ccircle cx='120' cy='0' r='4' stroke='%238b7cb5' stroke-width='0.7' stroke-opacity='0.22'/%3E%3Ccircle cx='0' cy='120' r='4' stroke='%238b7cb5' stroke-width='0.7' stroke-opacity='0.22'/%3E%3Ccircle cx='120' cy='120' r='4' stroke='%238b7cb5' stroke-width='0.7' stroke-opacity='0.22'/%3E%3Cpath d='M0 24 Q10 10 24 0 M96 0 Q110 10 120 24 M0 96 Q10 110 24 120 M96 120 Q110 110 120 96' stroke='%233b6978' stroke-width='0.65' stroke-opacity='0.18'/%3E%3C/g%3E%3C/svg%3E");
+
+        /* زخارف زوايا الصفحات الأربعة (تورية عربية ذهبية وبنفسجية متناظرة) */
+        --page-corner-tl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 96 L4 18 Q4 4 18 4 L96 4' stroke='%23c9a86a' stroke-width='2.2' stroke-opacity='0.88'/%3E%3Cpath d='M11 76 L11 22 Q11 11 22 11 L76 11' stroke='%238b7cb5' stroke-width='1.3' stroke-opacity='0.72'/%3E%3Cpath d='M4 34 Q22 34 34 4' stroke='%23c9a86a' stroke-width='1.2' stroke-opacity='0.75'/%3E%3Cpath d='M4 50 Q30 46 32 32 Q46 30 50 4' stroke='%233b6978' stroke-width='1' stroke-opacity='0.45'/%3E%3Cpath d='M14 14 L26 14 L26 26 L14 26 Z' fill='%23c9a86a' fill-opacity='0.18' stroke='%23c9a86a' stroke-width='1.3'/%3E%3Cpath d='M20 9 L31 20 L20 31 L9 20 Z' fill='%238b7cb5' fill-opacity='0.20' stroke='%238b7cb5' stroke-width='1.2'/%3E%3Ccircle cx='20' cy='20' r='3.6' fill='%23c9a86a' fill-opacity='0.9'/%3E%3Cpath d='M40 11 Q50 18 62 11' stroke='%23c9a86a' stroke-width='1.1' stroke-opacity='0.7'/%3E%3Cpath d='M11 40 Q18 50 11 62' stroke='%23c9a86a' stroke-width='1.1' stroke-opacity='0.7'/%3E%3Ccircle cx='70' cy='11' r='2' fill='%238b7cb5' fill-opacity='0.75'/%3E%3Ccircle cx='11' cy='70' r='2' fill='%238b7cb5' fill-opacity='0.75'/%3E%3Ccircle cx='88' cy='4' r='2.2' fill='%23c9a86a' fill-opacity='0.8'/%3E%3Ccircle cx='4' cy='88' r='2.2' fill='%23c9a86a' fill-opacity='0.8'/%3E%3C/g%3E%3C/svg%3E");
+        --page-corner-tr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg transform='translate(100,0) scale(-1,1)' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 96 L4 18 Q4 4 18 4 L96 4' stroke='%23c9a86a' stroke-width='2.2' stroke-opacity='0.88'/%3E%3Cpath d='M11 76 L11 22 Q11 11 22 11 L76 11' stroke='%238b7cb5' stroke-width='1.3' stroke-opacity='0.72'/%3E%3Cpath d='M4 34 Q22 34 34 4' stroke='%23c9a86a' stroke-width='1.2' stroke-opacity='0.75'/%3E%3Cpath d='M4 50 Q30 46 32 32 Q46 30 50 4' stroke='%233b6978' stroke-width='1' stroke-opacity='0.45'/%3E%3Cpath d='M14 14 L26 14 L26 26 L14 26 Z' fill='%23c9a86a' fill-opacity='0.18' stroke='%23c9a86a' stroke-width='1.3'/%3E%3Cpath d='M20 9 L31 20 L20 31 L9 20 Z' fill='%238b7cb5' fill-opacity='0.20' stroke='%238b7cb5' stroke-width='1.2'/%3E%3Ccircle cx='20' cy='20' r='3.6' fill='%23c9a86a' fill-opacity='0.9'/%3E%3Cpath d='M40 11 Q50 18 62 11' stroke='%23c9a86a' stroke-width='1.1' stroke-opacity='0.7'/%3E%3Cpath d='M11 40 Q18 50 11 62' stroke='%23c9a86a' stroke-width='1.1' stroke-opacity='0.7'/%3E%3Ccircle cx='70' cy='11' r='2' fill='%238b7cb5' fill-opacity='0.75'/%3E%3Ccircle cx='11' cy='70' r='2' fill='%238b7cb5' fill-opacity='0.75'/%3E%3Ccircle cx='88' cy='4' r='2.2' fill='%23c9a86a' fill-opacity='0.8'/%3E%3Ccircle cx='4' cy='88' r='2.2' fill='%23c9a86a' fill-opacity='0.8'/%3E%3C/g%3E%3C/svg%3E");
+        --page-corner-bl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg transform='translate(0,100) scale(1,-1)' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 96 L4 18 Q4 4 18 4 L96 4' stroke='%23c9a86a' stroke-width='2.2' stroke-opacity='0.88'/%3E%3Cpath d='M11 76 L11 22 Q11 11 22 11 L76 11' stroke='%238b7cb5' stroke-width='1.3' stroke-opacity='0.72'/%3E%3Cpath d='M4 34 Q22 34 34 4' stroke='%23c9a86a' stroke-width='1.2' stroke-opacity='0.75'/%3E%3Cpath d='M4 50 Q30 46 32 32 Q46 30 50 4' stroke='%233b6978' stroke-width='1' stroke-opacity='0.45'/%3E%3Cpath d='M14 14 L26 14 L26 26 L14 26 Z' fill='%23c9a86a' fill-opacity='0.18' stroke='%23c9a86a' stroke-width='1.3'/%3E%3Cpath d='M20 9 L31 20 L20 31 L9 20 Z' fill='%238b7cb5' fill-opacity='0.20' stroke='%238b7cb5' stroke-width='1.2'/%3E%3Ccircle cx='20' cy='20' r='3.6' fill='%23c9a86a' fill-opacity='0.9'/%3E%3Cpath d='M40 11 Q50 18 62 11' stroke='%23c9a86a' stroke-width='1.1' stroke-opacity='0.7'/%3E%3Cpath d='M11 40 Q18 50 11 62' stroke='%23c9a86a' stroke-width='1.1' stroke-opacity='0.7'/%3E%3Ccircle cx='70' cy='11' r='2' fill='%238b7cb5' fill-opacity='0.75'/%3E%3Ccircle cx='11' cy='70' r='2' fill='%238b7cb5' fill-opacity='0.75'/%3E%3Ccircle cx='88' cy='4' r='2.2' fill='%23c9a86a' fill-opacity='0.8'/%3E%3Ccircle cx='4' cy='88' r='2.2' fill='%23c9a86a' fill-opacity='0.8'/%3E%3C/g%3E%3C/svg%3E");
+        --page-corner-br: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg transform='translate(100,100) scale(-1,-1)' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 96 L4 18 Q4 4 18 4 L96 4' stroke='%23c9a86a' stroke-width='2.2' stroke-opacity='0.88'/%3E%3Cpath d='M11 76 L11 22 Q11 11 22 11 L76 11' stroke='%238b7cb5' stroke-width='1.3' stroke-opacity='0.72'/%3E%3Cpath d='M4 34 Q22 34 34 4' stroke='%23c9a86a' stroke-width='1.2' stroke-opacity='0.75'/%3E%3Cpath d='M4 50 Q30 46 32 32 Q46 30 50 4' stroke='%233b6978' stroke-width='1' stroke-opacity='0.45'/%3E%3Cpath d='M14 14 L26 14 L26 26 L14 26 Z' fill='%23c9a86a' fill-opacity='0.18' stroke='%23c9a86a' stroke-width='1.3'/%3E%3Cpath d='M20 9 L31 20 L20 31 L9 20 Z' fill='%238b7cb5' fill-opacity='0.20' stroke='%238b7cb5' stroke-width='1.2'/%3E%3Ccircle cx='20' cy='20' r='3.6' fill='%23c9a86a' fill-opacity='0.9'/%3E%3Cpath d='M40 11 Q50 18 62 11' stroke='%23c9a86a' stroke-width='1.1' stroke-opacity='0.7'/%3E%3Cpath d='M11 40 Q18 50 11 62' stroke='%23c9a86a' stroke-width='1.1' stroke-opacity='0.7'/%3E%3Ccircle cx='70' cy='11' r='2' fill='%238b7cb5' fill-opacity='0.75'/%3E%3Ccircle cx='11' cy='70' r='2' fill='%238b7cb5' fill-opacity='0.75'/%3E%3Ccircle cx='88' cy='4' r='2.2' fill='%23c9a86a' fill-opacity='0.8'/%3E%3Ccircle cx='4' cy='88' r='2.2' fill='%23c9a86a' fill-opacity='0.8'/%3E%3C/g%3E%3C/svg%3E");
+
+        /* حلية منتصف أعلى وأسفل الإطار */
+        --page-crest-h: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='18' viewBox='0 0 180 18'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='4' y1='9' x2='70' y2='9' stroke='%23c9a86a' stroke-width='1.2' stroke-opacity='0.75'/%3E%3Cline x1='110' y1='9' x2='176' y2='9' stroke='%23c9a86a' stroke-width='1.2' stroke-opacity='0.75'/%3E%3Cpath d='M90 2 L99 9 L90 16 L81 9 Z' fill='%23f7f2e7' stroke='%238b7cb5' stroke-width='1.3'/%3E%3Cpath d='M90 5 L94.5 9 L90 13 L85.5 9 Z' fill='%23c9a86a' fill-opacity='0.85'/%3E%3Ccircle cx='74' cy='9' r='2.2' fill='%233b6978' fill-opacity='0.65'/%3E%3Ccircle cx='106' cy='9' r='2.2' fill='%233b6978' fill-opacity='0.65'/%3E%3Ccircle cx='60' cy='9' r='1.5' fill='%23c9a86a' fill-opacity='0.7'/%3E%3Ccircle cx='120' cy='9' r='1.5' fill='%23c9a86a' fill-opacity='0.7'/%3E%3C/g%3E%3C/svg%3E");
+
+        /* زخارف زوايا إطارات الصور الفاخرة */
+        --frame-corner-tl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 40 L2 10 Q2 2 10 2 L40 2' stroke='%23c9a86a' stroke-width='2.1'/%3E%3Cpath d='M7 30 L7 11 Q7 7 11 7 L30 7' stroke='%238b7cb5' stroke-width='1.2' stroke-opacity='0.82'/%3E%3Cpath d='M2 18 Q13 18 18 2' stroke='%23c9a86a' stroke-width='1.3'/%3E%3Cpath d='M9 9 L14 9 L14 14 L9 14 Z' fill='%23c9a86a' fill-opacity='0.88' transform='rotate(45 11.5 11.5)'/%3E%3Ccircle cx='11.5' cy='11.5' r='1.8' fill='%23ffffff'/%3E%3Ccircle cx='35' cy='7' r='1.5' fill='%238b7cb5' fill-opacity='0.8'/%3E%3Ccircle cx='7' cy='35' r='1.5' fill='%238b7cb5' fill-opacity='0.8'/%3E%3C/g%3E%3C/svg%3E");
+        --frame-corner-tr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg transform='translate(44,0) scale(-1,1)' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 40 L2 10 Q2 2 10 2 L40 2' stroke='%23c9a86a' stroke-width='2.1'/%3E%3Cpath d='M7 30 L7 11 Q7 7 11 7 L30 7' stroke='%238b7cb5' stroke-width='1.2' stroke-opacity='0.82'/%3E%3Cpath d='M2 18 Q13 18 18 2' stroke='%23c9a86a' stroke-width='1.3'/%3E%3Cpath d='M9 9 L14 9 L14 14 L9 14 Z' fill='%23c9a86a' fill-opacity='0.88' transform='rotate(45 11.5 11.5)'/%3E%3Ccircle cx='11.5' cy='11.5' r='1.8' fill='%23ffffff'/%3E%3Ccircle cx='35' cy='7' r='1.5' fill='%238b7cb5' fill-opacity='0.8'/%3E%3Ccircle cx='7' cy='35' r='1.5' fill='%238b7cb5' fill-opacity='0.8'/%3E%3C/g%3E%3C/svg%3E");
+        --frame-corner-bl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg transform='translate(0,44) scale(1,-1)' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 40 L2 10 Q2 2 10 2 L40 2' stroke='%23c9a86a' stroke-width='2.1'/%3E%3Cpath d='M7 30 L7 11 Q7 7 11 7 L30 7' stroke='%238b7cb5' stroke-width='1.2' stroke-opacity='0.82'/%3E%3Cpath d='M2 18 Q13 18 18 2' stroke='%23c9a86a' stroke-width='1.3'/%3E%3Cpath d='M9 9 L14 9 L14 14 L9 14 Z' fill='%23c9a86a' fill-opacity='0.88' transform='rotate(45 11.5 11.5)'/%3E%3Ccircle cx='11.5' cy='11.5' r='1.8' fill='%23ffffff'/%3E%3Ccircle cx='35' cy='7' r='1.5' fill='%238b7cb5' fill-opacity='0.8'/%3E%3Ccircle cx='7' cy='35' r='1.5' fill='%238b7cb5' fill-opacity='0.8'/%3E%3C/g%3E%3C/svg%3E");
+        --frame-corner-br: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg transform='translate(44,44) scale(-1,-1)' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 40 L2 10 Q2 2 10 2 L40 2' stroke='%23c9a86a' stroke-width='2.1'/%3E%3Cpath d='M7 30 L7 11 Q7 7 11 7 L30 7' stroke='%238b7cb5' stroke-width='1.2' stroke-opacity='0.82'/%3E%3Cpath d='M2 18 Q13 18 18 2' stroke='%23c9a86a' stroke-width='1.3'/%3E%3Cpath d='M9 9 L14 9 L14 14 L9 14 Z' fill='%23c9a86a' fill-opacity='0.88' transform='rotate(45 11.5 11.5)'/%3E%3Ccircle cx='11.5' cy='11.5' r='1.8' fill='%23ffffff'/%3E%3Ccircle cx='35' cy='7' r='1.5' fill='%238b7cb5' fill-opacity='0.8'/%3E%3Ccircle cx='7' cy='35' r='1.5' fill='%238b7cb5' fill-opacity='0.8'/%3E%3C/g%3E%3C/svg%3E");
+
+        /* زخارف زوايا مصغرة متناسقة لبطاقات الباركود */
+        --qr-corner-tl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M1.5 18 L1.5 5.5 Q1.5 1.5 5.5 1.5 L18 1.5' stroke='%23c9a86a' stroke-width='1.7'/%3E%3Ccircle cx='5.5' cy='5.5' r='1.6' fill='%233b6978' fill-opacity='0.78'/%3E%3C/g%3E%3C/svg%3E");
+        --qr-corner-tr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Cg transform='translate(22,0) scale(-1,1)' fill='none' stroke-linecap='round'%3E%3Cpath d='M1.5 18 L1.5 5.5 Q1.5 1.5 5.5 1.5 L18 1.5' stroke='%23c9a86a' stroke-width='1.7'/%3E%3Ccircle cx='5.5' cy='5.5' r='1.6' fill='%233b6978' fill-opacity='0.78'/%3E%3C/g%3E%3C/svg%3E");
+        --qr-corner-bl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Cg transform='translate(0,22) scale(1,-1)' fill='none' stroke-linecap='round'%3E%3Cpath d='M1.5 18 L1.5 5.5 Q1.5 1.5 5.5 1.5 L18 1.5' stroke='%23c9a86a' stroke-width='1.7'/%3E%3Ccircle cx='5.5' cy='5.5' r='1.6' fill='%233b6978' fill-opacity='0.78'/%3E%3C/g%3E%3C/svg%3E");
+        --qr-corner-br: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Cg transform='translate(22,22) scale(-1,-1)' fill='none' stroke-linecap='round'%3E%3Cpath d='M1.5 18 L1.5 5.5 Q1.5 1.5 5.5 1.5 L18 1.5' stroke='%23c9a86a' stroke-width='1.7'/%3E%3Ccircle cx='5.5' cy='5.5' r='1.6' fill='%233b6978' fill-opacity='0.78'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* خلفية مزخرفة أكاديمية متكاملة لجميع صفحات السجل */
+    .page {
+        background-color: #fcfaf6 !important;
+        background-image:
+            var(--page-corner-tl),
+            var(--page-corner-tr),
+            var(--page-corner-bl),
+            var(--page-corner-br),
+            var(--page-crest-h),
+            var(--page-crest-h),
+            var(--ornate-bg-tile),
+            radial-gradient(ellipse at 50% 10%, rgba(235, 228, 247, 0.72) 0%, rgba(252, 250, 246, 0.45) 48%, rgba(240, 232, 214, 0.58) 100%) !important;
+        background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat, no-repeat !important;
+        background-position:
+            14px 14px,
+            calc(100% - 14px) 14px,
+            14px calc(100% - 14px),
+            calc(100% - 14px) calc(100% - 14px),
+            center 8px,
+            center calc(100% - 8px),
+            center top,
+            center center !important;
+        background-size:
+            78px 78px,
+            78px 78px,
+            78px 78px,
+            78px 78px,
+            180px 18px,
+            180px 18px,
+            120px 120px,
+            100% 100% !important;
+    }
+
+    /* إطار الصفحة المزدوج المزخرف والمذهب */
+    .page::before {
+        content: "";
+        position: absolute;
+        inset: 3.8mm;
+        border: 1.8px solid rgba(139, 124, 181, 0.56);
+        border-radius: 10px;
+        box-shadow:
+            inset 0 0 0 3px rgba(255, 253, 249, 0.65),
+            inset 0 0 0 4.5px rgba(201, 168, 106, 0.75),
+            inset 0 0 0 6.5px rgba(59, 105, 120, 0.14);
+        pointer-events: none;
+        z-index: 3;
+    }
+
+    /* إبراز الخلفية الزخرفية في جميع الصفحات الداخلية والغلاف دون طمسها بطبقة بيضاء مصمتة */
+    .cover-page {
+        background: linear-gradient(180deg, rgba(247, 243, 252, 0.58) 0%, rgba(255, 255, 255, 0.30) 45%, rgba(245, 239, 227, 0.60) 100%) !important;
+    }
+    .cover-floral-top {
+        background: linear-gradient(180deg, rgba(232, 224, 240, 0.42) 0%, rgba(247, 245, 240, 0) 100%) !important;
+    }
+    .cover-header-ministry {
+        margin: 14px 16px 0 16px;
+        border-radius: 10px 10px 0 0;
+        background: rgba(255, 253, 249, 0.88) !important;
+        border: 1.5px solid rgba(201, 168, 106, 0.65);
+        border-bottom: 2.5px solid var(--purple);
+    }
+    .bismillah-page,
+    .goals-page,
+    .vision-page,
+    .cv-page,
+    .charter-page,
+    .eval-table-page,
+    .toc-page,
+    .conclusion-page,
+    .witness-page,
+    .appendix-page {
+        background: transparent !important;
+    }
+    .toc-frame {
+        background: rgba(255, 253, 249, 0.84) !important;
+        border: 2.5px solid var(--purple) !important;
+        box-shadow:
+            inset 0 0 0 5px rgba(255, 253, 249, 0.9),
+            inset 0 0 0 7px rgba(201, 168, 106, 0.72),
+            0 6px 18px rgba(59, 105, 120, 0.1) !important;
+    }
+    .goals-list li {
+        background: rgba(255, 253, 249, 0.92) !important;
+        border: 1px solid rgba(201, 168, 106, 0.42);
+        border-right: 5px solid var(--purple) !important;
+    }
+    .bismillah-page .intro-text,
+    .conclusion-page .conclusion-text {
+        background: rgba(255, 253, 249, 0.82);
+        border: 1.5px solid rgba(201, 168, 106, 0.55);
+        border-radius: 16px;
+        padding: 24px 30px;
+        box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.75), 0 6px 18px rgba(139, 124, 181, 0.12);
+    }
+    .eval-table-page table {
+        background: rgba(255, 253, 249, 0.92);
+        border: 1.5px solid rgba(201, 168, 106, 0.65);
+    }
+    .charter-article {
+        background: rgba(255, 253, 249, 0.84);
+        border: 1px solid rgba(201, 168, 106, 0.36);
+        border-radius: 10px;
+        padding: 8px 12px 10px 12px;
+        box-shadow: 0 2px 8px rgba(59, 105, 120, 0.06);
+    }
+
+    /* ضبط هوامش الترويسة والتذييل ومحتوى الشواهد لتنسجم مع الزوايا المزخرفة */
+    .page-running-header {
+        top: 8mm !important;
+        left: 20mm !important;
+        right: 20mm !important;
+        border-bottom: 1.5px solid rgba(201, 168, 106, 0.65) !important;
+        z-index: 6;
+    }
+    .page-running-footer {
+        bottom: 8mm !important;
+        left: 20mm !important;
+        right: 20mm !important;
+        border-top: 1.5px solid rgba(201, 168, 106, 0.65) !important;
+        z-index: 6;
+    }
+    .witness-page, .appendix-page {
+        padding: 18mm 15mm 19mm 15mm !important;
+    }
+    .witness-title {
+        box-shadow:
+            0 0 0 1px rgba(201, 168, 106, 0.72),
+            0 4px 14px rgba(59, 105, 120, 0.18) !important;
+    }
+    .witness-table {
+        background: rgba(255, 253, 249, 0.88);
+    }
+    .witness-table tbody tr:not(.witness-subrow) {
+        background: rgba(255, 255, 255, 0.90);
+    }
+    .witness-table tbody tr:not(.witness-subrow):nth-child(odd) {
+        background: rgba(250, 248, 255, 0.90) !important;
+    }
+    .witness-subrow td.witness-subrow-cell {
+        background: linear-gradient(180deg, rgba(255, 253, 249, 0.92) 0%, rgba(248, 243, 253, 0.92) 100%) !important;
+        border: 1.5px solid rgba(139, 124, 181, 0.48) !important;
+        border-right: 4.5px solid var(--purple) !important;
+        box-shadow: inset 0 0 0 1px rgba(201, 168, 106, 0.32) !important;
+    }
+
+    /* ===== إطارات الصور الزخرفية الفاخرة (زوايا مذهّبة + إطار مزدوج منقوش) ===== */
+    .witness-thumb {
+        border: 2px solid rgba(139, 124, 181, 0.78) !important;
+        border-radius: 13px !important;
+        background-color: #fffdf8 !important;
+        background-image:
+            var(--frame-corner-tl),
+            var(--frame-corner-tr),
+            var(--frame-corner-bl),
+            var(--frame-corner-br),
+            linear-gradient(180deg, #fffdf9 0%, #f9f5eb 100%) !important;
+        background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat !important;
+        background-position:
+            3px 3px,
+            calc(100% - 3px) 3px,
+            3px calc(100% - 3px),
+            calc(100% - 3px) calc(100% - 3px),
+            center center !important;
+        background-size:
+            32px 32px,
+            32px 32px,
+            32px 32px,
+            32px 32px,
+            100% 100% !important;
+        box-shadow:
+            0 0 0 1px rgba(201, 168, 106, 0.62),
+            inset 0 0 0 3px #fffdf8,
+            inset 0 0 0 4.5px rgba(201, 168, 106, 0.78),
+            inset 0 0 0 6.5px rgba(139, 124, 181, 0.22),
+            0 6px 16px rgba(59, 105, 120, 0.14) !important;
+    }
+    .witness-subrow .witness-thumb {
+        padding: 32px 13px 13px 13px !important;
+    }
+    .witness-subrow .witness-thumb::before {
+        content: "✦ شاهد " counter(witness-card, arabic-indic) " ✦" !important;
+        top: 8px !important;
+        right: 50% !important;
+        transform: translateX(50%) !important;
+        font-size: 9.8px !important;
+        font-weight: 800 !important;
+        color: var(--dark) !important;
+        background: linear-gradient(135deg, #f6f2fc 0%, #f8eed9 100%) !important;
+        border: 1.2px solid rgba(201, 168, 106, 0.78) !important;
+        box-shadow: 0 1px 4px rgba(201, 168, 106, 0.24) !important;
+        padding: 1px 11px !important;
+        white-space: nowrap !important;
+    }
+    .witness-thumb img {
+        border: 1.5px solid rgba(201, 168, 106, 0.72) !important;
+        border-radius: 7px !important;
+        box-shadow:
+            0 0 0 2px #ffffff,
+            0 0 0 3px rgba(139, 124, 181, 0.26),
+            0 3px 8px rgba(44, 44, 84, 0.09) !important;
+    }
+    .witness-thumb-caption {
+        background: linear-gradient(180deg, #fbf8ff 0%, #f5eddb 100%) !important;
+        border-top: 1.5px solid rgba(201, 168, 106, 0.8) !important;
+        border-right: 2.5px solid #c9a86a !important;
+        border-left: 2.5px solid #c9a86a !important;
+        border-bottom: 1px solid rgba(201, 168, 106, 0.5) !important;
+        border-radius: 0 0 7px 7px !important;
+        margin-top: 9px !important;
+        padding: 7px 10px !important;
+    }
+    .witness-qr-photo {
+        border: 1.5px solid rgba(201, 168, 106, 0.78) !important;
+        border-radius: 8px !important;
+        background: #fffdf8 !important;
+        padding: 5px !important;
+        box-shadow: inset 0 0 0 2px #ffffff, 0 2px 7px rgba(59, 105, 120, 0.1) !important;
+    }
+
+    /* ===== إطارات الباركودات الزخرفية المتناسقة مع إطارات الصور ===== */
+    .witness-qr-item,
+    .witness-qr-item.qr-only,
+    .witness-qr-item.qr-with-desc {
+        border: 1.5px solid rgba(59, 105, 120, 0.48) !important;
+        border-top: 3px solid var(--accent) !important;
+        border-radius: 11px !important;
+        background-color: #fffdf9 !important;
+        background-image:
+            var(--qr-corner-tl),
+            var(--qr-corner-tr),
+            var(--qr-corner-bl),
+            var(--qr-corner-br),
+            linear-gradient(180deg, #ffffff 0%, #faf6ec 100%) !important;
+        background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat !important;
+        background-position:
+            2px 2px,
+            calc(100% - 2px) 2px,
+            2px calc(100% - 2px),
+            calc(100% - 2px) calc(100% - 2px),
+            center center !important;
+        background-size: 18px 18px, 18px 18px, 18px 18px, 18px 18px, 100% 100% !important;
+        box-shadow:
+            inset 0 0 0 2px rgba(255, 255, 255, 0.85),
+            0 4px 12px rgba(59, 105, 120, 0.11) !important;
+    }
+    .witness-section-qr-box {
+        background-color: #fffdf9 !important;
+        background-image:
+            var(--frame-corner-tl),
+            var(--frame-corner-tr),
+            var(--frame-corner-bl),
+            var(--frame-corner-br),
+            linear-gradient(135deg, #fbf9ff 0%, #f7f1e3 100%) !important;
+        background-repeat: no-repeat !important;
+        background-position:
+            3px 3px,
+            calc(100% - 3px) 3px,
+            3px calc(100% - 3px),
+            calc(100% - 3px) calc(100% - 3px),
+            center center !important;
+        background-size: 30px 30px, 30px 30px, 30px 30px, 30px 30px, 100% 100% !important;
+        border: 2px solid var(--purple) !important;
+        box-shadow:
+            inset 0 0 0 3px #fffdf8,
+            inset 0 0 0 4.5px rgba(201, 168, 106, 0.72),
+            0 5px 14px rgba(139, 124, 181, 0.16) !important;
+    }
+    @media print {
+        .page::before, .page, .witness-thumb, .witness-qr-item, .witness-section-qr-box {
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+    }
+    @media screen and (max-width: 860px) {
+        body:not(.print-preview-mode):not(.pdf-exporting):not(.printing-now) .page {
+            background-size: 52px 52px, 52px 52px, 52px 52px, 52px 52px, 120px 14px, 120px 14px, 100px 100px, 100% 100% !important;
+        }
+        body:not(.print-preview-mode):not(.pdf-exporting):not(.printing-now) .page::before {
+            inset: 6px;
+        }
+    }
+</style>
 <style id="canvaDynamicThemeCss"></style>
 </head>
 <body>
@@ -2843,7 +3247,7 @@
                 </tr>
                 <tr data-witness-type="تقرير / صور">
                     <td class="col-witness" style="width:70%;"><div class="cell-content" contenteditable="true">تفعيل المناسبات العالمية (اليوم العالمي للأشخاص ذوي الإعاقة) وإشراك الطالبات في الأنشطة التوعوية</div></td>
-                    <td class="col-evidence" style="width:30%;" data-witness='{"images":["/assets/aistudio/bgc_s1_disability_wa0014.jpg"],"imageCaptions":["شاهد رقم (1): توثيق تفعيل اليوم العالمي للأشخاص ذوي الإعاقة، وإشراك الطالبات في الأنشطة التوعوية، والتواصل مع أولياء الأمور لتسليم شهادات الورشة."],"links":[],"imageSize":520,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":1}'><div class="witness-evidence-cell"></div></td>
+                    <td class="col-evidence" style="width:30%;" data-witness='{"images":["/assets/aistudio/bgc_s1_disability_wa0014.jpg"],"imageCaptions":["شاهد رقم (1): توثيق تفعيل اليوم العالمي للأشخاص ذوي الإعاقة، وإشراك الطالبات في الأنشطة التوعوية، والتواصل مع أولياء الأمور لتسليم شهادات الورشة."],"links":[],"imageSize":480,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":1}'><div class="witness-evidence-cell"></div></td>
                 </tr>
             </tbody>
         </table>
@@ -2991,15 +3395,15 @@
                 </tr>
                 <tr data-witness-type="رسائل / صور">
                     <td class="col-witness" style="width:70%;"><div class="cell-content" contenteditable="true">استخدام وسائل التواصل الحديثة</div></td>
-                    <td class="col-evidence" style="width:30%;" data-witness='{"images":["/assets/aistudio/bgc_s3_wa0010.jpg"],"imageCaptions":["شاهد رقم (7): استخدام قنوات التواصل الرقمية (الواتساب) للرد على استفسارات أولياء الأمور حول رابط الاختبار الإلكتروني التحضيري وإرسال خطة مراجعة الوحدة الثانية (من ص ٦٤ إلى ص ٩٤)."],"links":[],"imageSize":520,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":1}'><div class="witness-evidence-cell"></div></td>
+                    <td class="col-evidence" style="width:30%;" data-witness='{"images":["/assets/aistudio/bgc_s3_wa0010.jpg"],"imageCaptions":["شاهد رقم (7): استخدام قنوات التواصل الرقمية (الواتساب) للرد على استفسارات أولياء الأمور حول رابط الاختبار الإلكتروني التحضيري وإرسال خطة مراجعة الوحدة الثانية (من ص ٦٤ إلى ص ٩٤)."],"links":[],"imageSize":480,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":1}'><div class="witness-evidence-cell"></div></td>
                 </tr>
                 <tr data-witness-type="رسائل / صور">
                     <td class="col-witness" style="width:70%;"><div class="cell-content" contenteditable="true">تنويع قنوات التواصل مع أولياء الأمور لمتابعة التحصيل الدراسي</div></td>
-                    <td class="col-evidence" style="width:30%;" data-witness='{"images":["/assets/aistudio/bgc_s3_wa0007.jpg"],"imageCaptions":["شاهد تواصل أ/ أسماء ياسين الخيري المباشر مع أمهات طالبات الصف السادس عبر الواتساب لتهنئة وتكريم الطالبات المتفوقات في اختبار الفترة الأولى، وتحفيزهن ومتابعة استعدادهن للاختبارات."],"links":[],"imageSize":520,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":1}'><div class="witness-evidence-cell"></div></td>
+                    <td class="col-evidence" style="width:30%;" data-witness='{"images":["/assets/aistudio/bgc_s3_wa0007.jpg"],"imageCaptions":["شاهد تواصل أ/ أسماء ياسين الخيري المباشر مع أمهات طالبات الصف السادس عبر الواتساب لتهنئة وتكريم الطالبات المتفوقات في اختبار الفترة الأولى، وتحفيزهن ومتابعة استعدادهن للاختبارات."],"links":[],"imageSize":480,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":1}'><div class="witness-evidence-cell"></div></td>
                 </tr>
                 <tr data-witness-type="رسائل / صور">
                     <td class="col-witness" style="width:70%;"><div class="cell-content" contenteditable="true">الاستماع لملاحظات أولياء الأمور</div></td>
-                    <td class="col-evidence" style="width:30%;" data-witness='{"images":["/assets/aistudio/bgc_s3_wa0011.jpg"],"imageCaptions":["شاهد رقم (6): التفاعل الفوري مع ملاحظة ولي أمر الطالبة (رحمه) وتعديل رابط الاختبار التحضيري وإعادة إرساله مع خطة المراجعة الأسبوعية."],"links":[],"imageSize":520,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":1}'><div class="witness-evidence-cell"></div></td>
+                    <td class="col-evidence" style="width:30%;" data-witness='{"images":["/assets/aistudio/bgc_s3_wa0011.jpg"],"imageCaptions":["شاهد رقم (6): التفاعل الفوري مع ملاحظة ولي أمر الطالبة (رحمه) وتعديل رابط الاختبار التحضيري وإعادة إرساله مع خطة المراجعة الأسبوعية."],"links":[],"imageSize":480,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":1}'><div class="witness-evidence-cell"></div></td>
                 </tr>
                 <tr data-witness-type="تقرير">
                     <td class="col-witness" style="width:70%;"><div class="cell-content" contenteditable="true">التواصل مع الأسرة وأولياء الأمور في إطار مبادرة الانضباط المدرسي وفرصة «وعي رقمي» التوعوية</div></td>
@@ -3152,11 +3556,11 @@
             <tbody id="std-tbody-5">
                 <tr data-witness-type="خطة / سجل">
                     <td class="col-witness" style="width:70%;"><div class="cell-content" contenteditable="true">خطط علاجية للطلاب الضعاف</div></td>
-                    <td class="col-evidence" style="width:30%;" data-witness='{"images":["/assets/aistudio/pw_p31_remedial_msg.jpg"],"imageCaptions":["شاهد رقم (4): توثيق متابعة البرامج العلاجية والخطة العلاجية، والتواصل الفردي مع أولياء أمور الطالبات اللاتي يحتجن متابعة."],"links":[],"imageSize":380,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":1}'><div class="witness-evidence-cell"></div></td>
+                    <td class="col-evidence" style="width:30%;" data-witness='{"images":["/assets/aistudio/pw_p31_remedial_msg.jpg"],"imageCaptions":["شاهد رقم (4): توثيق متابعة البرامج العلاجية والخطة العلاجية، والتواصل الفردي مع أولياء أمور الطالبات اللاتي يحتجن متابعة."],"links":[],"imageSize":480,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":1}'><div class="witness-evidence-cell"></div></td>
                 </tr>
                 <tr data-witness-type="خطة / سجل">
                     <td class="col-witness" style="width:70%;"><div class="cell-content" contenteditable="true">خطط إثرائية للطلاب المتميزين</div></td>
-                    <td class="col-evidence" style="width:30%;" data-witness='{"images":["/assets/aistudio/cert_p10_grade4_malak.jpg","/assets/aistudio/pw_p32_beabras_card.jpg"],"imageCaptions":["شاهد تكريم الطالبة المتميزة (ملك علي) بالمركز الأول في التفاعل والمشاركة ضمن الأنشطة الإثرائية.","إعلان الورشة التدريبية لمسابقة بيبراس موهبة للمعلوماتية ٢٠٢٦م / ١٤٤٨هـ ضمن البرامج الإثرائية."],"links":[],"imageSize":320,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":2}'><div class="witness-evidence-cell"></div></td>
+                    <td class="col-evidence" style="width:30%;" data-witness='{"images":["/assets/aistudio/cert_p10_grade4_malak.jpg","/assets/aistudio/pw_p32_beabras_card.jpg"],"imageCaptions":["شاهد تكريم الطالبة المتميزة (ملك علي) بالمركز الأول في التفاعل والمشاركة ضمن الأنشطة الإثرائية.","إعلان الورشة التدريبية لمسابقة بيبراس موهبة للمعلوماتية ٢٠٢٦م / ١٤٤٨هـ ضمن البرامج الإثرائية."],"links":[],"imageSize":330,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":2}'><div class="witness-evidence-cell"></div></td>
                 </tr>
                 <tr data-witness-type="شهادة / صور">
                     <td class="col-witness" style="width:70%;"><div class="cell-content" contenteditable="true">تكريم الطلاب والطالبات المتفوقات وإشراك أولياء الأمور في الاحتفاء بهن</div></td>
@@ -3190,7 +3594,7 @@
             <tbody id="std-tbody-6">
                 <tr data-witness-type="خطة / سجل / باركود">
                     <td class="col-witness" style="width:70%;"><div class="cell-content" contenteditable="true">خطة توزيع المنهج</div></td>
-                    <td class="col-evidence" style="width:30%;" data-witness='{"images":["/assets/aistudio/IMG-20261220-WA0008_31f98204.jpg"],"imageCaptions":["توثيق خطة توزيع المنهج عبر تطبيق «تحضيري» المرتبط بمنصة «مدرستي» (الأسبوع السابع عشر: من الأحد ١١ إلى الخميس ١٥ رجب ١٤٤٨هـ) مع جدول الحصص وخيارات الحضور والدخول عبر تيمز."],"links":[{"url":"https://drive.google.com/file/d/10rK-_JAuOfh7ZhgOiEix6xy7olHZX6Al/view?usp=drivesdk","title":"شاهد الالتزام بالخطة الدراسية وتوزيع المنهج"}],"imageSize":520,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":1}'><div class="witness-evidence-cell"></div></td>
+                    <td class="col-evidence" style="width:30%;" data-witness='{"images":["/assets/aistudio/IMG-20261220-WA0008_31f98204.jpg"],"imageCaptions":["توثيق خطة توزيع المنهج عبر تطبيق «تحضيري» المرتبط بمنصة «مدرستي» (الأسبوع السابع عشر: من الأحد ١١ إلى الخميس ١٥ رجب ١٤٤٨هـ) مع جدول الحصص وخيارات الحضور والدخول عبر تيمز."],"links":[{"url":"https://drive.google.com/file/d/10rK-_JAuOfh7ZhgOiEix6xy7olHZX6Al/view?usp=drivesdk","title":"شاهد الالتزام بالخطة الدراسية وتوزيع المنهج"}],"imageSize":480,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":1}'><div class="witness-evidence-cell"></div></td>
                 </tr>
                 <tr data-witness-type="سجل / صور / باركود">
                     <td class="col-witness" style="width:70%;"><div class="cell-content" contenteditable="true">إعداد الدروس اليومية</div></td>
@@ -3236,7 +3640,7 @@
                 </tr>
                 <tr data-witness-type="صور / تقنية">
                     <td class="col-witness" style="width:70%;"><div class="cell-content" contenteditable="true">توظيف أدوات الذكاء الاصطناعي (AI) والوسائط التفاعلية في التدريس</div></td>
-                    <td class="col-evidence" style="width:30%;" data-witness='{"images":["/assets/aistudio/w26_wa0014_ai_vidnoz.jpg"],"imageCaptions":["توظيف تقنيات الذكاء الاصطناعي وإنشاء شخصية أفاتار تعليمية تفاعلية عبر أداة (Vidnoz) لشرح مفاهيم الدرس."],"links":[],"imageSize":520,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":1}'><div class="witness-evidence-cell"></div></td>
+                    <td class="col-evidence" style="width:30%;" data-witness='{"images":["/assets/aistudio/w26_wa0014_ai_vidnoz.jpg"],"imageCaptions":["توظيف تقنيات الذكاء الاصطناعي وإنشاء شخصية أفاتار تعليمية تفاعلية عبر أداة (Vidnoz) لشرح مفاهيم الدرس."],"links":[],"imageSize":480,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":1}'><div class="witness-evidence-cell"></div></td>
                 </tr>
             </tbody>
         </table>
@@ -3321,11 +3725,11 @@
                 </tr>
                 <tr data-witness-type="رسائل / صور">
                     <td class="col-witness" style="width:70%;"><div class="cell-content" contenteditable="true">تفعيل السلوك الإيجابي (الحضور والالتزام) ومتابعة الواجبات وإعلان المسابقات</div></td>
-                    <td class="col-evidence" style="width:30%;" data-witness='{"images":["/assets/aistudio/pw_p45_positive_behavior.jpg"],"imageCaptions":["شاهد رقم (9): توثيق تعزيز السلوك الإيجابي (الحضور والالتزام) بالكلمات التشجيعية لطالبات الصف السادس، ومتابعة أولياء الأمور لإرسال الواجبات، وإعلان مسابقة سافي والاختبار التحضيري."],"links":[],"imageSize":440,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":1}'><div class="witness-evidence-cell"></div></td>
+                    <td class="col-evidence" style="width:30%;" data-witness='{"images":["/assets/aistudio/pw_p45_positive_behavior.jpg"],"imageCaptions":["شاهد رقم (9): توثيق تعزيز السلوك الإيجابي (الحضور والالتزام) بالكلمات التشجيعية لطالبات الصف السادس، ومتابعة أولياء الأمور لإرسال الواجبات، وإعلان مسابقة سافي والاختبار التحضيري."],"links":[],"imageSize":480,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":1}'><div class="witness-evidence-cell"></div></td>
                 </tr>
                 <tr data-witness-type="رسائل / صور">
                     <td class="col-witness" style="width:70%;"><div class="cell-content" contenteditable="true">الانضباط المدرسي والمتابعة: متابعة غياب الطالبات وتقديم الأعذار والتواصل مع أولياء الأمور</div></td>
-                    <td class="col-evidence" style="width:30%;" data-witness='{"images":["/assets/aistudio/w26_wa0026_absent_list.jpg","/assets/aistudio/pw_p46_absent_tech2.jpg"],"imageCaptions":["رصد الحضور والغياب ومتابعة الطالبات غير المستجيبات في قائمة المشاركين عبر منصة تيمز.","توثيق سجل المتابعة اليومية للانضباط وحصر الغياب والأعذار الصفية."],"links":[],"imageSize":320,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":2}'><div class="witness-evidence-cell"></div></td>
+                    <td class="col-evidence" style="width:30%;" data-witness='{"images":["/assets/aistudio/w26_wa0026_absent_list.jpg","/assets/aistudio/pw_p46_absent_tech2.jpg"],"imageCaptions":["رصد الحضور والغياب ومتابعة الطالبات غير المستجيبات في قائمة المشاركين عبر منصة تيمز.","توثيق سجل المتابعة اليومية للانضباط وحصر الغياب والأعذار الصفية."],"links":[],"imageSize":330,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":2}'><div class="witness-evidence-cell"></div></td>
                 </tr>
                 <tr data-witness-type="صور / لقطات شاشة">
                     <td class="col-witness" style="width:70%;"><div class="cell-content" contenteditable="true">الإدارة الصفية الافتراضية وضبط التفاعل ورصد الحضور عبر منصة تيمز</div></td>
@@ -3461,7 +3865,7 @@
                 </tr>
                 <tr data-witness-type="نماذج / صور / باركود">
                     <td class="col-witness" style="width:70%;"><div class="cell-content" contenteditable="true">نماذج من الاختبارات الإلكترونية</div></td>
-                    <td class="col-evidence" style="width:30%;" data-witness='{"images":["/assets/aistudio/w26_wa0004_ktahdiri_exam.jpg"],"imageCaptions":["نموذج الاختبار الإلكتروني للفترة الثانية في مادة الاجتماعيات (الصف الرابع — ١٩ سؤالاً / ٢٣ درجة) عبر منصة التحضيري."],"links":[{"url":"https://k.tahdiri.com/forms/exam?c=XPSG8C75G5ZM","title":"نموذج اختبار تحضيري فورمز (1)"},{"url":"https://k.tahdiri.com/forms/exam?c=Q3U78X7DKUHR","title":"نموذج اختبار تحضيري فورمز (2)"}],"imageSize":520,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":1}'><div class="witness-evidence-cell"></div></td>
+                    <td class="col-evidence" style="width:30%;" data-witness='{"images":["/assets/aistudio/w26_wa0004_ktahdiri_exam.jpg"],"imageCaptions":["نموذج الاختبار الإلكتروني للفترة الثانية في مادة الاجتماعيات (الصف الرابع — ١٩ سؤالاً / ٢٣ درجة) عبر منصة التحضيري."],"links":[{"url":"https://k.tahdiri.com/forms/exam?c=XPSG8C75G5ZM","title":"نموذج اختبار تحضيري فورمز (1)"},{"url":"https://k.tahdiri.com/forms/exam?c=Q3U78X7DKUHR","title":"نموذج اختبار تحضيري فورمز (2)"}],"imageSize":480,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":1}'><div class="witness-evidence-cell"></div></td>
                 </tr>
                 <tr data-witness-type="سجل / صور">
                     <td class="col-witness" style="width:70%;"><div class="cell-content" contenteditable="true">ملفات إنجاز الطالب</div></td>
@@ -3473,7 +3877,7 @@
                 </tr>
                 <tr data-witness-type="تقرير / صور / باركود">
                     <td class="col-witness" style="width:70%;"><div class="cell-content" contenteditable="true">أدوات التقويم البديل والتقويم الختامي/البنائي المضمنة في تقارير الاستراتيجيات (بطاقة الخروج 3-2-1، استراتيجية 1-2-3، والدقيقة الواحدة)</div></td>
-                    <td class="col-evidence" style="width:30%;" data-witness='{"images":["/assets/aistudio/w26_wa0029_formative.jpg"],"imageCaptions":["نموذج التقويم التكويني البنائي الفوري داخل الدرس الافتراضي حول ملوك المملكة العربية السعودية."],"links":[{"url":"https://drive.google.com/file/d/1XMJzbdVL71c4CzqX0PtuUrkPsSatdjUz/view?usp=drivesdk","title":"شواهد استراتيجيات التعلم النشط والتقويم البديل"}],"imageSize":520,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":1,"reportRef":{"targetId":"witness-report-alt-assessment-ref","title":"توثيق أدوات التقويم البديل والبنائي (بطاقة الخروج 3-2-1، استراتيجية 1-2-3، الدقيقة الواحدة)","badge":"شاهد مرفق أسفل الجدول"}}'><div class="witness-evidence-cell"></div></td>
+                    <td class="col-evidence" style="width:30%;" data-witness='{"images":["/assets/aistudio/w26_wa0029_formative.jpg"],"imageCaptions":["نموذج التقويم التكويني البنائي الفوري داخل الدرس الافتراضي حول ملوك المملكة العربية السعودية."],"links":[{"url":"https://drive.google.com/file/d/1XMJzbdVL71c4CzqX0PtuUrkPsSatdjUz/view?usp=drivesdk","title":"شواهد استراتيجيات التعلم النشط والتقويم البديل"}],"imageSize":480,"imageSizeMode":"px","imageFit":"contain","placement":"full-row","columns":1,"reportRef":{"targetId":"witness-report-alt-assessment-ref","title":"توثيق أدوات التقويم البديل والبنائي (بطاقة الخروج 3-2-1، استراتيجية 1-2-3، الدقيقة الواحدة)","badge":"شاهد مرفق أسفل الجدول"}}'><div class="witness-evidence-cell"></div></td>
                 </tr>
             </tbody>
         </table>
@@ -4278,14 +4682,14 @@ function buildQrLinkCardHtml(data, link, overrideQrSize) {
         </a>`
         : '';
     if (hideLabel && !hasImage && !safeDesc) {
-        const qSz = overrideQrSize || 68;
+        const qSz = overrideQrSize || 80;
         return `<div class="witness-qr-item qr-only${isVideo ? ' has-video-badge' : ''}">
             <div class="qr-container" data-url="${safeUrl}" data-qr-size="${qSz}" style="margin:0 auto;"></div>
             ${videoBadgeHtml}
         </div>`;
     }
     if (hideLabel) {
-        const qSz = overrideQrSize || 70;
+        const qSz = overrideQrSize || 80;
         return `<div class="witness-qr-item qr-with-desc${isVideo ? ' has-video-badge' : ''}${hasImage ? ' has-photo' : ''}">
             <div class="qr-container" data-url="${safeUrl}" data-qr-size="${qSz}" style="margin:0 auto;"></div>
             ${videoBadgeHtml}
@@ -4314,10 +4718,10 @@ function buildQrMarkup(data, isSubrow = false) {
         const singleRichCls = richLinks.length === 1 ? ' single-rich' : '';
         let html = '<div class="witness-qr witness-qr-mixed">';
         html += `<div class="witness-qr-rich-grid${singleRichCls}">`;
-        richLinks.forEach(link => { html += buildQrLinkCardHtml(data, link, 68); });
+        richLinks.forEach(link => { html += buildQrLinkCardHtml(data, link, 80); });
         html += '</div>';
         html += '<div class="witness-qr-plain-row">';
-        plainLinks.forEach(link => { html += buildQrLinkCardHtml(data, link, 64); });
+        plainLinks.forEach(link => { html += buildQrLinkCardHtml(data, link, 80); });
         html += '</div></div>';
         return html;
     }
@@ -4333,7 +4737,7 @@ function buildQrMarkup(data, isSubrow = false) {
     }
     let html = `<div class="witness-qr${allHide ? ' qr-only-grid' : ''}${singleRich ? ' single-rich-qr' : ''}${subrowGridCls}">`;
     data.links.forEach((link) => {
-        html += buildQrLinkCardHtml(data, link, isSubrow ? 66 : 72);
+        html += buildQrLinkCardHtml(data, link, isSubrow ? 82 : 76);
     });
     html += '</div>';
     return html;
@@ -4615,7 +5019,7 @@ function addNewPage() {
 }
 
 /* ============ الحفظ والاسترجاع ============ */
-const DEFAULT_CONTENT_VERSION = '2026-12-21-v40';
+const DEFAULT_CONTENT_VERSION = '2026-12-21-v42';
 const HIDE_EMPTY_WITNESS_KEY = 'perf_hide_empty_on_print_v1';
 let hasUserEdited = false;
 let pendingConfirmCb = null;
