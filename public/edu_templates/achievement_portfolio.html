@@ -1138,6 +1138,18 @@
     right: 7.5%;
     height: 31.2%;
   }
+  .cs-cartouche.is-square {
+    top: 31.8%;
+    left: 17.5%;
+    right: 17.5%;
+    height: 33.2%;
+  }
+  .cs-cartouche.is-dual {
+    top: 31.6%;
+    left: 14.5%;
+    right: 14.5%;
+    height: 55.8%;
+  }
   .cs-cartouche.is-portrait {
     top: 32.4%;
     left: 16%;
@@ -1157,6 +1169,34 @@
     justify-content: center;
     overflow: hidden;
   }
+  .cs-cartouche.is-dual .cs-cartouche-inner {
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px;
+    background: #fdfaf2;
+  }
+  .cs-dual-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    border: 1px solid #d8c39b;
+    border-radius: 4px;
+    padding: 3px;
+    overflow: hidden;
+  }
+  .cs-dual-item.math { flex: 0 0 38%; }
+  .cs-dual-item.science { flex: 1 1 auto; }
+  .cs-dual-item img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    cursor: zoom-in;
+  }
   .cs-cert-img {
     display: block;
     max-width: 100%;
@@ -1170,6 +1210,12 @@
   .cs-cartouche.is-landscape .cs-cert-img {
     width: 100%;
     height: 100%;
+    object-fit: contain;
+  }
+  .cs-cartouche.is-square .cs-cert-img {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
     object-fit: contain;
   }
   .cs-cartouche.is-portrait .cs-cert-img {
@@ -1599,7 +1645,7 @@
   <button type="button" onclick="printDocument()">🖨️ طباعة مباشرة</button>
   <button type="button" id="btnZoomFit" class="zoom-btn active" onclick="setPreviewZoom('fit')">🔍 ملائمة للشاشة</button>
   <button type="button" id="btnZoomFull" class="zoom-btn" onclick="setPreviewZoom('full')">🔍 100% A4</button>
-  <span class="page-counter" id="previewPageCounter">إجمالي الصفحات: 12 صفحة A4</span>
+  <span class="page-counter" id="previewPageCounter">إجمالي الصفحات: 16 صفحة A4</span>
 </div>
 
 <!-- شاشة تقدم تصدير PDF -->
@@ -1954,7 +2000,7 @@
 
         <div class="acad-folio-footer">
           <span class="editable-area" contenteditable="true">الإدارة العامة للتعليم بمنطقة نجران</span>
-          <span class="acad-folio-num">٢ / ١٢</span>
+          <span class="acad-folio-num">٢ / ١٦</span>
         </div>
       </div>
     </div>
@@ -2053,7 +2099,7 @@
 
         <div class="acad-folio-footer">
           <span class="editable-area" contenteditable="true">مدرسة آمنة بنت عفان للطفولة المبكرة</span>
-          <span class="acad-folio-num">٣ / ١٢</span>
+          <span class="acad-folio-num">٣ / ١٦</span>
         </div>
       </div>
     </div>
@@ -2093,7 +2139,7 @@
 
         <div class="acad-folio-footer">
           <span class="editable-area" contenteditable="true">وزارة التعليم &bull; المملكة العربية السعودية</span>
-          <span class="acad-folio-num">٤ / ١٢</span>
+          <span class="acad-folio-num">٤ / ١٦</span>
         </div>
       </div>
     </div>
@@ -2113,7 +2159,7 @@
         <img class="cs-cert-img" loading="eager" decoding="sync" src="/assets/aistudio/IMG-20261219-WA0071_1ac83d88.jpg" alt="الرخصة المهنية التعليمية - أسماء ياسين شامي الخيري" onclick="openImageLightbox(this.src)">
       </div>
     </div>
-    <div class="cs-folio-tag">٥ / ١٢</div>
+    <div class="cs-folio-tag">٥ / ١٦</div>
   </section>
 
   <!-- 6. شهادة حضور الدرس التطبيقي «الإحسان إلى الحيوان» -->
@@ -2130,7 +2176,7 @@
         <img class="cs-cert-img" loading="eager" decoding="sync" src="/assets/aistudio/w26_wa0003_cert_animals.jpg" onerror="this.onerror=null;this.src='/assets/aistudio/Screenshot_20261220-125907-433_12135a25.png';" alt="شهادة شكر وتقدير - الدرس التطبيقي الإحسان إلى الحيوان" onclick="openImageLightbox(this.src)">
       </div>
     </div>
-    <div class="cs-folio-tag">٦ / ١٢</div>
+    <div class="cs-folio-tag">٦ / ١٦</div>
   </section>
 
   <!-- 7. شهادة حضور الدرس التطبيقي لحرف (ش) -->
@@ -2147,7 +2193,7 @@
         <img class="cs-cert-img" loading="eager" decoding="sync" src="/assets/aistudio/w26_wa0032_cert_sheen.jpg" onerror="this.onerror=null;this.src='/assets/aistudio/IMG-20261215-WA0032_d7bc3d79.jpg';" alt="شهادة شكر وتقدير - الدرس التطبيقي لحرف ش" onclick="openImageLightbox(this.src)">
       </div>
     </div>
-    <div class="cs-folio-tag">٧ / ١٢</div>
+    <div class="cs-folio-tag">٧ / ١٦</div>
   </section>
 
   <!-- 8. شهادات شكر وتقدير — متفوقات الرياضيات والعلوم (الصف الخامس) -->
@@ -2159,12 +2205,17 @@
     <div class="cs-caption-strip">
       <div class="cs-caption-pill editable-area" contenteditable="true">أميرات الصف الخامس الابتدائي &bull; الدرجة الكاملة ٢٠/٢٠ — الفترة الأولى</div>
     </div>
-    <div class="cs-cartouche is-portrait">
+    <div class="cs-cartouche is-dual">
       <div class="cs-cartouche-inner">
-        <img class="cs-cert-img" loading="eager" decoding="sync" src="/assets/aistudio/IMG-20261206-WA0013_d1207550.jpg" alt="شهادات شكر وتقدير - طالبات الصف الخامس الابتدائي" onclick="openImageLightbox(this.src)">
+        <div class="cs-dual-item math">
+          <img loading="eager" decoding="sync" src="/assets/aistudio/cert_p8_grade5_math.jpg" alt="شهادة متفوقات الرياضيات 20/20 - الصف الخامس الابتدائي" onclick="openImageLightbox(this.src)">
+        </div>
+        <div class="cs-dual-item science">
+          <img loading="eager" decoding="sync" src="/assets/aistudio/cert_p8_grade5_science.jpg" alt="شهادة شكر وتقدير مادة العلوم - الصف الخامس الابتدائي" onclick="openImageLightbox(this.src)">
+        </div>
       </div>
     </div>
-    <div class="cs-folio-tag">٨ / ١٢</div>
+    <div class="cs-folio-tag">٨ / ١٦</div>
   </section>
 
   <!-- 9. شهادات مبدعات الصف السادس — الدراسات الاجتماعية -->
@@ -2176,12 +2227,12 @@
     <div class="cs-caption-strip">
       <div class="cs-caption-pill editable-area" contenteditable="true">الصف السادس الابتدائي &bull; وئام &bull; ربى &bull; وسمية &bull; سارية &bull; شهد خالد</div>
     </div>
-    <div class="cs-cartouche is-portrait">
+    <div class="cs-cartouche is-square">
       <div class="cs-cartouche-inner">
-        <img class="cs-cert-img" loading="eager" decoding="sync" src="/assets/aistudio/IMG-20261206-WA0015_d6334062.jpg" alt="شهادات شكر وتقدير - مبدعات الصف السادس" onclick="openImageLightbox(this.src)">
+        <img class="cs-cert-img" loading="eager" decoding="sync" src="/assets/aistudio/cert_p9_grade6_creative.jpg" alt="شهادة شكر وتقدير - مبدعات الصف السادس" onclick="openImageLightbox(this.src)">
       </div>
     </div>
-    <div class="cs-folio-tag">٩ / ١٢</div>
+    <div class="cs-folio-tag">٩ / ١٦</div>
   </section>
 
   <!-- 10. شهادة المركز الأول — بطلة التميز «ملك علي» -->
@@ -2193,12 +2244,12 @@
     <div class="cs-caption-strip">
       <div class="cs-caption-pill editable-area" contenteditable="true">نجمات الصف الرابع الابتدائي &bull; التفاعل والمشاركة وحل الواجبات</div>
     </div>
-    <div class="cs-cartouche is-portrait">
+    <div class="cs-cartouche is-square">
       <div class="cs-cartouche-inner">
-        <img class="cs-cert-img" loading="eager" decoding="sync" src="/assets/aistudio/IMG-20261206-WA0006_5ff6c371.jpg" alt="شهادة المركز الأول - بطلة التميز ملك علي" onclick="openImageLightbox(this.src)">
+        <img class="cs-cert-img" loading="eager" decoding="sync" src="/assets/aistudio/cert_p10_grade4_malak.jpg" alt="شهادة المركز الأول - بطلة التميز ملك علي" onclick="openImageLightbox(this.src)">
       </div>
     </div>
-    <div class="cs-folio-tag">١٠ / ١٢</div>
+    <div class="cs-folio-tag">١٠ / ١٦</div>
   </section>
 
   <!-- 11. شهادة المركز الأول — الطالبتان «وئام وربى» -->
@@ -2210,25 +2261,93 @@
     <div class="cs-caption-strip">
       <div class="cs-caption-pill editable-area" contenteditable="true">مبدعات الصف السادس الابتدائي &bull; الدراسات الاجتماعية</div>
     </div>
-    <div class="cs-cartouche is-portrait">
+    <div class="cs-cartouche is-square">
       <div class="cs-cartouche-inner">
-        <img class="cs-cert-img" loading="eager" decoding="sync" src="/assets/aistudio/IMG-20261206-WA0012_85fa4178.jpg" alt="شهادة شكر وتقدير - المركز الأول وئام وربى في الدراسات الاجتماعية" onclick="openImageLightbox(this.src)">
+        <img class="cs-cert-img" loading="eager" decoding="sync" src="/assets/aistudio/cert_p11_grade6_wiam_ruba.jpg" alt="شهادة شكر وتقدير - المركز الأول وئام وربى في الدراسات الاجتماعية" onclick="openImageLightbox(this.src)">
       </div>
     </div>
-    <div class="cs-folio-tag">١١ / ١٢</div>
+    <div class="cs-folio-tag">١١ / ١٦</div>
   </section>
 
-  <!-- 12. الخاتمة (صفحة كاملة بالصورة المرفقة) -->
+  <!-- 12. شهادة إتمام تدريب — ورشة إدارة المخاطر -->
+  <section class="page cert-showcase">
+    <img class="cs-bg-img" loading="eager" decoding="sync" src="/assets/aistudio/1797763653860_3448d8fa.jpg" alt="">
+    <div class="cs-scroll-patch">
+      <h2 class="cs-title-text compact editable-area" contenteditable="true">شهادة إتمام تدريب<br>ورشة إدارة المخاطر</h2>
+    </div>
+    <div class="cs-caption-strip">
+      <div class="cs-caption-pill editable-area" contenteditable="true">البرنامج الإلزامي غير المتزامن &bull; وزارة التعليم &bull; ١٢ سبتمبر ٢٠٢٦ م &bull; ساعتان تدريبيتان</div>
+    </div>
+    <div class="cs-cartouche is-landscape">
+      <div class="cs-cartouche-inner">
+        <img class="cs-cert-img" loading="eager" decoding="sync" src="/assets/aistudio/cert_p12_risk_mgmt.jpg" onerror="this.onerror=null;this.src='/assets/aistudio/Screenshot_20261220-201717-960_ceda8de1.png';" alt="شهادة إتمام تدريب - ورشة إدارة المخاطر" onclick="openImageLightbox(this.src)">
+      </div>
+    </div>
+    <div class="cs-folio-tag">١٢ / ١٦</div>
+  </section>
+
+  <!-- 13. شهادة إتمام تدريب — ورشة الأمن السيبراني -->
+  <section class="page cert-showcase">
+    <img class="cs-bg-img" loading="eager" decoding="sync" src="/assets/aistudio/1797763653860_3448d8fa.jpg" alt="">
+    <div class="cs-scroll-patch">
+      <h2 class="cs-title-text compact editable-area" contenteditable="true">شهادة إتمام تدريب<br>ورشة الأمن السيبراني</h2>
+    </div>
+    <div class="cs-caption-strip">
+      <div class="cs-caption-pill editable-area" contenteditable="true">البرنامج الإلزامي غير المتزامن &bull; وزارة التعليم &bull; ١٢ سبتمبر ٢٠٢٦ م &bull; ساعتان تدريبيتان</div>
+    </div>
+    <div class="cs-cartouche is-landscape">
+      <div class="cs-cartouche-inner">
+        <img class="cs-cert-img" loading="eager" decoding="sync" src="/assets/aistudio/cert_p13_cybersecurity.jpg" onerror="this.onerror=null;this.src='/assets/aistudio/Screenshot_20261220-201705-461_7551b034.png';" alt="شهادة إتمام تدريب - ورشة الأمن السيبراني" onclick="openImageLightbox(this.src)">
+      </div>
+    </div>
+    <div class="cs-folio-tag">١٣ / ١٦</div>
+  </section>
+
+  <!-- 14. شهادة إتمام تدريب — الذكاء الاصطناعي وقيادة التغيير -->
+  <section class="page cert-showcase">
+    <img class="cs-bg-img" loading="eager" decoding="sync" src="/assets/aistudio/1797763653860_3448d8fa.jpg" alt="">
+    <div class="cs-scroll-patch">
+      <h2 class="cs-title-text compact editable-area" contenteditable="true">شهادة إتمام تدريب<br>الذكاء الاصطناعي وقيادة التغيير</h2>
+    </div>
+    <div class="cs-caption-strip">
+      <div class="cs-caption-pill editable-area" contenteditable="true">البرنامج الإلكتروني غير المتزامن &bull; وزارة التعليم &bull; ٢١ سبتمبر ٢٠٢٦ م &bull; ساعتان تدريبيتان</div>
+    </div>
+    <div class="cs-cartouche is-landscape">
+      <div class="cs-cartouche-inner">
+        <img class="cs-cert-img" loading="eager" decoding="sync" src="/assets/aistudio/IMG-20261220-WA0051_415da719.jpg" alt="شهادة إتمام تدريب - الذكاء الاصطناعي وقيادة التغيير" onclick="openImageLightbox(this.src)">
+      </div>
+    </div>
+    <div class="cs-folio-tag">١٤ / ١٦</div>
+  </section>
+
+  <!-- 15. شهادة إتمام تدريب — التعامل مع ضغوط العمل -->
+  <section class="page cert-showcase">
+    <img class="cs-bg-img" loading="eager" decoding="sync" src="/assets/aistudio/1797763653860_3448d8fa.jpg" alt="">
+    <div class="cs-scroll-patch">
+      <h2 class="cs-title-text compact editable-area" contenteditable="true">شهادة إتمام تدريب<br>التعامل مع ضغوط العمل</h2>
+    </div>
+    <div class="cs-caption-strip">
+      <div class="cs-caption-pill editable-area" contenteditable="true">البرنامج الإلكتروني غير المتزامن &bull; وزارة التعليم &bull; ٢٤ سبتمبر ٢٠٢٦ م &bull; ساعتان تدريبيتان</div>
+    </div>
+    <div class="cs-cartouche is-landscape">
+      <div class="cs-cartouche-inner">
+        <img class="cs-cert-img" loading="eager" decoding="sync" src="/assets/aistudio/IMG-20261220-WA0050_f7b662b7.jpg" alt="شهادة إتمام تدريب - التعامل مع ضغوط العمل" onclick="openImageLightbox(this.src)">
+      </div>
+    </div>
+    <div class="cs-folio-tag">١٥ / ١٦</div>
+  </section>
+
+  <!-- 16. الخاتمة (صفحة كاملة بالصورة المرفقة) -->
   <section class="page closing-page">
     <img class="closing-full-img" loading="eager" decoding="sync" src="/assets/aistudio/1797763653860_3448d8fa.jpg" alt="الخاتمة - شكراً لطيب المتابعة وحسن الاطلاع" onclick="openImageLightbox(this.src)">
-    <div class="closing-folio-tag">١٢ / ١٢</div>
+    <div class="closing-folio-tag">١٦ / ١٦</div>
   </section>
 
 </div>
 
 <script>
 const ACHIEVEMENT_STORAGE_KEY = 'achievement_portfolio_data_v1';
-const DEFAULT_CONTENT_VERSION = '2026-12-20-v6';
+const DEFAULT_CONTENT_VERSION = '2026-12-21-v8';
 const CANVA_SELECTED_STORAGE_KEY = 'edu_canva_selected_achievement_v1';
 const CANVA_ACTIVE_STORAGE_KEY = 'edu_canva_active_achievement_v1';
 const CANVA_CATALOG_CACHE_KEY = 'edu_canva_catalog_cache_v2';
